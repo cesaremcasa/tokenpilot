@@ -2,6 +2,10 @@
 
 All notable changes to TokenPilot are recorded here. Version numbers follow semantic versioning while the project remains pre-1.0 research software.
 
+## Unreleased
+
+- Codex: add `gpt-6.2-astra`, `gpt-6.2-sol` and `gpt-6.1-terra` to the catalogued models (base `codex-balanced-v18` profile, no deferred world state). These IDs are listed in OpenAI's Codex/API docs. `gpt-6.2-astra` has one preliminary matched coding-task pair; this is not validated reduction evidence. `gpt-6.2-sol` and `gpt-6.1-terra` remain unmeasured. See [`docs/evidence/2026-12-08/codex-gpt-6.2-astra-coding-task.json`](docs/evidence/2026-12-08/codex-gpt-6.2-astra-coding-task.json).
+
 ## 0.5.7 — 2026-10-11
 
 - Exit with a clear message and code 1 on unsupported Node.js instead of a `node:sqlite` stack trace (#72).

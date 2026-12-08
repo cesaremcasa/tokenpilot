@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-08",
+  "evaluationStatus": "preliminary-single-pair",
+  "taskKind": "benchmark",
+  "task": "Add a focused regression test for Codex JSONL usage when a private UTF-8 emoji is split across input buffers. Do not change production code.",
+  "acceptance": [
+    "Only test/codex-telemetry.test.ts changes",
+    "The four-byte emoji is split across parser.accept(Buffer) calls",
+    "The parser returns the exact expected numeric usage object",
+    "The focused telemetry test file, TypeScript check, and ESLint pass"
+  ],
+  "provider": "codex",
+  "model": "gpt-6.2-astra",
+  "providerCliVersion": "0.174.0-alpha.17",
+  "comparisonProfile": "codex-balanced-v18",
+  "usageSource": "codex-exec-json-usage-v1",
+  "measurementBasis": "provider-reported input_tokens plus output_tokens; input includes cached tokens",
+  "matchedRuns": [
+    {
+      "runId": "619f09fb-6ab3-429e-92b1-9a42e0895bd0",
+      "mode": "balanced",
+      "optimizationApplied": true,
+      "optimizationProfile": "codex-balanced-v18",
+      "collectionState": "collected",
+      "exitCode": 0,
+      "inputNew": 4881,
+      "inputCached": 66560,
+      "output": 608,
+      "providerReportedTotal": 72049,
+      "quality": {
+        "changedFiles": ["test/codex-telemetry.test.ts"],
+        "focusedFileTestsPassed": 12,
+        "focusedFileTestsFailed": 0,
+        "typecheckPassed": true,
+        "lintPassed": true
+      }
+    },
+    {
+      "runId": "1648801c-d9dc-4a4f-9bf6-907252f48715",
+      "mode": "observe",
+      "optimizationApplied": false,
+      "optimizationProfile": null,
+      "collectionState": "collected",
+      "exitCode": 0,
+      "inputNew": 6957,
+      "inputCached": 110976,
+      "output": 675,
+      "providerReportedTotal": 118608,
+      "quality": {
+        "changedFiles": ["test/codex-telemetry.test.ts"],
+        "focusedFileTestsPassed": 12,
+        "focusedFileTestsFailed": 0,
+        "typecheckPassed": true,
+        "lintPassed": true
+      }
+    }
+  ],
+  "observedPairDifference": {
+    "observeMinusBalancedTokens": 46559,
+    "percentageOfObserveTotal": 39.25,
+    "interpretation": "one observed pair only; not a validated or general savings estimate"
+  },
+  "excludedAttempts": [
+    {
+      "count": 1,
+      "mode": "observe",
+      "reason": "provider execution exited nonzero at the account usage limit; no correlated usage record"
+    },
+    {
+      "count": 3,
+      "reason": "Codex CLI reported the account usage limit before task execution; no usage records"
+    }
+  ],
+  "limitations": [
+    "One measured session per arm is below the project's minimum of three per arm.",
+    "The order was balanced then observe, and cached input differed substantially.",
+    "This benchmark task is excluded from real-work reduction validation.",
+    "The result does not establish formal quality equivalence, a repeatable saving, or user-wide savings.",
+    "gpt-6.2-sol and gpt-6.1-terra were not measured."
+  ]
+}
