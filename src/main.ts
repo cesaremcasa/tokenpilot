@@ -202,6 +202,10 @@ export async function main(args = process.argv.slice(2)): Promise<number> {
     if (!isProvider(provider)) throw new Error("Invalid TokenPilot shim provider");
     return runProvider(provider, args.slice(2), paths);
   }
+  if ((command === "install" || command === "uninstall") && (has(args, "--help") || has(args, "-h"))) {
+    process.stdout.write(HELP);
+    return 0;
+  }
   if (command === "install") {
     const plan = install(paths, {
       dryRun: has(args, "--dry-run"),
