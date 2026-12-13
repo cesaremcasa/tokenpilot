@@ -1,0 +1,272 @@
+[
+  {
+    "runId": "5111cfe9-8189-4c1a-86d0-5698fa944665",
+    "project": "click",
+    "files": {
+      "docs/parameter-types.rst": "3f20f4318d0867fabdeb59639a3393013cdbe774bd39a3a8d663dcc48ec35989",
+      "src/click/__init__.py": "fc355cec94ebe6db95a7db7f812d789b59aa282d63bf48ce0183d7c19e7badb3",
+      "src/click/types.py": "a2a7324d9e1ce80e4aff50c91a5aea12a63e66a175206271d6a1437900444582",
+      "tests/test_delimited.py": "992591407beba9c90f2d0043a8dafb7d50d900d771f40ddd10989cd0ed4cce16"
+    },
+    "checks": {
+      "acceptance": {
+        "passed": 18
+      },
+      "newTests": {
+        "passed": 15
+      },
+      "upstream": {
+        "passed": 738,
+        "skipped": 22,
+        "xfailed": 1
+      }
+    }
+  },
+  {
+    "runId": "19243aec-4794-481d-a309-3a2b99b86c49",
+    "project": "click",
+    "files": {
+      "docs/parameter-types.rst": "89632be6df45960435329f7503d85a75fd8c5f2958543fd3a8e538f4af48b2fc",
+      "src/click/__init__.py": "fc355cec94ebe6db95a7db7f812d789b59aa282d63bf48ce0183d7c19e7badb3",
+      "src/click/types.py": "c569362cc4eeb09c4610c4876ed14a5a9c931ae6034daf76cbb3688be245cfef",
+      "tests/test_delimited.py": "713a751347ecde340feefa5ef1f664ae0ac83370c02cc87b6117dac7fcf843c7"
+    },
+    "checks": {
+      "acceptance": {
+        "passed": 18
+      },
+      "newTests": {
+        "passed": 17
+      },
+      "upstream": {
+        "passed": 738,
+        "skipped": 22,
+        "xfailed": 1
+      }
+    }
+  },
+  {
+    "runId": "b3723c4c-d251-4091-b582-8cae32d226b7",
+    "project": "click",
+    "files": {
+      "docs/parameter-types.rst": "4635f7cb0067349acff76fc42365afbc32594e3f937a3551c9a0d0977e636aa1",
+      "src/click/__init__.py": "fc355cec94ebe6db95a7db7f812d789b59aa282d63bf48ce0183d7c19e7badb3",
+      "src/click/types.py": "867cfcec2c907d27f46302c6dc9dc8a127fe744ebad08475492b5164a302d1c1",
+      "tests/test_delimited.py": "5f3edc0856578105958dfd0d4022c11d9a5114b40050e4094088288ebdc3d35d"
+    },
+    "checks": {
+      "acceptance": {
+        "passed": 18
+      },
+      "newTests": {
+        "passed": 14
+      },
+      "upstream": {
+        "passed": 738,
+        "skipped": 22,
+        "xfailed": 1
+      }
+    }
+  },
+  {
+    "runId": "75aa48cb-6750-474d-a20c-ba0ef6c635d3",
+    "project": "click",
+    "files": {
+      "docs/parameter-types.rst": "7db5b314065cbbe013b461ae040ef79339323392d8689d13355d2059a3f3c005",
+      "src/click/__init__.py": "fc355cec94ebe6db95a7db7f812d789b59aa282d63bf48ce0183d7c19e7badb3",
+      "src/click/types.py": "c480f5f73e927b5e81b827a5fcdc5206b1fc652fc477706fc668fddb58b1b06a",
+      "tests/test_delimited.py": "f89d3c6722bf00cf1dc60b72d9152f23e4b80171d1805591795ab5d73d10d83e"
+    },
+    "checks": {
+      "acceptance": {
+        "passed": 18
+      },
+      "newTests": {
+        "passed": 15
+      },
+      "upstream": {
+        "passed": 738,
+        "skipped": 22,
+        "xfailed": 1
+      }
+    }
+  },
+  {
+    "runId": "1f8aa58e-f5f6-4b53-80e3-d087a9090393",
+    "project": "click",
+    "files": {
+      "docs/parameter-types.rst": "d1cc3af70a5c95f406a80d5b1eb8b8c4b8be3809263e7482d29b662e8c906b94",
+      "src/click/__init__.py": "fc355cec94ebe6db95a7db7f812d789b59aa282d63bf48ce0183d7c19e7badb3",
+      "src/click/types.py": "b5841a06224170acf05aed57b0a6766a7e66dabf40143fd48e8fdc3afe986911",
+      "tests/test_delimited.py": "4d5743392a138503199cde29a7ae8393620f35ce23a7e780121785aa4c51c9f1"
+    },
+    "checks": {
+      "acceptance": {
+        "passed": 18
+      },
+      "newTests": {
+        "passed": 14
+      },
+      "upstream": {
+        "passed": 738,
+        "skipped": 22,
+        "xfailed": 1
+      }
+    }
+  },
+  {
+    "runId": "f5be6ee5-bcf1-4d08-ae13-f82cfdf2cdf0",
+    "project": "click",
+    "files": {
+      "docs/parameter-types.rst": "b5b7aae9585f50efe4417744f14f54ad5ce50af6aae7d778f18ff8fb9b1aeb39",
+      "src/click/__init__.py": "fc355cec94ebe6db95a7db7f812d789b59aa282d63bf48ce0183d7c19e7badb3",
+      "src/click/types.py": "2f48b24f8071d39554ea4ce2196a5c8ed905e11d38bd9d7b4fbc76f873003b6a",
+      "tests/test_delimited.py": "4589dff710d05f30aa8890c46dcf009bf55602535b9bcd128fcdfaa6dc2f53a8"
+    },
+    "checks": {
+      "acceptance": {
+        "passed": 18
+      },
+      "newTests": {
+        "passed": 17
+      },
+      "upstream": {
+        "passed": 738,
+        "skipped": 22,
+        "xfailed": 1
+      }
+    }
+  },
+  {
+    "runId": "c809639e-f545-4741-a874-3249cbffeacc",
+    "project": "requests",
+    "files": {
+      "docs/user/advanced.rst": "d3799d8c576a5e8b2f04dea06cf2b91a285eb77181608f8338199164d52dc668",
+      "src/requests/sessions.py": "7ca325f22928c6cf30ca41621c217d72ee399112c55eb87b200498ea7942b86b",
+      "tests/test_default_timeout.py": "0fe18d56ec71f1a61e8b1cd26a1b178a4c066fa52d020ec24b3a809141b040be"
+    },
+    "checks": {
+      "acceptance": {
+        "passed": 14
+      },
+      "newTests": {
+        "passed": 6
+      },
+      "upstream": {
+        "passed": 232,
+        "skipped": 13,
+        "warnings": 6
+      }
+    }
+  },
+  {
+    "runId": "b9768167-1084-432b-a8df-35512bcba74e",
+    "project": "requests",
+    "files": {
+      "docs/user/advanced.rst": "b7d6abc70373207250df387e71cf10788417da609e75ad96d08759b792c91a56",
+      "src/requests/sessions.py": "de8d23e5d35ecabd01bf45c0ef5dc6a445247aa0dceaee88fa0c3d32080cbf8b",
+      "tests/test_default_timeout.py": "4733d19373c6e969aadbd7d4efdc9f55640565ba6b47c645b9bec72de981dcdf"
+    },
+    "checks": {
+      "acceptance": {
+        "passed": 14
+      },
+      "newTests": {
+        "passed": 5
+      },
+      "upstream": {
+        "passed": 232,
+        "skipped": 13,
+        "warnings": 6
+      }
+    }
+  },
+  {
+    "runId": "c20caf6e-4954-4445-84b1-77978873d326",
+    "project": "requests",
+    "files": {
+      "docs/user/advanced.rst": "263c7b6fc5368703344b3e6847bea6e020724bc7e63faf3fd37acbad5973c3c1",
+      "src/requests/sessions.py": "8cefe7dedae7baf6e20c216eeabba2ddc17fcabfbe0bdbb7dd455417193c01ca",
+      "tests/test_default_timeout.py": "a34449bc970539bdead809ca7f026c1ab8a74b3e386c828722e4a81aed42a41c"
+    },
+    "checks": {
+      "acceptance": {
+        "passed": 14
+      },
+      "newTests": {
+        "passed": 6
+      },
+      "upstream": {
+        "passed": 232,
+        "skipped": 13,
+        "warnings": 6
+      }
+    }
+  },
+  {
+    "runId": "3baf8846-b281-4f00-aa55-93ecfd2201b4",
+    "project": "requests",
+    "files": {
+      "docs/user/advanced.rst": "e8995be71fd1715831f351338f33a2d19e75aea7a62f3e779b78477bb4f7ecdd",
+      "src/requests/sessions.py": "2fa8fb056e3b4d70458b2a891a1bacdbc7860dcb011d0f1c6a80fe5c9f666946",
+      "tests/test_default_timeout.py": "051df83397c39f2ceb945f76ca45672eaa1c06ce5dac6166b39105ed592a74a1"
+    },
+    "checks": {
+      "acceptance": {
+        "passed": 14
+      },
+      "newTests": {
+        "passed": 7
+      },
+      "upstream": {
+        "passed": 232,
+        "skipped": 13,
+        "warnings": 6
+      }
+    }
+  },
+  {
+    "runId": "85dd924d-6893-400c-99e2-835a47655ed5",
+    "project": "requests",
+    "files": {
+      "docs/user/advanced.rst": "db05258bd2f3a21f404bc722a30dd573312734fb309a99c8cbfcf9f4ecc3cffa",
+      "src/requests/sessions.py": "6d1c86b7ae19b35522963bfbac8b080feda41213b4d879a7ec0a37efac3836f7",
+      "tests/test_default_timeout.py": "d47580cea43f2d149a7a4be0f221691c443b25b8f14aee68aa8a25ec66381c6a"
+    },
+    "checks": {
+      "acceptance": {
+        "passed": 14
+      },
+      "newTests": {
+        "passed": 6
+      },
+      "upstream": {
+        "passed": 232,
+        "skipped": 13,
+        "warnings": 6
+      }
+    }
+  },
+  {
+    "runId": "5bab20bc-0b45-4f39-aff0-7b4e66f6e269",
+    "project": "requests",
+    "files": {
+      "docs/user/advanced.rst": "e980e59a8881a4b099fdd71ae80b764f74ea2b5c977b2db0d1e1ca9842995951",
+      "src/requests/sessions.py": "ca4ece2ce0687c0992c581d9504620ad5245ec44ab5964303b1a6bcc854639ef",
+      "tests/test_default_timeout.py": "c009413b58afe30150a5422997ec968a01e2311e9ece430a4f5cca8aab4e0754"
+    },
+    "checks": {
+      "acceptance": {
+        "passed": 14
+      },
+      "newTests": {
+        "passed": 9
+      },
+      "upstream": {
+        "passed": 232,
+        "skipped": 13,
+        "warnings": 6
+      }
+    }
+  }
+]

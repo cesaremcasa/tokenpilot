@@ -35,7 +35,7 @@ The first medium Haiku run used 707 extra tokens. The three-file baseline requir
 * Baseline requests a read before editing and receives action history. Guidance adds TokenPilot v13 instructions and replaces history with current file snapshots and feedback. Prefetch was designed after inspecting those results. It loads the entire tiny workspace immediately, shortens instructions and uses snapshots. The effect includes skipping a required read. This exploratory result cannot isolate the effect of any one change or predict gains on large repositories.
 * Each archived pair is the final snapshot from one JSONL file. Earlier lines repeat partial progress. Input includes cached tokens. Reasoning is part of output. Neither is counted twice. Hashes allow identification without publishing generated source. Quality cannot be independently replayed from hashes.
 
-Regenerate all four charts offline with `python3 scripts/render-study-charts.py`. The generator checks route, arm order, totals, coverage and final passes for this series.
+Regenerate study charts and README tables offline with `python3 scripts/render-study-charts.py`. The generator checks route, arm order, totals, coverage and final passes for this series.
 
 For a **paid** replay follow the [coding environment setup](../coding/README.md#reproduction), including the optional QuickJS package. Supply OPENROUTER_API_KEY privately and use new output paths. The per-process USD 1.25 guard is an estimate based on recorded costs. Enforce a separate provider limit.
 

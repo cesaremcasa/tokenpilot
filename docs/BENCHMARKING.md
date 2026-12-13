@@ -2,9 +2,11 @@
 
 TokenPilot includes a local runner for repeated, counterbalanced comparisons of its `balanced` and `observe` modes. It does not claim savings or quality equivalence. Each accepted pair is only a preliminary, task-specific observation.
 
+[Click and Requests](evidence/2026-12-13/README.md) provide worked examples with public commits, prompts and independent Python checks. Run any agent-written code inside a disposable isolated environment. The runner invokes verification commands directly on the host.
+
 ## Requirements
 
-- A clean Git checkout of the TokenPilot repository.
+- A built TokenPilot checkout and a clean Git checkout for the task. These may be different repositories.
 - Node.js supported by this package, Git, and the Codex CLI available on `PATH`.
 - Codex already signed in and configured for noninteractive `exec` with the runner's `workspace-write` sandbox. The runner does not change Codex authentication or settings.
 - A prompt file, a task ID and kind, and at least one verification command.

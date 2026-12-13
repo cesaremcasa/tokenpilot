@@ -55,7 +55,40 @@ def coding_rows():
              usage_reductions(matched[key])) for key in labels]
 
 
+def reduction_text(pairs):
+    before = sum(call["total"] for a, _ in pairs for call in a)
+    after = sum(call["total"] for _, b in pairs for call in b)
+    return f"{before:,} → {after:,} ({usage_reductions(pairs)[0]:.2f}%)"
+
+
+def update_table(key, lines, path=DOCS.parent / "README.md"):
+    text = path.read_text(encoding="utf-8")
+    start, end = f"<!-- {key} -->", f"<!-- /{key} -->"
+    if text.count(start) != 1 or text.count(end) != 1:
+        raise ValueError(f"Missing README markers for {key}")
+    prefix, rest = text.split(start)
+    _, suffix = rest.split(end)
+    path.write_text(prefix + start + "\n" + "\n".join(lines) + "\n" + end + suffix,
+                    encoding="utf-8")
+
+
 def batch_rows():
+    prompt = {}
+    for record in read_evidence(EVIDENCE / "matrix.json"):
+        responses = [event for event in record["events"] if event["type"] == "response"]
+        if not responses:
+            if record.get("terminalHttpStatus") not in (403, 429):
+                raise ValueError("Unexplained missing API results")
+            continue
+        if len(responses) != 12 or not same_route(responses) or not all(
+                c["correct"] and c["input"] + c["output"] == c["total"] for c in responses):
+            raise ValueError("Unexpected ticket evidence")
+        by_arm = {(c["index"], c["mode"]): c for c in responses}
+        route = (responses[0]["provider"], responses[0]["model"])
+        prompt[route] = [([by_arm[i, "observe"]], [by_arm[i, "optimized"]]) for i in range(6)]
+    table = ["Serving provider | Model ID | Shorter prompt | Batched queue",
+             "---|---|---:|---:"]
+    routes = []
     rows = []
     for path in sorted(EVIDENCE.glob("batch-*.json")):
         plan, *events = read_evidence(path)
@@ -68,9 +101,20 @@ def batch_rows():
             calls = before + after
             if all(call and call["correct"] for call in calls) and same_route(calls):
                 matched.append((before, after))
-        label = plan["model"].split("/", 1)[1]
-        rows.append((label, f"{len(matched)}/{len(plan['orders'])} matched",
-                     usage_reductions(matched)))
+        route = (matched[0][0][0]["provider"], plan["model"])
+        if len(matched) != 6 or any((c["provider"], c["model"]) != route
+                                    or c["input"] + c["output"] != c["total"]
+                                    for a, b in matched for c in a + b):
+            raise ValueError("Inconsistent batch coverage or route")
+        routes.append((route, matched))
+    for (provider, model), pairs in sorted(routes):
+        compact = prompt.pop((provider, model))
+        table.append(f"{provider} | `{model}` | {reduction_text(compact)} | {reduction_text(pairs)}")
+        rows.append((model.split("/", 1)[1], f"{provider} · {len(pairs)} pairs",
+                     usage_reductions(pairs)))
+    if prompt or len(routes) != 13:
+        raise ValueError("Mismatched ticket coverage")
+    update_table("ticket-models", table)
     return rows
 
 
@@ -147,6 +191,8 @@ def render(filename, title, subtitle, rows, ticks, notes, *, native=False):
 
 def agentic_rows():
     rows = []
+    table = ["Provider | Model | Task | Guidance | Prefetch", "---|---|---|---:|---:"]
+    by_model = defaultdict(list)
     for prefix, method, policy in (
         ("", "Guidance", "codex-v13-guidance-and-snapshot-reuse"),
         ("prefetch-", "Prefetch", "small-workspace-prefetch-v1"),
@@ -175,18 +221,50 @@ def agentic_rows():
                                 or min(call[k] for k in ("input", "output", "cost")) < 0):
                             raise ValueError("Route or counter mismatch")
                 samples.append(tuple(pair[side]["calls"] for side in arms))
+                by_model[(pair["model"], label, method)].append(samples[-1])
             if expected:
                 raise ValueError("Missing agentic pair")
             rows.append((f"{label} · {method}", f"{len(samples)} matched pairs",
                          usage_reductions(samples)))
+    for model, label in sorted({(m, name) for m, name, _ in by_model}):
+        cells = [reduction_text(by_model[model, label, method])
+                 for method in ("Guidance", "Prefetch")]
+        table.append(f"Anthropic | `{model.split('/')[-1]}` | {label} | " + " | ".join(cells))
+    breakdown = [(model.split("/")[-1], f"{task} · {method} · {len(samples)} pairs",
+                  usage_reductions(samples))
+                 for (model, task, method), samples in sorted(by_model.items())]
+    render("agentic-models.svg", "Anthropic · agentic coding by model",
+           "OpenRouter · token and USD reduction relative to each policy’s own baseline",
+           breakdown, range(-60, 61, 20),
+           ("Negative values mean an increase. All arms passed the 22 final checks for their task.",
+            "Prefetch loads the tiny workspace up front and shortens instructions. The baseline requires a separate read."))
+    update_table("coding-models", table)
     return rows
 
 
-def native_rows():
+LARGE = DOCS / "evidence/2026-12-13"
+PROJECTS = {
+    "click-feature": ("Click 8.2.1", "fd183b2ced1cb5857784fe7fb22f4982f671f098", 18, 738),
+    "requests-feature": ("Requests 2.32.5", "b25c87d7cb8d6a18a37fa12442b5f883f9e41741", 14, 232),
+}
+
+
+def native_rows(large=False):
     rows = []
-    for name, label in (("node-range-decimal", "Node version parser"),
-                        ("dashboard-agentic", "Three-file dashboard")):
-        reports = read_evidence(EVIDENCE / "agentic" / f"{name}.json")
+    tasks = {"node-range-decimal": "Node version parser", "dashboard-agentic": "Three-file dashboard"}
+    root = EVIDENCE / "agentic"
+    if large:
+        root = LARGE
+        tasks = {key: value[0] for key, value in PROJECTS.items()}
+        checks = {row["runId"]: row for row in read_evidence(root / "quality.json")}
+    seen = set()
+    details = ["Task | Pair | Observe | v18 | Reduction | New input + output, before → after | New tests passed, before → after",
+               "---|---|---:|---:|---:|---:|---:"]
+    for name, label in tasks.items():
+        reports = read_evidence(root / f"{name}.json")
+        number = 0
+        volume = [0, 0]
+        fresh = [0, 0]
         for report in reports:
             if report["model"] != "gpt-6.3-astra" or report["taskId"] != name:
                 raise ValueError("Unexpected native model or task")
@@ -194,7 +272,10 @@ def native_rows():
             for pair in report["pairs"]:
                 if pair["status"] != "matched":
                     continue
+                number += 1
                 totals = []
+                noncached = []
+                new_tests = []
                 for mode in ("observe", "balanced"):
                     arm = attempts[pair[mode + "RunId"]]
                     total = arm["inputNew"] + arm["inputCached"] + arm["output"]
@@ -205,16 +286,80 @@ def native_rows():
                             or arm["checks"] != [{"exitCode": 0, "timedOut": False}] * 2
                             or total != arm["reportedTotal"] or total != pair[mode + "Total"]):
                         raise ValueError("Invalid native arm")
+                    if (arm["runId"] in seen or arm["source"] != "codex-exec-json-usage-v1"
+                            or arm["reportedTotalIncludesCachedInput"] is not True
+                            or arm["collectionState"] != "collected"
+                            or (mode == "balanced" and arm["optimizationProfile"] != arm["comparisonProfile"])):
+                        raise ValueError("Invalid native counter provenance")
+                    seen.add(arm["runId"])
+                    if large:
+                        _, commit, acceptance, existing = PROJECTS[name]
+                        audit = checks[arm["runId"]]
+                        result = audit["checks"]
+                        noncached.append(arm["inputNew"] + arm["output"])
+                        new_tests.append(result["newTests"]["passed"])
+                        if (report["sourceCommit"] != commit or audit["project"] + "-feature" != name
+                                or result["acceptance"]["passed"] != acceptance
+                                or result["upstream"]["passed"] != existing
+                                or result["newTests"]["passed"] < 3):
+                            raise ValueError("Project verification mismatch")
                     totals.append(total)
                 delta = totals[0] - totals[1]
                 if delta != pair["observedDifferenceTokens"]:
                     raise ValueError("Invalid paired difference")
-                rows.append((label, f"Reduction {100 * delta / totals[0]:+.2f}%", totals))
+                if large:
+                    details.append(f"{label} | {number} | {totals[0]:,} | {totals[1]:,} | "
+                                   f"{100*delta/totals[0]:.2f}% | {noncached[0]:,} → {noncached[1]:,} | "
+                                   f"{new_tests[0]} → {new_tests[1]}")
+                    for i in (0, 1):
+                        volume[i] += totals[i]
+                        fresh[i] += noncached[i]
+                display = f"{label} · pair {number}" if large else label
+                rows.append((display, f"Reduction {100 * delta / totals[0]:+.2f}%", totals))
+        if large:
+            if number != 3:
+                raise ValueError(f"Expected three matched pairs in {name}")
+            details.append(f"**{label}** | **All** | **{volume[0]:,}** | **{volume[1]:,}** | "
+                           f"**{100*(1-volume[1]/volume[0]):.2f}%** | "
+                           f"{fresh[0]:,} → {fresh[1]:,} ({100*(1-fresh[1]/fresh[0]):.2f}%) | —")
+    if large:
+        update_table("project-results", details, LARGE / "README.md")
     return rows
+
+
+def render_projects(native):
+    projects = native_rows(large=True)
+    step = 25000
+    maximum = max(max(values) for _, _, values in projects)
+    while maximum / step > 7:
+        step *= 2
+    limit = (maximum // step + 1) * step
+    render("astra-projects.svg", "GPT-6.3 Astra · upstream Python projects",
+           "OpenAI Codex 0.177.3 · paired feature implementation, documentation and offline tests",
+           projects, range(0, limit + 1, step),
+           ("Input including cache plus output. A negative reduction means more tokens with TokenPilot.",
+            "Each pair passed independent acceptance checks and the selected upstream tests. See the report for exclusions."),
+           native=True)
+    table = ["Provider | Model | Task | Pairs | Observe → v18 | Reduction | Pairs using fewer tokens",
+             "---|---|---|---:|---:|---:|---:"]
+    grouped = defaultdict(list)
+    for label, _, values in projects + native:
+        grouped[label.split(" · pair ")[0]].append(values)
+    old = read_evidence(DOCS / "evidence/2026-12-08/codex-gpt-6.2-astra-coding-task.json")
+    runs = {arm["mode"]: arm["providerReportedTotal"] for arm in old["matchedRuns"]}
+    grouped["UTF-8 regression test"].append([runs["observe"], runs["balanced"]])
+    for label, pairs in grouped.items():
+        model = old["model"] if label == "UTF-8 regression test" else "gpt-6.3-astra"
+        a, b = map(sum, zip(*pairs))
+        wins = sum(x > y for x, y in pairs)
+        table.append(f"OpenAI Codex | `{model}` | {label} | {len(pairs)} | {a:,} → {b:,} | "
+                     f"{100 * (a-b)/a:.2f}% | {wins}/{len(pairs)}")
+    update_table("native-models", table)
 
 
 def main():
     native = native_rows()
+    render_projects(native)
     limit = (max(max(values) for _, _, values in native) // 25000 + 1) * 25000
     render("astra-coding.svg", "GPT-6.3 Astra · tokens per coding task",
            "Native Codex 0.177.3 · individual matched pairs in run order within each task",

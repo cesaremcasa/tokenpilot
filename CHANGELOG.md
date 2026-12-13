@@ -4,6 +4,8 @@ All notable changes to TokenPilot are recorded here. Version numbers follow sema
 
 ## Unreleased
 
+- Benchmark Codex on [Click and Requests](docs/evidence/2026-12-13/README.md) with independent feature checks and upstream regression tests. Add per-model README tables, serving routes, paired charts and a [release inventory](docs/evidence/2026-12-13/releases.json).
+
 - Recognize explicit GPT-6.3 Astra with v18 and preserve explicit model selection before the final stdin marker in Codex exec. [Paired Codex results](docs/evidence/2026-12-12/agentic/astra.md)
 - Add [agentic coding experiments](docs/evidence/2026-12-12/agentic/README.md), offline chart generation and stricter checks for archived coding evidence.
 

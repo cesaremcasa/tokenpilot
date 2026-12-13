@@ -1,0 +1,62 @@
+{
+  "githubLatest": "v0.5.7",
+  "npmLatest": "0.5.7",
+  "releases": [
+    {
+      "tag": "v0.5.7",
+      "assets": 3,
+      "sha256": "a95d0f3fc247ba40ef6b7aa525a82aa83cc504ab6798204d94a98e57df1b00d6",
+      "checksumMatches": true,
+      "sbomVersion": "0.5.7",
+      "onScopedNpm": true,
+      "npmIntegrityMatches": true,
+      "npmSha256": "a95d0f3fc247ba40ef6b7aa525a82aa83cc504ab6798204d94a98e57df1b00d6",
+      "sameArchive": true
+    },
+    {
+      "tag": "v0.5.6",
+      "assets": 3,
+      "sha256": "aeb3ee0b79e5f90fc6ae831d6bcf8b65aaaa62891c38d9124273d8c1908e8af6",
+      "checksumMatches": true,
+      "sbomVersion": "0.5.6",
+      "onScopedNpm": true,
+      "npmIntegrityMatches": true,
+      "npmSha256": "aeb3ee0b79e5f90fc6ae831d6bcf8b65aaaa62891c38d9124273d8c1908e8af6",
+      "sameArchive": true
+    },
+    {
+      "tag": "v0.5.5",
+      "assets": 0,
+      "onScopedNpm": true,
+      "npmIntegrityMatches": true,
+      "npmSha256": "14c341c294329a139f79a14099bc74e592c27a08d010cde131a479f70e5ffba1"
+    },
+    {
+      "tag": "v0.5.0",
+      "assets": 3,
+      "sha256": "68638dc292f1d26c76a6cb4550a17b2a7e633a1e8ed8311f1205ff1246e65642",
+      "checksumMatches": true,
+      "sbomVersion": "0.5.0",
+      "onScopedNpm": true,
+      "npmIntegrityMatches": true,
+      "npmSha256": "68638dc292f1d26c76a6cb4550a17b2a7e633a1e8ed8311f1205ff1246e65642",
+      "sameArchive": true
+    },
+    {
+      "tag": "v0.4.17",
+      "assets": 3,
+      "sha256": "e8e6bf0b88c2e9d6b4b0d104a34079e49c5cebe086c1f4df1245391cf345a1e7",
+      "checksumMatches": true,
+      "sbomVersion": "0.4.17",
+      "onScopedNpm": false
+    },
+    {
+      "tag": "v0.4.16",
+      "assets": 3,
+      "sha256": "e615a5faf380e152e9aa065ea79af6034919e231311a74ac68d00a9f64b503d4",
+      "checksumMatches": true,
+      "sbomVersion": "0.4.16",
+      "onScopedNpm": false
+    }
+  ]
+}
