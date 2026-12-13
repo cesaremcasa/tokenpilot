@@ -56,6 +56,25 @@ describe("Codex non-interactive token total", () => {
     });
   });
 
+  it("reads usage after a private emoji is split across UTF-8 buffers", () => {
+    const parser = new CodexExecJsonUsageParser();
+    const item = Buffer.from('{"type":"item.completed","item":{"type":"agent_message","text":"private 🧪"}}\n', "utf8");
+    const usage = Buffer.from('{"type":"turn.completed","usage":{"input_tokens":100,"cached_input_tokens":40,"output_tokens":15}}\n', "utf8");
+    const split = item.indexOf("🧪") + 2;
+
+    parser.accept(item.subarray(0, split));
+    parser.accept(item.subarray(split));
+    parser.accept(usage);
+
+    expect(parser.finish()).toStrictEqual({
+      inputNew: 60,
+      inputCached: 40,
+      output: 15,
+      reportedTotal: 115,
+      reportedTotalIncludesCachedInput: true
+    });
+  });
+
   it("uses the latest cumulative JSON receipt without summing repeated totals", () => {
     const parser = new CodexExecJsonUsageParser();
     for (const usage of [

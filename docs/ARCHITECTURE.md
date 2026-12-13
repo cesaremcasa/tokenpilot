@@ -64,3 +64,7 @@ Report validation is fail-open as well: missing or degraded content-free outcome
 3. TokenPilot does not trust process environment variables to redirect persistent state.
 4. TokenPilot does not trust ambient logs, histories, transcripts, terminal output, or timestamps as session correlation.
 5. Git contains source, tests, synthetic fixtures, and manually reviewed aggregate documentation only—never a personal database or raw provider output.
+
+## Research scripts outside the launcher
+
+The opt-in OpenRouter studies use a separate HTTP client. They do not intercept CLI traffic or add data to a user's session database. The coding runner sends fixed public task descriptions and, for the context and read experiments, excerpts or the complete contents of `src/types.ts` from the checkout. Run it only from a clean public source revision. Candidate JavaScript runs in a bounded QuickJS WebAssembly context without host callbacks. Reference outputs and comparison logic stay on the host. Numeric observations are published separately from native CLI results.

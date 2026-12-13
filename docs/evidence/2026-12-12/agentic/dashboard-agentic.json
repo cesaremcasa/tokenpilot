@@ -1,0 +1,274 @@
+[
+  {
+    "schemaVersion": 1,
+    "evidenceStatus": "preliminary",
+    "provider": "codex",
+    "model": "gpt-6.3-astra",
+    "taskId": "dashboard-agentic",
+    "taskKind": "benchmark",
+    "sourceCommit": "2d99e912872c802c01b0566561ff28d8b06ec45a",
+    "pairCountRequested": 3,
+    "pairs": [
+      {
+        "pair": 1,
+        "order": [
+          "balanced",
+          "observe"
+        ],
+        "status": "unavailable",
+        "reasons": [
+          "incomplete-pair"
+        ],
+        "balancedRunId": "4542f506-f16e-4591-952e-bef2d0ede884"
+      }
+    ],
+    "attempts": [
+      {
+        "pair": 1,
+        "requestedMode": "balanced",
+        "checks": [],
+        "exitCode": 1,
+        "mode": "balanced",
+        "cliVersion": "0.177.3",
+        "optimizationApplied": true,
+        "optimizationProfile": "codex-balanced-v18",
+        "comparisonProfile": "codex-balanced-v18",
+        "collectionState": "unavailable",
+        "collectionReason": "no-correlated-counters",
+        "runId": "4542f506-f16e-4591-952e-bef2d0ede884",
+        "provider": "codex",
+        "failed": true
+      }
+    ],
+    "createdAt": "2026-12-13T02:56:46.249Z",
+    "stopReason": "Usage collection or Codex execution unavailable; stopping to avoid further provider calls"
+  },
+  {
+    "schemaVersion": 1,
+    "evidenceStatus": "preliminary",
+    "provider": "codex",
+    "model": "gpt-6.3-astra",
+    "taskId": "dashboard-agentic",
+    "taskKind": "benchmark",
+    "sourceCommit": "2d99e912872c802c01b0566561ff28d8b06ec45a",
+    "pairCountRequested": 3,
+    "pairs": [
+      {
+        "pair": 1,
+        "order": [
+          "balanced",
+          "observe"
+        ],
+        "status": "matched",
+        "reasons": [],
+        "balancedRunId": "f1e6a03b-f809-4360-85b4-54448a001d73",
+        "observeRunId": "0d6b5bd8-1694-4d8a-9c1c-c2efbf649e0c",
+        "balancedTotal": 99816,
+        "observeTotal": 93824,
+        "observedDifferenceTokens": -5992
+      },
+      {
+        "pair": 2,
+        "order": [
+          "observe",
+          "balanced"
+        ],
+        "status": "matched",
+        "reasons": [],
+        "balancedRunId": "cdac9b6e-966b-46e8-a794-f1dc5def691f",
+        "observeRunId": "285a5d53-acfb-4b89-80fd-1fbb5e1df197",
+        "balancedTotal": 78832,
+        "observeTotal": 78001,
+        "observedDifferenceTokens": -831
+      },
+      {
+        "pair": 3,
+        "order": [
+          "balanced",
+          "observe"
+        ],
+        "status": "matched",
+        "reasons": [],
+        "balancedRunId": "5d23fe20-d025-4431-9109-a85536730c25",
+        "observeRunId": "c1a6f020-2a0b-4e89-9b91-b296aa5e7dd0",
+        "balancedTotal": 79099,
+        "observeTotal": 78138,
+        "observedDifferenceTokens": -961
+      }
+    ],
+    "attempts": [
+      {
+        "pair": 1,
+        "requestedMode": "balanced",
+        "checks": [
+          {
+            "exitCode": 0,
+            "timedOut": false
+          },
+          {
+            "exitCode": 0,
+            "timedOut": false
+          }
+        ],
+        "exitCode": 0,
+        "mode": "balanced",
+        "cliVersion": "0.177.3",
+        "optimizationApplied": true,
+        "optimizationProfile": "codex-balanced-v18",
+        "comparisonProfile": "codex-balanced-v18",
+        "collectionState": "collected",
+        "source": "codex-exec-json-usage-v1",
+        "inputNew": 6296,
+        "inputCached": 91392,
+        "output": 2128,
+        "reportedTotal": 99816,
+        "reportedTotalIncludesCachedInput": true,
+        "runId": "f1e6a03b-f809-4360-85b4-54448a001d73",
+        "provider": "codex"
+      },
+      {
+        "pair": 1,
+        "requestedMode": "observe",
+        "checks": [
+          {
+            "exitCode": 0,
+            "timedOut": false
+          },
+          {
+            "exitCode": 0,
+            "timedOut": false
+          }
+        ],
+        "exitCode": 0,
+        "mode": "observe",
+        "cliVersion": "0.177.3",
+        "optimizationApplied": false,
+        "comparisonProfile": "codex-balanced-v18",
+        "collectionState": "collected",
+        "source": "codex-exec-json-usage-v1",
+        "inputNew": 6319,
+        "inputCached": 86272,
+        "output": 1233,
+        "reportedTotal": 93824,
+        "reportedTotalIncludesCachedInput": true,
+        "runId": "0d6b5bd8-1694-4d8a-9c1c-c2efbf649e0c",
+        "provider": "codex"
+      },
+      {
+        "pair": 2,
+        "requestedMode": "observe",
+        "checks": [
+          {
+            "exitCode": 0,
+            "timedOut": false
+          },
+          {
+            "exitCode": 0,
+            "timedOut": false
+          }
+        ],
+        "exitCode": 0,
+        "mode": "observe",
+        "cliVersion": "0.177.3",
+        "optimizationApplied": false,
+        "comparisonProfile": "codex-balanced-v18",
+        "collectionState": "collected",
+        "source": "codex-exec-json-usage-v1",
+        "inputNew": 6099,
+        "inputCached": 70784,
+        "output": 1118,
+        "reportedTotal": 78001,
+        "reportedTotalIncludesCachedInput": true,
+        "runId": "285a5d53-acfb-4b89-80fd-1fbb5e1df197",
+        "provider": "codex"
+      },
+      {
+        "pair": 2,
+        "requestedMode": "balanced",
+        "checks": [
+          {
+            "exitCode": 0,
+            "timedOut": false
+          },
+          {
+            "exitCode": 0,
+            "timedOut": false
+          }
+        ],
+        "exitCode": 0,
+        "mode": "balanced",
+        "cliVersion": "0.177.3",
+        "optimizationApplied": true,
+        "optimizationProfile": "codex-balanced-v18",
+        "comparisonProfile": "codex-balanced-v18",
+        "collectionState": "collected",
+        "source": "codex-exec-json-usage-v1",
+        "inputNew": 6434,
+        "inputCached": 71168,
+        "output": 1230,
+        "reportedTotal": 78832,
+        "reportedTotalIncludesCachedInput": true,
+        "runId": "cdac9b6e-966b-46e8-a794-f1dc5def691f",
+        "provider": "codex"
+      },
+      {
+        "pair": 3,
+        "requestedMode": "balanced",
+        "checks": [
+          {
+            "exitCode": 0,
+            "timedOut": false
+          },
+          {
+            "exitCode": 0,
+            "timedOut": false
+          }
+        ],
+        "exitCode": 0,
+        "mode": "balanced",
+        "cliVersion": "0.177.3",
+        "optimizationApplied": true,
+        "optimizationProfile": "codex-balanced-v18",
+        "comparisonProfile": "codex-balanced-v18",
+        "collectionState": "collected",
+        "source": "codex-exec-json-usage-v1",
+        "inputNew": 6532,
+        "inputCached": 71296,
+        "output": 1271,
+        "reportedTotal": 79099,
+        "reportedTotalIncludesCachedInput": true,
+        "runId": "5d23fe20-d025-4431-9109-a85536730c25",
+        "provider": "codex"
+      },
+      {
+        "pair": 3,
+        "requestedMode": "observe",
+        "checks": [
+          {
+            "exitCode": 0,
+            "timedOut": false
+          },
+          {
+            "exitCode": 0,
+            "timedOut": false
+          }
+        ],
+        "exitCode": 0,
+        "mode": "observe",
+        "cliVersion": "0.177.3",
+        "optimizationApplied": false,
+        "comparisonProfile": "codex-balanced-v18",
+        "collectionState": "collected",
+        "source": "codex-exec-json-usage-v1",
+        "inputNew": 11038,
+        "inputCached": 65920,
+        "output": 1180,
+        "reportedTotal": 78138,
+        "reportedTotalIncludesCachedInput": true,
+        "runId": "c1a6f020-2a0b-4e89-9b91-b296aa5e7dd0",
+        "provider": "codex"
+      }
+    ],
+    "createdAt": "2026-12-13T13:31:31.985Z"
+  }
+]

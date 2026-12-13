@@ -2,6 +2,17 @@
 
 All notable changes to TokenPilot are recorded here. Version numbers follow semantic versioning while the project remains pre-1.0 research software.
 
+## Unreleased
+
+- Benchmark Codex on [Click and Requests](docs/evidence/2026-12-13/README.md) with independent feature checks and upstream regression tests. Add per-model README tables, serving routes, paired charts and a [release inventory](docs/evidence/2026-12-13/releases.json).
+
+- Recognize explicit GPT-6.3 Astra with v18 and preserve explicit model selection before the final stdin marker in Codex exec. [Paired Codex results](docs/evidence/2026-12-12/agentic/astra.md)
+- Add [agentic coding experiments](docs/evidence/2026-12-12/agentic/README.md), offline chart generation and stricter checks for archived coding evidence.
+
+- Document experimental OpenRouter API routes and reproducible evidence for 18 attempted models. Thirteen completed the fictional-ticket matrix and batch study. Record failed routes and observed increases alongside lower-use pairs. [OpenRouter study evidence](docs/evidence/2026-12-12/README.md)
+- Document the separate five-strategy OpenRouter coding study. [Coding study protocol and evidence](docs/evidence/2026-12-12/coding/README.md)
+- Codex: add `gpt-6.2-astra`, `gpt-6.2-sol` and `gpt-6.1-terra` to the catalogued models (base `codex-balanced-v18` profile, no deferred world state). These IDs are listed in OpenAI's Codex/API docs. `gpt-6.2-astra` has one preliminary matched coding-task pair; this is not validated reduction evidence. `gpt-6.2-sol` and `gpt-6.1-terra` remain unmeasured. See [`docs/evidence/2026-12-08/codex-gpt-6.2-astra-coding-task.json`](docs/evidence/2026-12-08/codex-gpt-6.2-astra-coding-task.json).
+
 ## 0.5.7 — 2026-10-11
 
 - Exit with a clear message and code 1 on unsupported Node.js instead of a `node:sqlite` stack trace (#72).

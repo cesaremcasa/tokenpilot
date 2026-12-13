@@ -8,9 +8,27 @@
 
 Local token measurement and efficiency treatments for AI coding command-line tools. TokenPilot wraps provider CLIs already installed on your machine; it does not proxy traffic or store prompts, responses, source code, or credentials.
 
+**Read the charts by task.** The first compares native CLI sessions, including OpenAI via Codex. The second tests preloading context on a four-file coding exercise through OpenRouter. The third covers ticket batching and two native coding tasks. Positive reduction means fewer tokens. Negative values mean more.
+
+**Ledger repair across 19 models.** In 32 of 38 attempted pairs, both solutions passed all 36 checks. Across those pairs, preloading cut calls from 66 to 34, tokens from 142,455 to 127,581 (10.44%) and reported cost by 4.59%. Eleven models used fewer tokens and five used more. This experimental strategy is separate from the installed CLI. [See every round and exclusion](docs/evidence/2026-12-13/cross/RESULTS.md).
+
+<!-- tokenpilot-overview:start -->
+[![Native models. OpenAI via Codex and xAI via Grok, with historical task-specific pairs kept separate from OpenRouter. No ChatGPT web.](docs/assets/native-models.svg)](docs/assets/native-models.svg)
+
+[![Ledger models. 19 models attempted via OpenRouter, including Kimi and Gemini, across 2 rounds of four-file JS ledger repair. Only both 36/36 passing counts. Experimental context policy, not an installed product.](docs/assets/ledger-models.svg)](docs/assets/ledger-models.svg)
+
+[ledger results](docs/evidence/2026-12-13/cross/RESULTS.md) · [ledger README](docs/evidence/2026-12-13/cross/README.md)
+
+[![TokenPilot measured token reductions: 13 OpenRouter ticket models and native GPT-6.3 Astra Click and Requests results](docs/assets/provider-overview.svg)](docs/assets/provider-overview.svg)
+
+Ticket classification and native coding use separate metrics and are never combined.
+
+[native Codex table](#openai-codex--agentic-coding) · [OpenRouter ticket table](#token-reduction-by-provider-and-model) · [agentic table](#agentic-coding) · [native project evidence](docs/evidence/2026-12-13/README.md) · [ticket evidence](docs/evidence/2026-12-12/README.md) · [agentic evidence](docs/evidence/2026-12-12/agentic/README.md)
+<!-- tokenpilot-overview:end -->
+
 ## Install and run
 
-Install the published 0.5.7 package from npm:
+[GitHub v0.5.7](https://github.com/cesaremcasa/tokenpilot/releases/tag/v0.5.7) and npm shipped identical archives in the [December 13 release check](docs/evidence/2026-12-13/releases.json). The new Astra selector handling and research scripts below are source changes awaiting release.
 
 Requires macOS or Linux with zsh or bash, Node.js 22.13.0+ in the 22.x line or 23.4.0 and later, npm, and at least one supported provider CLI already installed and authenticated. You do not need all four providers. Native Windows and PowerShell are not supported.
 
@@ -65,7 +83,108 @@ The capture below shows actual version/help stdout in a browser viewer; it is no
 
 ![Actual CLI version and help output capture](https://raw.githubusercontent.com/cesaremcasa/tokenpilot/main/docs/assets/cli-smoke.png)
 
-## Measured task results
+## OpenAI Codex • agentic coding
+
+We asked GPT-6.3 Astra to implement features in two upstream Python projects, document them and add regression tests. Each comparison starts from the same commit. Observe measures Codex with no optimization. TokenPilot v18 applies its native policy. Each row sums input (including cached input) and output across matched pairs for **one task**. Negative reduction means higher usage.
+
+<!-- native-models -->
+Provider | Model | Task | Pairs | Observe → v18 | Reduction | Pairs using fewer tokens
+---|---|---|---:|---:|---:|---:
+OpenAI Codex | `gpt-6.3-astra` | Click 8.2.1 | 3 | 253,299 → 207,359 | 18.14% | 2/3
+OpenAI Codex | `gpt-6.3-astra` | Requests 2.32.5 | 3 | 242,788 → 189,760 | 21.84% | 3/3
+OpenAI Codex | `gpt-6.3-astra` | Node version parser | 4 | 317,109 → 250,814 | 20.91% | 3/4
+OpenAI Codex | `gpt-6.3-astra` | Three-file dashboard | 3 | 249,963 → 257,747 | -3.11% | 0/3
+OpenAI Codex | `gpt-6.2-astra` | UTF-8 regression test | 1 | 118,608 → 72,049 | 39.25% | 1/1
+<!-- /native-models -->
+
+Across the two upstream projects, **5 of 6 pairs used fewer tokens**. The third Click pair used 802 more. Excluding cached input, new input plus output fell 44.87% on Click and 6.78% on Requests. Both arms met the same acceptance and regression checks. A parallel Click replay had pager failures that cleared in serial runs. These are task-specific token measurements, with no dollar estimate.
+
+![GPT-6.3 Astra token usage before and after on Click and Requests](docs/assets/astra-projects.svg)
+
+[Project results and exclusions](docs/evidence/2026-12-13/README.md) · [Test protocols](scripts/large-projects/verify.py) · [Earlier GPT-6.2 Astra single pair](docs/evidence/2026-12-08/codex-gpt-6.2-astra-coding-task.json)
+
+### Earlier GPT-6.3 Astra comparisons
+
+In a source checkout, `codex exec --model gpt-6.3-astra --json -` now accepts stdin with the explicit model recognized for treatment. This change is unreleased. We compared measurement only with TokenPilot v18 on the same tasks. **All three dashboard pairs used more tokens with v18** (249,963 → 257,747 overall, up 3.11%). The Node parser used 20.91% fewer tokens across four pairs (317,109 → 250,814). One pair saved 46,573 tokens, so the pooled result is sensitive to individual runs. [Inspect every attempt, check and total](docs/evidence/2026-12-12/agentic/astra.md).
+
+![Individual native Codex comparisons including increases](docs/assets/astra-coding.svg)
+
+## OpenRouter research • December 2026
+
+The optional research scripts run from a source checkout. Native CLI sessions stay with their original provider. The [model matrix](docs/PROVIDERS.md) lists 18 attempted API routes, 13 completed ticket benchmarks and the five unavailable routes.
+
+### Agentic coding
+
+In two small JavaScript projects, the agent could read files, edit and rerun tests. Each row below covers two rounds each with Claude Haiku 5.5 and Sonnet 5.5. All 32 arms passed their 22 final checks.
+
+**Loading the small workspace up front and shortening instructions** cut three-file dashboard calls from 9 to 4 and tokens from 22,693 to 13,494 (40.54%). Reported cost fell 24.97%. The one-file task used 17.62% fewer tokens overall, with one increase in four pairs. Guidance and snapshots alone increased tokens on both tasks. These policies are experimental and confined to the [API study](docs/evidence/2026-12-12/agentic/README.md).
+
+![Token and cost reductions including regressions for two agentic tasks](docs/assets/agentic-comparison.svg)
+
+Each cell shows tokens before → after and the reduction across two pairs per model. Negative values mean more tokens.
+
+<!-- coding-models -->
+Provider | Model | Task | Guidance | Prefetch
+---|---|---|---:|---:
+Anthropic | `claude-haiku-5.5` | One file | 3,382 → 4,107 (-21.44%) | 3,441 → 3,296 (4.21%)
+Anthropic | `claude-haiku-5.5` | Three files | 11,712 → 11,544 (1.43%) | 15,198 → 7,845 (48.38%)
+Anthropic | `claude-sonnet-5.5` | One file | 2,446 → 3,262 (-33.36%) | 2,446 → 1,554 (36.47%)
+Anthropic | `claude-sonnet-5.5` | Three files | 7,227 → 7,837 (-8.44%) | 7,495 → 5,649 (24.63%)
+<!-- /coding-models -->
+
+![Anthropic model results for both policies and tasks](docs/assets/agentic-models.svg)
+
+### Programming tasks
+
+Four models reimplemented three TokenPilot functions. Both solutions had to pass all 88 checks. **20 of 60 pairs qualified** across two series. Seven comparisons showed quality regressions. Context selection was the most consistent candidate for further testing, with no observed regression and lower total tokens in all five matched pairs across the two series.
+
+First series | Matched / attempted | Fewer tokens | Lower reported cost
+---|---:|---:|---:
+Select relevant type definitions | 3/8 | 47.72% | 26.33%
+Shorten requirements | 4/8 | 12.31% | 3.31%
+Batch three functions | 3/8 | 31.14% | 34.75%
+Reuse repeated file reads | 2/8 | 32.02% | 14.55%
+Lower reasoning effort | 3/8 | 3.83% | 6.53%
+
+These percentages cover only matched pairs. Only Claude Haiku 5.5 and Sonnet 5.5 qualified in the first series. The [coding report](docs/evidence/2026-12-12/coding/README.md) separates the DeepSeek and Qwen follow-up, unverified usage, failures and [per-model measurements](docs/evidence/2026-12-12/coding/AUDIT.md). These small samples do not establish equivalent quality on other projects.
+
+![Coding strategies, tokens and cost reductions for eligible pairs](docs/assets/coding-strategies.svg)
+
+### Ticket classification
+
+For 78 queues of three fictional maintenance tickets, batching reduced pooled tokens from 85,534 to 33,309 (61.06%) and reported cost by 55.40%. Five queues cost more. All labels passed. This separate [ticket experiment](docs/evidence/2026-12-12/README.md) measures a much simpler task than writing code.
+
+![Batching outcomes by model including cost increases](docs/assets/ticket-batching.svg)
+
+**Why did MiniMax M4 cost 45.61% more?** The same 18 tickets used 58.59% fewer tokens in six batches. Almost all the original input was cached. Uncached input rose from 24 to 404 tokens and output rose from 226 to 325. The provider reported $0.0009610 before and $0.0013993 after. These counters show how the mix changed, without isolating the price of each component.
+
+![MiniMax M4 cache, output and cost totals](docs/assets/minimax-cost.svg)
+
+### Token reduction by provider and model
+
+Each column has its own baseline and six matched pairs per row. The provider is the actual serving route reported by OpenRouter. The model ID identifies the publisher. These percentages apply only to ticket classification.
+
+<!-- ticket-models -->
+Serving provider | Model ID | Shorter prompt | Batched queue
+---|---|---:|---:
+Alibaba | `qwen/qwen4-max` | 654 → 552 (15.60%) | 1,983 → 864 (56.43%)
+Anthropic | `anthropic/claude-haiku-5.5` | 846 → 702 (17.02%) | 2,538 → 1,164 (54.14%)
+Anthropic | `anthropic/claude-opus-5.5` | 846 → 702 (17.02%) | 2,538 → 1,192 (53.03%)
+Anthropic | `anthropic/claude-sonnet-5.5` | 846 → 702 (17.02%) | 2,538 → 1,164 (54.14%)
+Baidu | `deepseek/deepseek-v4-pro` | 933 → 919 (1.50%) | 2,760 → 1,521 (44.89%)
+CoreWeave | `moonshotai/kimi-k2.7-code` | 857 → 716 (16.45%) | 2,527 → 1,305 (48.36%)
+Darkbloom | `qwen/qwen4-35b-a3b` | 677 → 548 (19.05%) | 2,043 → 886 (56.63%)
+Google AI Studio | `google/gemini-4-hydrogen` | 1,259 → 1,352 (-7.39%) | 4,137 → 1,613 (61.01%)
+Google AI Studio | `google/gemini-4-neon` | 1,719 → 1,488 (13.44%) | 5,209 → 2,287 (56.10%)
+Minimax | `minimax/minimax-m4` | 1,710 → 1,620 (5.26%) | 5,074 → 2,101 (58.59%)
+Wafer | `deepseek/deepseek-v4.1-flash` | 891 → 732 (17.85%) | 2,665 → 1,357 (49.08%)
+xAI | `x-ai/grok-4.6` | 8,893 → 8,769 (1.39%) | 26,436 → 9,135 (65.44%)
+xAI | `x-ai/grok-4.7` | 8,311 → 8,226 (1.02%) | 25,086 → 8,720 (65.24%)
+<!-- /ticket-models -->
+
+December 12 ticket study only. No matched API data for OpenAI `gpt-5.5`, `gpt-6.1-terra`, `gpt-6.2-sol`, `gpt-6.3-astra` (HTTP 403) or Moonshot `kimi-k3` (HTTP 429). Native Codex results are independent of these API routes. Kimi K3 subsequently completed both [December 13 ledger rounds](docs/evidence/2026-12-13/cross/RESULTS.md).
+
+## Historical native CLI task results
 
 On October 6, 2026, one paired observe/reduce task was recorded for each listed model. The measured change in total input plus output was at least 42% for 6 of 9 OpenAI models and 4 of 4 Grok models. These are individual controlled-task observations, not universal estimates; one pair per model gives no statistical equivalence guarantee. Claude, Kimi, and Grok Bot results are unproven.
 

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="992" viewBox="0 0 1200 992" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">MiniMax M4 summed totals: 18 single requests versus 6 batch requests</title>
+<desc id="d">Sums over all records per mode (18 single, 6 batch). input: single 4,848, batch 1,776, change -63.37%; cached: single 4,824, batch 1,372, change -71.56%; uncached: single 24, batch 404, change +1583.33%; output: single 226, batch 325, change +43.81%; reasoning: single 192, batch 289, change +50.52%; total tokens: single 5,074, batch 2,101, change -58.59%; USD cost: single $0.0009610, batch $0.0013993, change +45.61%. Reasoning tokens are a subset of output tokens.</desc>
+<rect width="1200" height="992" fill="#ffffff"/>
+<text x="60" y="60" font-size="28" font-weight="700" fill="#1f2937">MiniMax M4: single vs batch, summed totals per mode</text>
+<text x="60" y="96" font-size="18" fill="#1f2937">total tokens -58.59%, USD cost +45.61% (batch total vs single total)</text>
+<text x="60" y="124" font-size="15" fill="#4b5563">single = sum over 18 single-mode records; batch = sum over 6 batch-mode records. Record counts differ; values are not averages.</text>
+<rect x="60" y="140" width="18" height="18" fill="#1f5fa8"/>
+<text x="88" y="154" font-size="15" fill="#1f2937">single (18 records)</text>
+<rect x="260" y="140" width="18" height="18" fill="#0f766e"/>
+<text x="288" y="154" font-size="15" fill="#1f2937">batch (6 records)</text>
+<text x="1000" y="154" font-size="15" font-weight="700" fill="#b45309">change (batch vs single)</text>
+<line x1="60" y1="178" x2="1140" y2="178" stroke="#d1d5db" stroke-width="1"/>
+<text x="60" y="226" font-size="20" font-weight="700" fill="#1f2937">input</text>
+<rect x="260" y="190" width="520.0" height="26" fill="#1f5fa8"><title>single sum: 4,848</title></rect>
+<text x="792.0" y="209" font-size="15" fill="#1f2937">single sum 4,848</text>
+<rect x="260" y="226" width="190.5" height="26" fill="#0f766e"><title>batch sum: 1,776</title></rect>
+<text x="462.5" y="245" font-size="15" fill="#1f2937">batch sum 1,776</text>
+<text x="1000" y="230" font-size="24" font-weight="700" fill="#b45309">-63.37%</text>
+<line x1="60" y1="274" x2="1140" y2="274" stroke="#d1d5db" stroke-width="1"/>
+<text x="60" y="322" font-size="20" font-weight="700" fill="#1f2937">cached</text>
+<rect x="260" y="286" width="520.0" height="26" fill="#1f5fa8"><title>single sum: 4,824</title></rect>
+<text x="792.0" y="305" font-size="15" fill="#1f2937">single sum 4,824</text>
+<rect x="260" y="322" width="147.9" height="26" fill="#0f766e"><title>batch sum: 1,372</title></rect>
+<text x="419.9" y="341" font-size="15" fill="#1f2937">batch sum 1,372</text>
+<text x="1000" y="326" font-size="24" font-weight="700" fill="#b45309">-71.56%</text>
+<line x1="60" y1="370" x2="1140" y2="370" stroke="#d1d5db" stroke-width="1"/>
+<text x="60" y="418" font-size="20" font-weight="700" fill="#1f2937">uncached</text>
+<rect x="260" y="382" width="30.9" height="26" fill="#1f5fa8"><title>single sum: 24</title></rect>
+<text x="302.9" y="401" font-size="15" fill="#1f2937">single sum 24</text>
+<rect x="260" y="418" width="520.0" height="26" fill="#0f766e"><title>batch sum: 404</title></rect>
+<text x="792.0" y="437" font-size="15" fill="#1f2937">batch sum 404</text>
+<text x="1000" y="422" font-size="24" font-weight="700" fill="#b45309">+1583.33%</text>
+<line x1="60" y1="466" x2="1140" y2="466" stroke="#d1d5db" stroke-width="1"/>
+<text x="60" y="514" font-size="20" font-weight="700" fill="#1f2937">output</text>
+<rect x="260" y="478" width="361.6" height="26" fill="#1f5fa8"><title>single sum: 226</title></rect>
+<text x="633.6" y="497" font-size="15" fill="#1f2937">single sum 226</text>
+<rect x="260" y="514" width="520.0" height="26" fill="#0f766e"><title>batch sum: 325</title></rect>
+<text x="792.0" y="533" font-size="15" fill="#1f2937">batch sum 325</text>
+<text x="1000" y="518" font-size="24" font-weight="700" fill="#b45309">+43.81%</text>
+<line x1="60" y1="562" x2="1140" y2="562" stroke="#d1d5db" stroke-width="1"/>
+<text x="80" y="610" font-size="20" font-weight="700" fill="#1f2937">reasoning</text>
+<text x="80" y="632" font-size="13" fill="#4b5563">subset of output</text>
+<rect x="260" y="574" width="345.5" height="26" fill="#1f5fa8"><title>single sum: 192</title></rect>
+<text x="617.5" y="593" font-size="15" fill="#1f2937">single sum 192</text>
+<rect x="260" y="610" width="520.0" height="26" fill="#0f766e"><title>batch sum: 289</title></rect>
+<text x="792.0" y="629" font-size="15" fill="#1f2937">batch sum 289</text>
+<text x="1000" y="614" font-size="24" font-weight="700" fill="#b45309">+50.52%</text>
+<line x1="60" y1="658" x2="1140" y2="658" stroke="#d1d5db" stroke-width="1"/>
+<text x="60" y="706" font-size="20" font-weight="700" fill="#1f2937">total tokens</text>
+<rect x="260" y="670" width="520.0" height="26" fill="#1f5fa8"><title>single sum: 5,074</title></rect>
+<text x="792.0" y="689" font-size="15" fill="#1f2937">single sum 5,074</text>
+<rect x="260" y="706" width="215.3" height="26" fill="#0f766e"><title>batch sum: 2,101</title></rect>
+<text x="487.3" y="725" font-size="15" fill="#1f2937">batch sum 2,101</text>
+<text x="1000" y="710" font-size="24" font-weight="700" fill="#b45309">-58.59%</text>
+<line x1="60" y1="754" x2="1140" y2="754" stroke="#d1d5db" stroke-width="1"/>
+<text x="60" y="802" font-size="20" font-weight="700" fill="#1f2937">USD cost</text>
+<rect x="260" y="766" width="357.1" height="26" fill="#1f5fa8"><title>single sum: $0.0009610</title></rect>
+<text x="629.1" y="785" font-size="15" fill="#1f2937">single sum $0.0009610</text>
+<rect x="260" y="802" width="520.0" height="26" fill="#0f766e"><title>batch sum: $0.0013993</title></rect>
+<text x="792.0" y="821" font-size="15" fill="#1f2937">batch sum $0.0013993</text>
+<text x="1000" y="806" font-size="24" font-weight="700" fill="#b45309">+45.61%</text>
+<line x1="60" y1="850" x2="1140" y2="850" stroke="#d1d5db" stroke-width="1"/>
+<text x="60" y="882" font-size="14" fill="#4b5563">Each metric is scaled independently to its larger sum; compare bar length only within a metric. uncached = input - cached.</text>
+<text x="60" y="906" font-size="14" fill="#4b5563">Source: docs/evidence/2026-12-12/batch-minimax-m4.json. Sums and percent changes computed with Decimal; percents rounded to 0.01.</text>
+</svg>

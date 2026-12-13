@@ -21,11 +21,13 @@ describe("session cache percentages", () => {
   }
 
   it("excludes output and treats cache creation as non-reused input", () => scenario((_db, report, add) => {
-    add({ inputNew: 50, inputCached: 50, cacheCreated: 25, output: 900 }, 0, "codex-otlp-metrics-v2");
+    const id = add({ inputNew: 50, inputCached: 50, cacheCreated: 25, output: 900 }, 0, "codex-otlp-metrics-v2");
     const text = reportSummaryMarkdown(report());
     expect(text).toContain("Cache reuse: 50%");
     expect(text).toContain("Uncached input: 50%");
-    expect(text).not.toContain("900");
+    // Both the session UUID and ISO milliseconds can legitimately contain 900.
+    const session = report().sessions.find(session => session.id === id)!;
+    expect(text.replace(`Session: ${id} · ${session.startedAt}`, "")).not.toContain("900");
     expect(text.toLowerCase()).not.toContain("reduction");
   }));
 

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="650" viewBox="0 0 1000 650" role="img" aria-labelledby="t d" font-family="Helvetica,Arial,sans-serif">
+<title id="t">TokenPilot measured token reductions by provider and model</title>
+<desc id="d">Horizontal bars show batched-queue token reduction for 13 OpenRouter ticket models, then separate native GPT-6.3 Astra Click and Requests coding results.</desc>
+<rect width="1000" height="650" fill="#fff"/>
+<text x="24" y="34" font-size="22" font-weight="700" fill="#1b2a5c">Token reduction by provider and model</text>
+<text x="24" y="56" font-size="13" fill="#333">December 2026 · Controlled comparisons · Results are specific to each task</text>
+<text x="24" y="90" font-size="15" font-weight="700" fill="#1b2a5c">OpenRouter · Ticket classification · Three calls vs. one batch · 6 matched pairs per model</text>
+<text x="24" y="114" font-size="12" font-weight="700" fill="#111" text-anchor="start">Serving provider</text>
+<text x="150" y="114" font-size="12" font-weight="700" fill="#111" text-anchor="start">Model ID</text>
+<text x="372" y="114" font-size="12" font-weight="700" fill="#111" text-anchor="start">Token reduction</text>
+<text x="976" y="114" font-size="12" font-weight="700" fill="#111" text-anchor="end">Tokens before → after</text>
+<line x1="372.0" y1="120" x2="372.0" y2="447" stroke="#c9d1db" stroke-width="1"/>
+<text x="372.0" y="463" font-size="11" fill="#333" text-anchor="middle">0%</text>
+<line x1="464.0" y1="120" x2="464.0" y2="447" stroke="#c9d1db" stroke-width="1"/>
+<text x="464.0" y="463" font-size="11" fill="#333" text-anchor="middle">20%</text>
+<line x1="556.0" y1="120" x2="556.0" y2="447" stroke="#c9d1db" stroke-width="1"/>
+<text x="556.0" y="463" font-size="11" fill="#333" text-anchor="middle">40%</text>
+<line x1="648.0" y1="120" x2="648.0" y2="447" stroke="#c9d1db" stroke-width="1"/>
+<text x="648.0" y="463" font-size="11" fill="#333" text-anchor="middle">60%</text>
+<rect x="16" y="117" width="968" height="25" fill="#f2f6fa"/>
+<text x="24" y="134" font-size="12" fill="#111">xAI</text>
+<text x="150" y="134" font-size="12" font-family="Menlo,Consolas,monospace" fill="#111">x-ai/grok-4.6</text>
+<rect x="372" y="122" width="301.0" height="16" rx="8" fill="#4f46e5"/>
+<text x="681.0" y="134" font-size="12" font-weight="700" fill="#111">65.44%</text>
+<text x="976" y="134" font-size="12" fill="#111" text-anchor="end">26,436 → 9,135</text>
+<text x="24" y="159" font-size="12" fill="#111">xAI</text>
+<text x="150" y="159" font-size="12" font-family="Menlo,Consolas,monospace" fill="#111">x-ai/grok-4.7</text>
+<rect x="372" y="147" width="300.1" height="16" rx="8" fill="#4f46e5"/>
+<text x="680.1" y="159" font-size="12" font-weight="700" fill="#111">65.24%</text>
+<text x="976" y="159" font-size="12" fill="#111" text-anchor="end">25,086 → 8,720</text>
+<rect x="16" y="167" width="968" height="25" fill="#f2f6fa"/>
+<text x="24" y="184" font-size="12" fill="#111">Google AI Studio</text>
+<text x="150" y="184" font-size="12" font-family="Menlo,Consolas,monospace" fill="#111">google/gemini-4-hydrogen</text>
+<rect x="372" y="172" width="280.6" height="16" rx="8" fill="#4f46e5"/>
+<text x="660.6" y="184" font-size="12" font-weight="700" fill="#111">61.01%</text>
+<text x="976" y="184" font-size="12" fill="#111" text-anchor="end">4,137 → 1,613</text>
+<text x="24" y="209" font-size="12" fill="#111">Minimax</text>
+<text x="150" y="209" font-size="12" font-family="Menlo,Consolas,monospace" fill="#111">minimax/minimax-m4</text>
+<rect x="372" y="197" width="269.5" height="16" rx="8" fill="#4f46e5"/>
+<text x="649.5" y="209" font-size="12" font-weight="700" fill="#111">58.59%</text>
+<text x="976" y="209" font-size="12" fill="#111" text-anchor="end">5,074 → 2,101</text>
+<rect x="16" y="217" width="968" height="25" fill="#f2f6fa"/>
+<text x="24" y="234" font-size="12" fill="#111">Darkbloom</text>
+<text x="150" y="234" font-size="12" font-family="Menlo,Consolas,monospace" fill="#111">qwen/qwen4-35b-a3b</text>
+<rect x="372" y="222" width="260.5" height="16" rx="8" fill="#4f46e5"/>
+<text x="640.5" y="234" font-size="12" font-weight="700" fill="#111">56.63%</text>
+<text x="976" y="234" font-size="12" fill="#111" text-anchor="end">2,043 → 886</text>
+<text x="24" y="259" font-size="12" fill="#111">Alibaba</text>
+<text x="150" y="259" font-size="12" font-family="Menlo,Consolas,monospace" fill="#111">qwen/qwen4-max</text>
+<rect x="372" y="247" width="259.6" height="16" rx="8" fill="#4f46e5"/>
+<text x="639.6" y="259" font-size="12" font-weight="700" fill="#111">56.43%</text>
+<text x="976" y="259" font-size="12" fill="#111" text-anchor="end">1,983 → 864</text>
+<rect x="16" y="267" width="968" height="25" fill="#f2f6fa"/>
+<text x="24" y="284" font-size="12" fill="#111">Google AI Studio</text>
+<text x="150" y="284" font-size="12" font-family="Menlo,Consolas,monospace" fill="#111">google/gemini-4-neon</text>
+<rect x="372" y="272" width="258.1" height="16" rx="8" fill="#4f46e5"/>
+<text x="638.1" y="284" font-size="12" font-weight="700" fill="#111">56.10%</text>
+<text x="976" y="284" font-size="12" fill="#111" text-anchor="end">5,209 → 2,287</text>
+<text x="24" y="309" font-size="12" fill="#111">Anthropic</text>
+<text x="150" y="309" font-size="12" font-family="Menlo,Consolas,monospace" fill="#111">anthropic/claude-haiku-5.5</text>
+<rect x="372" y="297" width="249.0" height="16" rx="8" fill="#4f46e5"/>
+<text x="629.0" y="309" font-size="12" font-weight="700" fill="#111">54.14%</text>
+<text x="976" y="309" font-size="12" fill="#111" text-anchor="end">2,538 → 1,164</text>
+<rect x="16" y="317" width="968" height="25" fill="#f2f6fa"/>
+<text x="24" y="334" font-size="12" fill="#111">Anthropic</text>
+<text x="150" y="334" font-size="12" font-family="Menlo,Consolas,monospace" fill="#111">anthropic/claude-sonnet-5.5</text>
+<rect x="372" y="322" width="249.0" height="16" rx="8" fill="#4f46e5"/>
+<text x="629.0" y="334" font-size="12" font-weight="700" fill="#111">54.14%</text>
+<text x="976" y="334" font-size="12" fill="#111" text-anchor="end">2,538 → 1,164</text>
+<text x="24" y="359" font-size="12" fill="#111">Anthropic</text>
+<text x="150" y="359" font-size="12" font-family="Menlo,Consolas,monospace" fill="#111">anthropic/claude-opus-5.5</text>
+<rect x="372" y="347" width="243.9" height="16" rx="8" fill="#4f46e5"/>
+<text x="623.9" y="359" font-size="12" font-weight="700" fill="#111">53.03%</text>
+<text x="976" y="359" font-size="12" fill="#111" text-anchor="end">2,538 → 1,192</text>
+<rect x="16" y="367" width="968" height="25" fill="#f2f6fa"/>
+<text x="24" y="384" font-size="12" fill="#111">Wafer</text>
+<text x="150" y="384" font-size="12" font-family="Menlo,Consolas,monospace" fill="#111">deepseek/deepseek-v4.1-flash</text>
+<rect x="372" y="372" width="225.8" height="16" rx="8" fill="#4f46e5"/>
+<text x="605.8" y="384" font-size="12" font-weight="700" fill="#111">49.08%</text>
+<text x="976" y="384" font-size="12" fill="#111" text-anchor="end">2,665 → 1,357</text>
+<text x="24" y="409" font-size="12" fill="#111">CoreWeave</text>
+<text x="150" y="409" font-size="12" font-family="Menlo,Consolas,monospace" fill="#111">moonshotai/kimi-k2.7-code</text>
+<rect x="372" y="397" width="222.5" height="16" rx="8" fill="#4f46e5"/>
+<text x="602.5" y="409" font-size="12" font-weight="700" fill="#111">48.36%</text>
+<text x="976" y="409" font-size="12" fill="#111" text-anchor="end">2,527 → 1,305</text>
+<rect x="16" y="417" width="968" height="25" fill="#f2f6fa"/>
+<text x="24" y="434" font-size="12" fill="#111">Baidu</text>
+<text x="150" y="434" font-size="12" font-family="Menlo,Consolas,monospace" fill="#111">deepseek/deepseek-v4-pro</text>
+<rect x="372" y="422" width="206.5" height="16" rx="8" fill="#4f46e5"/>
+<text x="586.5" y="434" font-size="12" font-weight="700" fill="#111">44.89%</text>
+<text x="976" y="434" font-size="12" fill="#111" text-anchor="end">2,760 → 1,521</text>
+<rect x="24" y="480" width="952" height="160" rx="8" fill="#eef3f8" stroke="#8fa3b8" stroke-width="2"/>
+<text x="40" y="504" font-size="16" font-weight="700" fill="#1b2a5c">Native GPT-6.3 Astra coding results (separate from tickets)</text>
+<text x="40" y="522" font-size="12" fill="#222">Codex observe vs TokenPilot v18. Input incl. cached plus output, 3 matched pairs per task.</text>
+<text x="40" y="552" font-size="16" font-weight="700" fill="#111">Click 8.2.1</text>
+<text x="476" y="558" font-size="21" font-weight="700" fill="#0a5c33" text-anchor="end">18.14% fewer</text>
+<rect x="40" y="566" width="400" height="20" rx="3" fill="#444"/>
+<text x="48" y="581" font-size="12" fill="#fff">Observe 253,299</text>
+<rect x="40" y="592" width="327.5" height="20" rx="3" fill="#0a6b3d"/>
+<text x="48" y="607" font-size="12" fill="#fff">TokenPilot v18 207,359</text>
+<text x="40" y="630" font-size="12" fill="#222">2/3 pairs used fewer tokens</text>
+<text x="516" y="552" font-size="16" font-weight="700" fill="#111">Requests 2.32.5</text>
+<text x="952" y="558" font-size="21" font-weight="700" fill="#0a5c33" text-anchor="end">21.84% fewer</text>
+<rect x="516" y="566" width="400" height="20" rx="3" fill="#444"/>
+<text x="524" y="581" font-size="12" fill="#fff">Observe 242,788</text>
+<rect x="516" y="592" width="312.6" height="20" rx="3" fill="#0a6b3d"/>
+<text x="524" y="607" font-size="12" fill="#fff">TokenPilot v18 189,760</text>
+<text x="516" y="630" font-size="12" fill="#222">3/3 pairs used fewer tokens</text>
+</svg>

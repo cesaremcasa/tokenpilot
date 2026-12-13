@@ -41,6 +41,8 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "study:openrouter": "npm run build && node scripts/openrouter-study.mjs",
+    "benchmark:codex": "npm run build && node scripts/benchmark-codex.mjs",
     "check": "tsc --noEmit -p tsconfig.json",
     "lint": "eslint .",
     "test": "vitest run",
