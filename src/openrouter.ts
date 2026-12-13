@@ -17,6 +17,8 @@ export interface OpenRouterRequest {
   maxInputUsdPerMillion: number;
   maxOutputUsdPerMillion: number;
   provider?: string;
+  effort?: "none" | "low" | "medium";
+  onIncomplete?: (metrics: Omit<OpenRouterCompletion, "answer">) => void;
 }
 
 export interface OpenRouterCompletion {
@@ -113,6 +115,7 @@ export async function complete(options: OpenRouterRequest): Promise<OpenRouterCo
       model,
       messages: [{ role: "user", content: prompt }],
       max_tokens: maxTokens,
+      ...(options.effort ? { reasoning: { effort: options.effort } } : {}),
       stream: false,
       usage: { include: true },
       provider: {
@@ -129,14 +132,9 @@ export async function complete(options: OpenRouterRequest): Promise<OpenRouterCo
   }
   const choice = Array.isArray(response.choices) ? record(response.choices[0]) : undefined;
   const answer = record(choice?.message)?.content;
-  if (
-    typeof answer !== "string" || !answer.trim() || choice?.error != null ||
-    choice?.finish_reason === "error" ||
-    typeof response.provider !== "string" || !response.provider.trim()
-  ) {
-    throw new Error("OpenRouter did not return a text answer and provider.");
+  if (typeof response.provider !== "string" || !response.provider.trim()) {
+    throw new Error("OpenRouter did not return a provider.");
   }
-
   const usage = record(response.usage);
   const input = usage?.prompt_tokens;
   const output = usage?.completion_tokens;
@@ -156,9 +154,15 @@ export async function complete(options: OpenRouterRequest): Promise<OpenRouterCo
     throw new Error("OpenRouter returned inconsistent token details.");
   }
 
-  return {
-    answer, provider: response.provider, model, input, output, total, cost,
+  const metrics = {
+    provider: response.provider, model, input, output, total, cost,
     ...(cached == null ? {} : { cached }),
     ...(reasoning == null ? {} : { reasoning }),
   };
+  if (typeof answer !== "string" || !answer.trim() || choice?.error != null ||
+      choice?.finish_reason === "error" || choice?.finish_reason === "length") {
+    options.onIncomplete?.(metrics);
+    throw new Error("OpenRouter did not return a complete answer.");
+  }
+  return { answer, ...metrics };
 }

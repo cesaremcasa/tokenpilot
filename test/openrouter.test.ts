@@ -87,6 +87,21 @@ describe("OpenRouter API", () => {
     });
   });
 
+  it.each(["low", "medium"] as const)("requests explicit %s reasoning only in a configured trial", async effort => {
+    const mock = stubResponse(result);
+    await complete({ ...options, effort });
+    expect(JSON.parse(mock.mock.calls[0][1].body).reasoning).toEqual({ effort });
+  });
+
+  it("retains verified usage alone when the response hits the token limit", async () => {
+    const onIncomplete = vi.fn();
+    stubResponse({ ...result, choices: [{ finish_reason: "length", message: { content: "partial" } }] });
+    await expect(complete({ ...options, onIncomplete })).rejects.toThrow("complete answer");
+    expect(onIncomplete).toHaveBeenCalledWith({
+      provider: result.provider, model: result.model, input: 20, output: 10, total: 30, cost: usage.cost
+    });
+  });
+
   it("preserves observed zero cache hits and reasoning tokens without counting cache writes", async () => {
     const fetchMock = stubResponse({
       ...result,

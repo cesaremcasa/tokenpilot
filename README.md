@@ -65,7 +65,29 @@ The capture below shows actual version/help stdout in a browser viewer; it is no
 
 ![Actual CLI version and help output capture](https://raw.githubusercontent.com/cesaremcasa/tokenpilot/main/docs/assets/cli-smoke.png)
 
-## Measured task results
+## OpenRouter research • December 2026
+
+The optional research scripts run from a source checkout. Native CLI sessions stay with their original provider. The [model matrix](docs/PROVIDERS.md) lists 18 attempted API routes, 13 completed ticket benchmarks and the five unavailable routes.
+
+### Programming tasks
+
+Four models reimplemented three TokenPilot functions. Both solutions had to pass all 88 checks. **20 of 60 pairs qualified** across two series. Seven comparisons showed quality regressions. Context selection was the most consistent candidate for further testing, with no observed regression and lower total tokens in all five matched pairs across the two series.
+
+First series | Matched / attempted | Fewer tokens | Lower reported cost
+---|---:|---:|---:
+Select relevant type definitions | 3/8 | 47.72% | 26.33%
+Shorten requirements | 4/8 | 12.31% | 3.31%
+Batch three functions | 3/8 | 31.14% | 34.75%
+Reuse repeated file reads | 2/8 | 32.02% | 14.55%
+Lower reasoning effort | 3/8 | 3.83% | 6.53%
+
+These percentages cover only matched pairs. Only Claude Haiku 5.5 and Sonnet 5.5 qualified in the first series. The [coding report](docs/evidence/2026-12-12/coding/README.md) separates the DeepSeek and Qwen follow-up, unverified usage, failures and [per-model measurements](docs/evidence/2026-12-12/coding/AUDIT.md). These small samples do not establish equivalent quality on other projects.
+
+### Ticket classification
+
+For 78 queues of three fictional maintenance tickets, batching reduced pooled tokens from 85,534 to 33,309 (61.06%) and reported cost by 55.40%. Five queues cost more. All labels passed. This separate [ticket experiment](docs/evidence/2026-12-12/README.md) measures a much simpler task than writing code.
+
+## Historical native CLI task results
 
 On October 6, 2026, one paired observe/reduce task was recorded for each listed model. The measured change in total input plus output was at least 42% for 6 of 9 OpenAI models and 4 of 4 Grok models. These are individual controlled-task observations, not universal estimates; one pair per model gives no statistical equivalence guarantee. Claude, Kimi, and Grok Bot results are unproven.
 

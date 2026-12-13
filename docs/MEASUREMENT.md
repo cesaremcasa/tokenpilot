@@ -37,6 +37,15 @@ Explicit `codex exec --json` sessions use the documented `turn.completed.usage` 
 
 Codex and Grok reports retain `reasoning` as a separate detail counter while treating it as included in `output` for total, token-pressure, and API-equivalent calculations. It is not added a second time.
 
+## Experimental OpenRouter API measurements
+
+The December 12, 2026 study used OpenRouter response counters and per-response USD on fictional maintenance tickets. Complete tokens include prompt and completion tokens. Cached input and reasoning are subsets of those counters. Only complete matched pairs enter comparisons. HTTP rejections have no measured token or cost values. The key usage endpoint is a separate accounting source and is reported independently. [OpenRouter study evidence and audit commands](evidence/2026-12-12/README.md)
+
+- **Prompt shortening.** The matrix covered 78 matched pairs across 13 of 18 attempted model routes. All 156 label responses passed. Pooled totals went from 28,442 to 27,028 tokens and from USD 0.05348459522 to USD 0.05268166604. Fourteen pairs used more tokens and 21 cost more. The separate pilot contained 12 matched pairs and is excluded from these matrix totals.
+- **Batching three queued tickets.** The study compared three separate calls against one batch for each of 78 matched queues across 13 model routes. All 312 responses passed the expected-label checks. Pooled totals went from 85,534 to 33,309 tokens (61.058% lower) and from USD 0.15963991480 to USD 0.07119310566 (55.404% lower). Every queue used fewer tokens and five cost more. The median paired decreases were 55.04% in tokens and 47.82% in USD. MiniMax M4's pooled batch cost rose despite lower token use.
+
+The pooled percentages weight higher-volume or more expensive calls more heavily. The matrix repeats three ticket tasks and the batch study permutes those same tickets. Queue wait time is outside the batch measurement. The scope is API ticket classification with known labels. Coding experiments use a separate five-strategy protocol and evidence record. [OpenRouter coding study](evidence/2026-12-12/coding/README.md)
+
 ## Cache-shift detector
 
 A decrease in new input is not automatically a reduction. If cache reads rise in the opposite direction by at least half the magnitude of the new-input decrease and the complete total changes by less than 2%, TokenPilot labels the result `cache-shift`.
@@ -87,7 +96,7 @@ Latency uses the baseline and treatment median session durations. A faster resul
 
 ## Optional API-equivalent USD
 
-TokenPilot never fetches prices or guesses the model. A user may manually create and select a versioned pricing profile. The complete rate snapshot is attached at session start so historical calculations remain reproducible.
+The native session report does not fetch prices or guess the model. A user may manually create and select a versioned pricing profile. The complete rate snapshot is attached at session start so historical calculations remain reproducible.
 
 USD appears only when every published category has a compatible selected rate. Cache reads use the cached-input rate, cache creation uses its own rate, and separately counted reasoning is priced only when explicitly configured. Codex/Grok reasoning is already within output and is not charged twice. A provider total without categories receives no conversion.
 

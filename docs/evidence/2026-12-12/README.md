@@ -1,5 +1,7 @@
 # OpenRouter efficiency study, December 12, 2026 (New York)
 
+See also the [five-strategy coding study](coding/README.md) and its [model-level audit](coding/AUDIT.md). The totals below cover ticket experiments only.
+
 Exploratory paired tests on three fictional maintenance tickets. Each task requires one exact priority label. No private tickets, human activity or native CLI measurements are involved. OpenRouter usage and elapsed times were observed. Trigger times and operator labels are fixtures, never evidence of real human attribution. In the matrix the timing rule abstained on 52/156 inputs at dispatch and 121/156 after adding measured latency. This illustrates a timing confound.
 
 ## Shortening the prompt
@@ -42,6 +44,6 @@ All 312 API responses passed their label checks. Across 78 matched queues, 234 b
 
 Run `python3 scripts/audit-batch.py` to recompute the table, cached input, reasoning, costs and timings. A paid replay for one model uses `node scripts/openrouter-batch.mjs anthropic/claude-haiku-5.5 new-file.jsonl` after build, with the key in the environment. A replay uses live routes and may differ. The per-process guard is USD 0.50. Queue wait time is excluded.
 
-## Accounting across all rounds
+## Accounting across ticket rounds
 
 From zero initial usage, the OpenRouter key endpoint reported USD 0.338713877 used after settlement checks. The 492 verified responses sum to USD 0.33871389572, a difference of USD 0.00000001872. Keep these distinct. HTTP failures have no assigned token or cost values. The run contained 498 attempted chat calls including six rejected requests. All spending figures exclude local software tests.
