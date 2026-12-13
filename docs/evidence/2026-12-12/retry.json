@@ -1,0 +1,3 @@
+[
+{"file":"data-retry-kimi-k3.jsonl","sha256":"176d2ae973ef41ff241b72991f9797ed2b602a5a30e989a5a3efb57a02b11b2e","events":[{"type":"plan","version":2,"started":"2026-12-13T02:34:48.971Z","models":["moonshotai/kimi-k3"],"pairs":6,"budget":0.3,"syntheticTriggers":true},{"type":"request","model":"moonshotai/kimi-k3","index":0,"mode":"observe","route":"wafer"},{"type":"stop","reason":"unverified-response","model":"moonshotai/kimi-k3","index":0,"mode":"observe","httpStatus":"429","verifiedSpend":0}]}
+]

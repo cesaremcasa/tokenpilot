@@ -82,7 +82,8 @@ async function main() {
             result = await complete({key,model,prompt:t.prompt,maxTokens:512,provider:route,
               maxInputUsdPerMillion:8,maxOutputUsdPerMillion:40});
           } catch (error) {
-            log({type:"stop",reason:"unverified-response",model,index,mode,verifiedSpend:spent});
+            const httpStatus = /^OpenRouter returned HTTP (\d{3})\.$/.exec(error.message)?.[1];
+            log({type:"stop",reason:"unverified-response",model,index,mode,httpStatus,verifiedSpend:spent});
             throw error;
           }
           const latencyMs = Math.round(performance.now()-started);
