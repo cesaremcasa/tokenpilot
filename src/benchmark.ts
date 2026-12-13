@@ -51,11 +51,16 @@ export function benchmarkArmOrder(pairIndex: number): BenchmarkArm[] {
 }
 
 function completeTotal(run: BenchmarkRunResult): number | undefined {
-  return Number.isSafeInteger(run.reportedTotal)
-    && (run.reportedTotal ?? -1) >= 0
-    && run.reportedTotalIncludesCachedInput === true
-    ? run.reportedTotal
-    : undefined;
+  const total = run.reportedTotal;
+  if (total === undefined || !Number.isSafeInteger(total) || total < 0
+    || run.reportedTotalIncludesCachedInput !== true) return undefined;
+  if (run.source === "codex-exec-json-usage-v1") {
+    const parts = [run.inputNew, run.inputCached, run.output];
+    if (!parts.every((part) => part !== undefined && Number.isSafeInteger(part) && part >= 0)) return undefined;
+    const sum = (parts as number[]).reduce((acc, part) => acc + part, 0);
+    if (!Number.isSafeInteger(sum) || sum !== total) return undefined;
+  }
+  return total;
 }
 
 function hasPassedChecks(run: BenchmarkRunResult): boolean {
@@ -84,6 +89,8 @@ export function evaluateBenchmarkPair(
     || !balanced.cliVersion || balanced.cliVersion !== observe.cliVersion
     || !balanced.comparisonProfile
     || balanced.comparisonProfile !== observe.comparisonProfile) reasons.push("provider-version-or-profile-mismatch");
+  if (balanced.runId === observe.runId) reasons.push("duplicate-run-id");
+  if (balanced.checks.length !== observe.checks.length) reasons.push("check-count-mismatch");
   if (order.length !== 2 || order[0] !== runs[0]?.mode || order[1] !== runs[1]?.mode) reasons.push("arm-order-mismatch");
   if (!balanced.optimizationApplied || !balanced.optimizationProfile
     || balanced.optimizationProfile !== balanced.comparisonProfile

@@ -8,6 +8,14 @@
 
 Local token measurement and efficiency treatments for AI coding command-line tools. TokenPilot wraps provider CLIs already installed on your machine; it does not proxy traffic or store prompts, responses, source code, or credentials.
 
+<!-- tokenpilot-overview:start -->
+[![TokenPilot measured token reductions: 13 OpenRouter ticket models, native GPT-6.3 Astra Click and Requests results, and five unavailable API models](docs/assets/provider-overview.svg)](docs/assets/provider-overview.svg)
+
+Ticket classification and native coding use separate metrics and are never combined.
+
+[native Codex table](#openai-codex--agentic-coding) · [OpenRouter ticket table](#token-reduction-by-provider-and-model) · [agentic table](#agentic-coding) · [native project evidence](docs/evidence/2026-12-13/README.md) · [ticket evidence](docs/evidence/2026-12-12/README.md) · [agentic evidence](docs/evidence/2026-12-12/agentic/README.md)
+<!-- tokenpilot-overview:end -->
+
 ## Install and run
 
 [GitHub v0.5.7](https://github.com/cesaremcasa/tokenpilot/releases/tag/v0.5.7) and npm shipped identical archives in the [December 13 release check](docs/evidence/2026-12-13/releases.json). The new Astra selector handling and research scripts below are source changes awaiting release.

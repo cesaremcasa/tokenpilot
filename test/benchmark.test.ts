@@ -73,6 +73,47 @@ describe("paired benchmark result validation", () => {
   });
 });
 
+describe("benchmark pair integrity", () => {
+  it("rejects counter mismatch, duplicate ids, and unequal check lengths", () => {
+    const order: ["balanced", "observe"] = ["balanced", "observe"];
+    const mismatch = evaluateBenchmarkPair(1, order, [run("balanced", { reportedTotal: 131 }), run("observe")]);
+    expect(mismatch.status).toBe("unavailable");
+    expect(mismatch.observedDifferenceTokens).toBeUndefined();
+    const dup = evaluateBenchmarkPair(1, order, [run("balanced"), run("observe", { runId: "balanced-run" })]);
+    expect(dup.status).toBe("incomparable");
+    expect(dup.reasons).toContain("duplicate-run-id");
+    const checks = evaluateBenchmarkPair(1, order, [run("balanced"), run("observe", { checks: [{ exitCode: 0, timedOut: false }, { exitCode: 0, timedOut: false }] })]);
+    expect(checks.status).toBe("incomparable");
+    expect(checks.reasons).toContain("check-count-mismatch");
+  });
+
+  it("fails closed on multiple telemetry runs", () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "tokenpilot-bench-multi-"));
+    const databaseFile = path.join(root, "telemetry.sqlite");
+    const db = new DatabaseSync(databaseFile);
+    try {
+      db.exec(`
+        CREATE TABLE runs (
+          id TEXT, mode TEXT, cli_version TEXT, optimization_applied INTEGER,
+          optimization_profile TEXT, comparison_profile TEXT, exit_code INTEGER,
+          collection_state TEXT, collection_reason TEXT, started_at TEXT
+        );
+        CREATE TABLE usage_records (
+          run_id TEXT, source TEXT, input_new INTEGER, input_cached INTEGER,
+          cache_created INTEGER, output INTEGER, reported_total INTEGER,
+          reported_total_includes_cached_input INTEGER
+        );
+        INSERT INTO runs VALUES ('a', 'observe', '1', 0, NULL, 'p', 0, 'collected', NULL, '1');
+        INSERT INTO runs VALUES ('b', 'observe', '1', 0, NULL, 'p', 0, 'collected', NULL, '2');
+      `);
+      expect(() => queryLatestRun({ databaseFile })).toThrow("Multiple telemetry runs");
+    } finally {
+      db.close();
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+});
+
 describe("benchmark SQLite report", () => {
   it("keeps absent metrics and the observe treatment profile undefined", () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), "tokenpilot-bench-test-"));

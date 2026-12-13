@@ -37,7 +37,19 @@ const GIT_CHECKOUT_ENV = new Set([
   "GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_INDEX_FILE",
   "GIT_OBJECT_DIRECTORY", "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_NAMESPACE"
 ]);
-const checkoutEnv = Object.fromEntries(Object.entries(process.env).filter(([name]) => !GIT_CHECKOUT_ENV.has(name)));
+const checkoutEnv = Object.fromEntries(Object.entries(process.env).filter(([name]) => !GIT_CHECKOUT_ENV.has(name) && name !== "OPENROUTER_API_KEY"));
+const SAFE_STOP_REASONS = new Set([
+  "Could not create an isolated worktree",
+  "Setup command failed; see your local command configuration",
+  "TokenPilot did not create a telemetry run",
+  "Multiple telemetry runs found for isolated database",
+  "TokenPilot allocated a different arm than requested",
+  "Usage collection or Codex execution unavailable; stopping to avoid further provider calls",
+  "Balanced treatment was not verified; stopping to avoid further provider calls",
+  "Observe arm unexpectedly applied treatment; stopping to avoid further provider calls",
+  "Verification check failed; stopping benchmark",
+  "Arms are not comparable; stopping benchmark"
+]);
 
 function git(repo, argv) {
   const result = spawnSync("git", argv, {
@@ -78,9 +90,11 @@ function privateTempRoot() {
 export function queryLatestRun(paths) {
   const db = new DatabaseSync(paths.databaseFile, { readOnly: true });
   try {
-    const run = db.prepare(`SELECT id, mode, cli_version AS cliVersion, optimization_applied AS optimizationApplied,
+    const rows = db.prepare(`SELECT id, mode, cli_version AS cliVersion, optimization_applied AS optimizationApplied,
       optimization_profile AS optimizationProfile, comparison_profile AS comparisonProfile, exit_code AS exitCode,
-      collection_state AS collectionState, collection_reason AS collectionReason FROM runs ORDER BY started_at DESC LIMIT 1`).get();
+      collection_state AS collectionState, collection_reason AS collectionReason FROM runs ORDER BY started_at DESC LIMIT 2`).all();
+    if (rows.length > 1) throw new Error("Multiple telemetry runs found for isolated database");
+    const run = rows[0];
     if (!run) return undefined;
     const usage = db.prepare(`SELECT source, input_new AS inputNew, input_cached AS inputCached,
       cache_created AS cacheCreated, output, reported_total AS reportedTotal,
@@ -265,7 +279,7 @@ async function main() {
     }
   } catch (error) {
     if (activePair) report.pairs.push(evaluateBenchmarkPair(activePair.number, activePair.order, activePair.runs));
-    report.stopReason = error instanceof Error ? error.message.replace(/\n/g, " ").slice(0, 240) : "benchmark-failed";
+    report.stopReason = error instanceof Error && SAFE_STOP_REASONS.has(error.message) ? error.message : "benchmark-failed";
     if (options.output) atomicJson(path.resolve(options.output), report);
     else process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
     throw error;

@@ -21,6 +21,10 @@ def usage_reductions(pairs):
     for metric, _, _ in METRICS:
         baseline = sum(call[metric] for before, _ in pairs for call in before)
         candidate = sum(call[metric] for _, after in pairs for call in after)
+        if not pairs:
+            raise ValueError("No matched pairs to compute reductions")
+        if baseline == 0:
+            raise ValueError(f"Zero baseline for metric {metric}")
         reductions.append(100 * (1 - Decimal(candidate) / Decimal(baseline)))
     return reductions
 
@@ -46,10 +50,15 @@ def coding_rows():
             strategy = pair["strategy"]
             attempted[strategy] += 1
             before, after = (pair[side] for side in ("baseline", "candidate"))
-            if (before["checks"] == after["checks"]
-                    and all(arm["calls"] and not arm.get("error")
-                            and arm["passed"] == arm["checks"] > 0 for arm in (before, after))
+            if (before.get("checks") == after.get("checks") == 88
+                    and all(arm.get("calls") and not arm.get("error")
+                            and arm.get("passed") == 88 for arm in (before, after))
                     and same_route(before["calls"] + after["calls"])):
+                for call in before["calls"] + after["calls"]:
+                    if any(k not in call for k in ("input", "output", "total", "cost")):
+                        raise ValueError("Missing counts in matched coding pair")
+                    if call["total"] != call["input"] + call["output"]:
+                        raise ValueError("Inconsistent counts in matched coding pair")
                 matched[strategy].append((before["calls"], after["calls"]))
     return [(labels[key], f"{len(matched[key])}/{attempted[key]} matched",
              usage_reductions(matched[key])) for key in labels]
@@ -92,8 +101,14 @@ def batch_rows():
     rows = []
     for path in sorted(EVIDENCE.glob("batch-*.json")):
         plan, *events = read_evidence(path)
-        responses = {(event["index"], event["mode"], event["position"]): event
-                     for event in events if event["type"] == "response"}
+        responses = {}
+        for event in events:
+            if event["type"] != "response":
+                continue
+            key = (event["index"], event["mode"], event["position"])
+            if key in responses:
+                raise ValueError(f"Duplicate batch response {key} in {path.name}")
+            responses[key] = event
         matched = []
         for i in range(len(plan["orders"])):
             before = [responses.get((i, "single", position)) for position in range(3)]
@@ -101,6 +116,8 @@ def batch_rows():
             calls = before + after
             if all(call and call["correct"] for call in calls) and same_route(calls):
                 matched.append((before, after))
+        if not matched:
+            raise ValueError(f"No matched batch pairs in {path.name}")
         route = (matched[0][0][0]["provider"], plan["model"])
         if len(matched) != 6 or any((c["provider"], c["model"]) != route
                                     or c["input"] + c["output"] != c["total"]
