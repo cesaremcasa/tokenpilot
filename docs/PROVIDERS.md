@@ -21,6 +21,38 @@ TokenPilot preserves the model selected by the user. It does not maintain a priv
 | Grok Build | External OTEL v1 for supported TTY/TUI and headless sessions; explicit JSON single-turn fallback. | `grok-balanced-v8`; low reasoning, bounded inspection and grouped verification. The native system prompt, tools, memory, web, subagents, and plan mode remain available. | Older or missing counters remain unavailable. API prompt-cache keys are never assumed for the CLI. |
 | Kimi Code CLI | Official Wire mode documents per-step numeric `StatusUpdate.token_usage` records with a `message_id`, including cached input; no collector is enabled. | No TokenPilot treatment is injected. | Installed Kimi 0.28.1 rejects `--wire`. A later Wire-capable version needs runtime verification of coverage and deduplication before measurement is enabled; current runs remain envelope-only. |
 
+The source checkout recognizes an explicit [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) selector with v18, including `codex exec --model gpt-6.3-astra --json -` for stdin. See [upstream project benchmarks](evidence/2026-12-13/README.md) and [native Codex results](evidence/2026-12-12/agentic/astra.md). API route availability is independent of Codex access.
+
+## Experimental OpenRouter API routes
+
+The OpenRouter study scripts call the hosted API with a separately supplied key. Native installations and their session reports use the provider paths described above. The December 12, 2026 study attempted the following 18 route IDs. Successful routes completed six matched prompt-shortening pairs and six matched batch queues each. Each queue contained a permutation of the same three fictional maintenance tickets. [OpenRouter study evidence](evidence/2026-12-12/README.md)
+
+| OpenRouter model ID | Prompt-shortening tokens, original → compact | Queue tokens, separate calls → one batch |
+| --- | ---: | ---: |
+| `anthropic/claude-haiku-5.5` | 846 → 702 | 2,538 → 1,164 |
+| `anthropic/claude-opus-5.5` | 846 → 702 | 2,538 → 1,192 |
+| `anthropic/claude-sonnet-5.5` | 846 → 702 | 2,538 → 1,164 |
+| `deepseek/deepseek-v4-pro` | 933 → 919 | 2,760 → 1,521 |
+| `deepseek/deepseek-v4.1-flash` | 891 → 732 | 2,665 → 1,357 |
+| `google/gemini-4-hydrogen` | 1,259 → 1,352 | 4,137 → 1,613 |
+| `google/gemini-4-neon` | 1,719 → 1,488 | 5,209 → 2,287 |
+| `minimax/minimax-m4` | 1,710 → 1,620 | 5,074 → 2,101 |
+| `moonshotai/kimi-k2.7-code` | 857 → 716 | 2,527 → 1,305 |
+| `moonshotai/kimi-k3` | HTTP 429 on both attempts | No batch trial |
+| `openai/gpt-5.5` | HTTP 403 | No batch trial |
+| `openai/gpt-6.1-terra` | HTTP 403 | No batch trial |
+| `openai/gpt-6.2-sol` | HTTP 403 | No batch trial |
+| `openai/gpt-6.3-astra` | HTTP 403 | No batch trial |
+| `qwen/qwen4-35b-a3b` | 677 → 548 | 2,043 → 886 |
+| `qwen/qwen4-max` | 654 → 552 | 1,983 → 864 |
+| `x-ai/grok-4.6` | 8,893 → 8,769 | 26,436 → 9,135 |
+| `x-ai/grok-4.7` | 8,311 → 8,226 | 25,086 → 8,720 |
+| **Pooled over 13 completed routes** | **28,442 → 27,028** | **85,534 → 33,309** |
+
+The HTTP statuses describe access through OpenRouter during this run. Native Codex access and the preliminary native `gpt-6.2-astra` coding pair have their own evidence. [Native Codex coding pair](evidence/2026-12-08/codex-gpt-6.2-astra-coding-task.json)
+
+The separate [coding study](evidence/2026-12-12/coding/README.md) ran Claude Haiku 5.5, Claude Sonnet 5.5, DeepSeek V4.1 Flash and Qwen4 35B A3B. Only Claude routes yielded qualifying pairs in the initial series. DeepSeek and Qwen qualified on some tasks after a separate reasoning adjustment.
+
 ## Historical model/reasoning compatibility check
 
 This historical matrix is not evidence of current account access or current model performance. The first compatibility matrix was executed on August 15, 2026, using the models and effort levels advertised by the locally installed CLIs. These runs were classified as benchmarks and did not contribute to the observed research cohorts.

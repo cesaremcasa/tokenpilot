@@ -140,6 +140,8 @@ export function codexModelFromArgs(args: readonly string[]): string | undefined 
   for (let index = 0; index < args.length; index += 1) {
     const token = args[index];
     if (token === "--") return selectedModel;
+    // A final dash explicitly selects stdin for noninteractive Codex.
+    if (token === "-" && args[0] === "exec" && index === args.length - 1) return selectedModel;
     if (token === "exec") {
       if (index === 0 || selectedModel !== undefined) continue;
       return undefined;
@@ -338,7 +340,7 @@ export function planFromHelp(provider: Provider, mode: RunMode, help: string, co
     if (!codexModel) {
       return { ...NONE, unavailableReason: "this Codex invocation has no unambiguous explicit model selector; measuring without treatment" };
     }
-    const catalogueModels = new Set(["gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.1-terra", "gpt-6.1-sol", "gpt-6-astra", "gpt-6-sol", "gpt-6-luna", "gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna", "gpt-daybreak-blue-latest", "gpt-5.5"]);
+    const catalogueModels = new Set(["gpt-6.3-astra", "gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.1-terra", "gpt-6.1-sol", "gpt-6-astra", "gpt-6-sol", "gpt-6-luna", "gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna", "gpt-daybreak-blue-latest", "gpt-5.5"]);
     if (catalogueModels.has(codexModel)) {
       const usesBatchedGuidance = codexModel === "gpt-6-astra" || codexModel === "gpt-6.1-sol";
       const usesDeferredWorldState = nativeCodexVersion === "0.160.1" && CODEX_DEFERRED_WORLD_STATE_MODELS.has(codexModel);

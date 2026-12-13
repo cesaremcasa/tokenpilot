@@ -1,0 +1,287 @@
+[
+  {
+    "schemaVersion": 1,
+    "evidenceStatus": "preliminary",
+    "provider": "codex",
+    "model": "gpt-6.3-astra",
+    "taskId": "click-feature",
+    "taskKind": "feature",
+    "sourceCommit": "fd183b2ced1cb5857784fe7fb22f4982f671f098",
+    "pairCountRequested": 3,
+    "pairs": [
+      {
+        "pair": 1,
+        "order": [
+          "balanced",
+          "observe"
+        ],
+        "status": "unavailable",
+        "reasons": [
+          "incomplete-pair"
+        ],
+        "balancedRunId": "f68a0d4f-3275-4d20-846a-b5d0cd52e490"
+      }
+    ],
+    "attempts": [
+      {
+        "pair": 1,
+        "requestedMode": "balanced",
+        "checks": [
+          {
+            "exitCode": 0,
+            "timedOut": false
+          },
+          {
+            "exitCode": 1,
+            "timedOut": false
+          }
+        ],
+        "exitCode": 0,
+        "mode": "balanced",
+        "optimizationApplied": true,
+        "optimizationProfile": "codex-balanced-v18",
+        "comparisonProfile": "codex-balanced-v18",
+        "collectionState": "collected",
+        "source": "codex-exec-json-usage-v1",
+        "inputNew": 6534,
+        "inputCached": 44032,
+        "output": 355,
+        "reportedTotal": 50921,
+        "reportedTotalIncludesCachedInput": true,
+        "runId": "f68a0d4f-3275-4d20-846a-b5d0cd52e490",
+        "provider": "codex",
+        "failed": true
+      }
+    ],
+    "createdAt": "2026-12-13T13:43:47.411Z",
+    "stopReason": "Verification check failed; stopping benchmark"
+  },
+  {
+    "schemaVersion": 1,
+    "evidenceStatus": "preliminary",
+    "provider": "codex",
+    "model": "gpt-6.3-astra",
+    "taskId": "click-feature",
+    "taskKind": "feature",
+    "sourceCommit": "fd183b2ced1cb5857784fe7fb22f4982f671f098",
+    "pairCountRequested": 3,
+    "pairs": [
+      {
+        "pair": 1,
+        "order": [
+          "balanced",
+          "observe"
+        ],
+        "status": "matched",
+        "reasons": [],
+        "balancedRunId": "5111cfe9-8189-4c1a-86d0-5698fa944665",
+        "observeRunId": "19243aec-4794-481d-a309-3a2b99b86c49",
+        "balancedTotal": 57598,
+        "observeTotal": 85975,
+        "observedDifferenceTokens": 28377
+      },
+      {
+        "pair": 2,
+        "order": [
+          "observe",
+          "balanced"
+        ],
+        "status": "matched",
+        "reasons": [],
+        "balancedRunId": "75aa48cb-6750-474d-a20c-ba0ef6c635d3",
+        "observeRunId": "b3723c4c-d251-4091-b582-8cae32d226b7",
+        "balancedTotal": 65325,
+        "observeTotal": 83690,
+        "observedDifferenceTokens": 18365
+      },
+      {
+        "pair": 3,
+        "order": [
+          "balanced",
+          "observe"
+        ],
+        "status": "matched",
+        "reasons": [],
+        "balancedRunId": "1f8aa58e-f5f6-4b53-80e3-d087a9090393",
+        "observeRunId": "f5be6ee5-bcf1-4d08-ae13-f82cfdf2cdf0",
+        "balancedTotal": 84436,
+        "observeTotal": 83634,
+        "observedDifferenceTokens": -802
+      }
+    ],
+    "attempts": [
+      {
+        "pair": 1,
+        "requestedMode": "balanced",
+        "checks": [
+          {
+            "exitCode": 0,
+            "timedOut": false
+          },
+          {
+            "exitCode": 0,
+            "timedOut": false
+          }
+        ],
+        "exitCode": 0,
+        "mode": "balanced",
+        "cliVersion": "0.177.3",
+        "optimizationApplied": true,
+        "optimizationProfile": "codex-balanced-v18",
+        "comparisonProfile": "codex-balanced-v18",
+        "collectionState": "collected",
+        "source": "codex-exec-json-usage-v1",
+        "inputNew": 5059,
+        "inputCached": 50944,
+        "output": 1595,
+        "reportedTotal": 57598,
+        "reportedTotalIncludesCachedInput": true,
+        "runId": "5111cfe9-8189-4c1a-86d0-5698fa944665",
+        "provider": "codex"
+      },
+      {
+        "pair": 1,
+        "requestedMode": "observe",
+        "checks": [
+          {
+            "exitCode": 0,
+            "timedOut": false
+          },
+          {
+            "exitCode": 0,
+            "timedOut": false
+          }
+        ],
+        "exitCode": 0,
+        "mode": "observe",
+        "cliVersion": "0.177.3",
+        "optimizationApplied": false,
+        "comparisonProfile": "codex-balanced-v18",
+        "collectionState": "collected",
+        "source": "codex-exec-json-usage-v1",
+        "inputNew": 7653,
+        "inputCached": 75648,
+        "output": 2674,
+        "reportedTotal": 85975,
+        "reportedTotalIncludesCachedInput": true,
+        "runId": "19243aec-4794-481d-a309-3a2b99b86c49",
+        "provider": "codex"
+      },
+      {
+        "pair": 2,
+        "requestedMode": "observe",
+        "checks": [
+          {
+            "exitCode": 0,
+            "timedOut": false
+          },
+          {
+            "exitCode": 0,
+            "timedOut": false
+          }
+        ],
+        "exitCode": 0,
+        "mode": "observe",
+        "cliVersion": "0.177.3",
+        "optimizationApplied": false,
+        "comparisonProfile": "codex-balanced-v18",
+        "collectionState": "collected",
+        "source": "codex-exec-json-usage-v1",
+        "inputNew": 15847,
+        "inputCached": 66304,
+        "output": 1539,
+        "reportedTotal": 83690,
+        "reportedTotalIncludesCachedInput": true,
+        "runId": "b3723c4c-d251-4091-b582-8cae32d226b7",
+        "provider": "codex"
+      },
+      {
+        "pair": 2,
+        "requestedMode": "balanced",
+        "checks": [
+          {
+            "exitCode": 0,
+            "timedOut": false
+          },
+          {
+            "exitCode": 0,
+            "timedOut": false
+          }
+        ],
+        "exitCode": 0,
+        "mode": "balanced",
+        "cliVersion": "0.177.3",
+        "optimizationApplied": true,
+        "optimizationProfile": "codex-balanced-v18",
+        "comparisonProfile": "codex-balanced-v18",
+        "collectionState": "collected",
+        "source": "codex-exec-json-usage-v1",
+        "inputNew": 6992,
+        "inputCached": 56832,
+        "output": 1501,
+        "reportedTotal": 65325,
+        "reportedTotalIncludesCachedInput": true,
+        "runId": "75aa48cb-6750-474d-a20c-ba0ef6c635d3",
+        "provider": "codex"
+      },
+      {
+        "pair": 3,
+        "requestedMode": "balanced",
+        "checks": [
+          {
+            "exitCode": 0,
+            "timedOut": false
+          },
+          {
+            "exitCode": 0,
+            "timedOut": false
+          }
+        ],
+        "exitCode": 0,
+        "mode": "balanced",
+        "cliVersion": "0.177.3",
+        "optimizationApplied": true,
+        "optimizationProfile": "codex-balanced-v18",
+        "comparisonProfile": "codex-balanced-v18",
+        "collectionState": "collected",
+        "source": "codex-exec-json-usage-v1",
+        "inputNew": 6972,
+        "inputCached": 74752,
+        "output": 2712,
+        "reportedTotal": 84436,
+        "reportedTotalIncludesCachedInput": true,
+        "runId": "1f8aa58e-f5f6-4b53-80e3-d087a9090393",
+        "provider": "codex"
+      },
+      {
+        "pair": 3,
+        "requestedMode": "observe",
+        "checks": [
+          {
+            "exitCode": 0,
+            "timedOut": false
+          },
+          {
+            "exitCode": 0,
+            "timedOut": false
+          }
+        ],
+        "exitCode": 0,
+        "mode": "observe",
+        "cliVersion": "0.177.3",
+        "optimizationApplied": false,
+        "comparisonProfile": "codex-balanced-v18",
+        "collectionState": "collected",
+        "source": "codex-exec-json-usage-v1",
+        "inputNew": 15606,
+        "inputCached": 66304,
+        "output": 1724,
+        "reportedTotal": 83634,
+        "reportedTotalIncludesCachedInput": true,
+        "runId": "f5be6ee5-bcf1-4d08-ae13-f82cfdf2cdf0",
+        "provider": "codex"
+      }
+    ],
+    "createdAt": "2026-12-13T13:44:37.675Z"
+  }
+]

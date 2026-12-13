@@ -53,3 +53,7 @@ An optimization adapter must be versioned, session-scoped, verified against the 
 ## Enterprise boundary
 
 The MIT-licensed source may be reviewed and deployed by an organization, but production adoption still requires the organization's security, legal, privacy, and data-retention approval. Company telemetry must remain in company-approved local or company-owned storage. See [Enterprise adoption](docs/ENTERPRISE.md).
+
+## Optional research scripts
+
+The repository's OpenRouter experiments require explicit execution and a separate API key. The coding experiment sends benchmark instructions and public type definitions from this checkout to an external service. Use a clean public checkout, never a private fork with confidential changes. The service or key owner may retain requests and responses. Keep the key out of command arguments and version control. Generated solutions are evaluated in a restricted WebAssembly guest. Publish only reviewed, content-free measurements and test outcomes. The installed CLI does not initiate these studies.

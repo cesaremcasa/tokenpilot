@@ -23,7 +23,7 @@ npm run test:install
 npm run test:release
 ```
 
-Node.js 22.13.0 or 23.4.0 and newer is required. Tests must use synthetic, content-free fixtures.
+For development use Node.js 22.13+ in the 22.x line or Node.js 24.x, the two CI targets. The installed CLI has a separate runtime range. Tests must use synthetic, content-free fixtures.
 
 ## Pull requests
 
@@ -55,3 +55,7 @@ A new treatment must:
 Keep commits small and intentional. Generated artifacts, databases, personal reports, and provider output do not belong in Git. Security-sensitive findings should follow [SECURITY.md](SECURITY.md), not a public issue.
 
 By contributing, you agree that your contribution is licensed under the repository's [MIT License](LICENSE).
+
+## Reproducing API studies
+
+The [coding study](docs/evidence/2026-12-12/coding/README.md) includes offline audits that require no account. Keep failed checks, rejected requests and cost increases visible. Report planned, executed and matched counts separately. Do not combine observations collected under different reasoning settings, model routes or native CLIs. Check each measurement file for private content before proposing it for publication.

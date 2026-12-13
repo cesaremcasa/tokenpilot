@@ -61,9 +61,15 @@ describe("version-gated balanced optimization", () => {
     expect(codexModelFromArgs(["exec", "--model", "gpt-5.5", "--config", 'model="gpt-6-luna"'])).toBe("gpt-5.5");
   });
 
+  it("recognizes an explicit Astra model before the final stdin marker", () => {
+    const args = ["exec", "--model", "gpt-6.3-astra", "--json", "--ephemeral", "--skip-git-repo-check", "--sandbox", "workspace-write", "-"];
+    expect(codexModelFromArgs(args)).toBe("gpt-6.3-astra");
+    expect(codexModelFromArgs([...args, "--model", "other"])).toBeUndefined();
+  });
+
   it("bounds known Codex skill descriptions while preserving capabilities and model-specific compaction", () => {
     const help = "-c, --config <key=value> --profile <profile>";
-    for (const model of ["gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.1-terra", "gpt-6.1-sol", "gpt-6-astra", "gpt-6-sol", "gpt-6-luna", "gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna", "gpt-daybreak-blue-latest", "gpt-5.5"]) {
+    for (const model of ["gpt-6.3-astra", "gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.1-terra", "gpt-6.1-sol", "gpt-6-astra", "gpt-6-sol", "gpt-6-luna", "gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna", "gpt-daybreak-blue-latest", "gpt-5.5"]) {
       const plan = planFromHelp("codex", "balanced", help, model);
       expect(plan).toMatchObject({ applied: true, profile: ["gpt-6-astra", "gpt-6.1-sol"].includes(model) ? "codex-balanced-v23" : "codex-balanced-v18" });
       expect(plan.args.join(" ")).toContain("skills.max_context_tokens=2000");
@@ -72,7 +78,7 @@ describe("version-gated balanced optimization", () => {
       else expect(plan.args.join(" ")).toContain("model_auto_compact_token_limit=16000");
       for (const forbidden of ["agents.enabled=false", "memories.use_memories=false", "tools.web_search=false", "features.apps=false", "otel.log_user_prompt"]) expect(plan.args.join(" ")).not.toContain(forbidden);
     }
-    for (const model of ["gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.1-terra"]) {
+    for (const model of ["gpt-6.3-astra", "gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.1-terra"]) {
       expect(planFromHelp("codex", "reduce", help, model, "0.160.1").profile).toBe("codex-balanced-v18");
     }
     expect(planFromHelp("codex", "balanced", help)).toMatchObject({ applied: false, args: [] });

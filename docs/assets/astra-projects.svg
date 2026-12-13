@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="538" viewBox="0 0 1000 538" role="img" aria-labelledby="title description">
+<title id="title">GPT-6.3 Astra · upstream Python projects</title>
+<desc id="description">OpenAI Codex 0.177.3 · paired feature implementation, documentation and offline tests Input including cache plus output. A negative reduction means more tokens with TokenPilot. Each pair passed independent acceptance checks and the selected upstream tests. See the report for exclusions. Click 8.2.1 · pair 1, Reduction +33.01%, Observe · baseline 85,975, TokenPilot · v18 57,598. Click 8.2.1 · pair 2, Reduction +21.94%, Observe · baseline 83,690, TokenPilot · v18 65,325. Click 8.2.1 · pair 3, Reduction -0.96%, Observe · baseline 83,634, TokenPilot · v18 84,436. Requests 2.32.5 · pair 1, Reduction +36.05%, Observe · baseline 98,809, TokenPilot · v18 63,191. Requests 2.32.5 · pair 2, Reduction +20.00%, Observe · baseline 79,522, TokenPilot · v18 63,618. Requests 2.32.5 · pair 3, Reduction +2.34%, Observe · baseline 64,457, TokenPilot · v18 62,951.</desc>
+<style>text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#202638}.title{font-size:29px;font-weight:700}.subtitle{font-size:14px;fill:#606a7b}.model{font-size:14px}.value{font-size:14px;font-weight:650}.tick,.note{font-size:12px;fill:#606a7b}.legend{font-size:13px}</style>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="48.00" y="55" text-anchor="start" class="title">GPT-6.3 Astra · upstream Python projects</text>
+<text x="48.00" y="82" text-anchor="start" class="subtitle">OpenAI Codex 0.177.3 · paired feature implementation, documentation and offline tests</text>
+<line x1="255.00" y1="128" x2="255.00" y2="431" stroke="#818da2"/>
+<text x="255.00" y="117" text-anchor="middle" class="tick">0k</text>
+<line x1="423.75" y1="128" x2="423.75" y2="431" stroke="#dce1e9" stroke-dasharray="2 5"/>
+<text x="423.75" y="117" text-anchor="middle" class="tick">25k</text>
+<line x1="592.50" y1="128" x2="592.50" y2="431" stroke="#dce1e9" stroke-dasharray="2 5"/>
+<text x="592.50" y="117" text-anchor="middle" class="tick">50k</text>
+<line x1="761.25" y1="128" x2="761.25" y2="431" stroke="#dce1e9" stroke-dasharray="2 5"/>
+<text x="761.25" y="117" text-anchor="middle" class="tick">75k</text>
+<line x1="930.00" y1="128" x2="930.00" y2="431" stroke="#dce1e9" stroke-dasharray="2 5"/>
+<text x="930.00" y="117" text-anchor="middle" class="tick">100k</text>
+<text x="239.00" y="158" text-anchor="end" class="model">Click 8.2.1 · pair 1</text>
+<text x="239.00" y="175" text-anchor="end" class="tick">Reduction +33.01%</text>
+<rect x="255.00" y="145" width="580.33" height="15" rx="7.5" fill="#596ee0"/>
+<text x="843.33" y="157" text-anchor="start" class="value">85,975</text>
+<rect x="255.00" y="164" width="388.79" height="15" rx="7.5" fill="#139b83"/>
+<text x="651.79" y="176" text-anchor="start" class="value">57,598</text>
+<text x="239.00" y="207" text-anchor="end" class="model">Click 8.2.1 · pair 2</text>
+<text x="239.00" y="224" text-anchor="end" class="tick">Reduction +21.94%</text>
+<rect x="255.00" y="194" width="564.91" height="15" rx="7.5" fill="#596ee0"/>
+<text x="827.91" y="206" text-anchor="start" class="value">83,690</text>
+<rect x="255.00" y="213" width="440.94" height="15" rx="7.5" fill="#139b83"/>
+<text x="703.94" y="225" text-anchor="start" class="value">65,325</text>
+<text x="239.00" y="256" text-anchor="end" class="model">Click 8.2.1 · pair 3</text>
+<text x="239.00" y="273" text-anchor="end" class="tick">Reduction -0.96%</text>
+<rect x="255.00" y="243" width="564.53" height="15" rx="7.5" fill="#596ee0"/>
+<text x="827.53" y="255" text-anchor="start" class="value">83,634</text>
+<rect x="255.00" y="262" width="569.94" height="15" rx="7.5" fill="#139b83"/>
+<text x="832.94" y="274" text-anchor="start" class="value">84,436</text>
+<text x="239.00" y="305" text-anchor="end" class="model">Requests 2.32.5 · pair 1</text>
+<text x="239.00" y="322" text-anchor="end" class="tick">Reduction +36.05%</text>
+<rect x="255.00" y="292" width="666.96" height="15" rx="7.5" fill="#596ee0"/>
+<text x="929.96" y="304" text-anchor="start" class="value">98,809</text>
+<rect x="255.00" y="311" width="426.54" height="15" rx="7.5" fill="#139b83"/>
+<text x="689.54" y="323" text-anchor="start" class="value">63,191</text>
+<text x="239.00" y="354" text-anchor="end" class="model">Requests 2.32.5 · pair 2</text>
+<text x="239.00" y="371" text-anchor="end" class="tick">Reduction +20.00%</text>
+<rect x="255.00" y="341" width="536.77" height="15" rx="7.5" fill="#596ee0"/>
+<text x="799.77" y="353" text-anchor="start" class="value">79,522</text>
+<rect x="255.00" y="360" width="429.42" height="15" rx="7.5" fill="#139b83"/>
+<text x="692.42" y="372" text-anchor="start" class="value">63,618</text>
+<text x="239.00" y="403" text-anchor="end" class="model">Requests 2.32.5 · pair 3</text>
+<text x="239.00" y="420" text-anchor="end" class="tick">Reduction +2.34%</text>
+<rect x="255.00" y="390" width="435.08" height="15" rx="7.5" fill="#596ee0"/>
+<text x="698.08" y="402" text-anchor="start" class="value">64,457</text>
+<rect x="255.00" y="409" width="424.92" height="15" rx="7.5" fill="#139b83"/>
+<text x="687.92" y="421" text-anchor="start" class="value">62,951</text>
+<rect x="255.00" y="459" width="12.00" height="12" rx="3" fill="#596ee0"/>
+<text x="273.00" y="470" text-anchor="start" class="legend">Observe · baseline</text>
+<rect x="455.00" y="459" width="12.00" height="12" rx="3" fill="#139b83"/>
+<text x="473.00" y="470" text-anchor="start" class="legend">TokenPilot · v18</text>
+<text x="48.00" y="494" text-anchor="start" class="note">Input including cache plus output. A negative reduction means more tokens with TokenPilot.</text>
+<text x="48.00" y="512" text-anchor="start" class="note">Each pair passed independent acceptance checks and the selected upstream tests. See the report for exclusions.</text>
+</svg>

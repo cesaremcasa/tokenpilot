@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="489" viewBox="0 0 1000 489" role="img" aria-labelledby="title description">
+<title id="title">Measured coding strategy reductions</title>
+<desc id="description">OpenRouter · initial coding series · five strategies · 2026-12-12 evidence Only pairs with both arms passing all 88 checks on the same route contribute to reductions. Only two Claude models yielded matched pairs. Failed and unavailable arms limit what these results establish. Context selection, 3/8 matched, Input + output tokens 47.72%, Reported USD 26.33%. Shorter instructions, 4/8 matched, Input + output tokens 12.31%, Reported USD 3.31%. Batching, 3/8 matched, Input + output tokens 31.14%, Reported USD 34.75%. Read reuse, 2/8 matched, Input + output tokens 32.02%, Reported USD 14.55%. Reasoning effort, 3/8 matched, Input + output tokens 3.83%, Reported USD 6.53%.</desc>
+<style>text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#202638}.title{font-size:29px;font-weight:700}.subtitle{font-size:14px;fill:#606a7b}.model{font-size:14px}.value{font-size:14px;font-weight:650}.tick,.note{font-size:12px;fill:#606a7b}.legend{font-size:13px}</style>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="48.00" y="55" text-anchor="start" class="title">Measured coding strategy reductions</text>
+<text x="48.00" y="82" text-anchor="start" class="subtitle">OpenRouter · initial coding series · five strategies · 2026-12-12 evidence</text>
+<line x1="255.00" y1="128" x2="255.00" y2="382" stroke="#818da2"/>
+<text x="255.00" y="117" text-anchor="middle" class="tick">0%</text>
+<line x1="367.50" y1="128" x2="367.50" y2="382" stroke="#dce1e9" stroke-dasharray="2 5"/>
+<text x="367.50" y="117" text-anchor="middle" class="tick">10%</text>
+<line x1="480.00" y1="128" x2="480.00" y2="382" stroke="#dce1e9" stroke-dasharray="2 5"/>
+<text x="480.00" y="117" text-anchor="middle" class="tick">20%</text>
+<line x1="592.50" y1="128" x2="592.50" y2="382" stroke="#dce1e9" stroke-dasharray="2 5"/>
+<text x="592.50" y="117" text-anchor="middle" class="tick">30%</text>
+<line x1="705.00" y1="128" x2="705.00" y2="382" stroke="#dce1e9" stroke-dasharray="2 5"/>
+<text x="705.00" y="117" text-anchor="middle" class="tick">40%</text>
+<line x1="817.50" y1="128" x2="817.50" y2="382" stroke="#dce1e9" stroke-dasharray="2 5"/>
+<text x="817.50" y="117" text-anchor="middle" class="tick">50%</text>
+<line x1="930.00" y1="128" x2="930.00" y2="382" stroke="#dce1e9" stroke-dasharray="2 5"/>
+<text x="930.00" y="117" text-anchor="middle" class="tick">60%</text>
+<text x="239.00" y="158" text-anchor="end" class="model">Context selection</text>
+<text x="239.00" y="175" text-anchor="end" class="tick">3/8 matched</text>
+<rect x="255.00" y="145" width="536.81" height="15" rx="7.5" fill="#596ee0"/>
+<text x="799.81" y="157" text-anchor="start" class="value">47.72%</text>
+<rect x="255.00" y="164" width="296.22" height="15" rx="7.5" fill="#139b83"/>
+<text x="559.22" y="176" text-anchor="start" class="value">26.33%</text>
+<text x="239.00" y="207" text-anchor="end" class="model">Shorter instructions</text>
+<text x="239.00" y="224" text-anchor="end" class="tick">4/8 matched</text>
+<rect x="255.00" y="194" width="138.52" height="15" rx="7.5" fill="#596ee0"/>
+<text x="401.52" y="206" text-anchor="start" class="value">12.31%</text>
+<rect x="255.00" y="213" width="37.21" height="15" rx="7.5" fill="#139b83"/>
+<text x="300.21" y="225" text-anchor="start" class="value">3.31%</text>
+<text x="239.00" y="256" text-anchor="end" class="model">Batching</text>
+<text x="239.00" y="273" text-anchor="end" class="tick">3/8 matched</text>
+<rect x="255.00" y="243" width="350.35" height="15" rx="7.5" fill="#596ee0"/>
+<text x="613.35" y="255" text-anchor="start" class="value">31.14%</text>
+<rect x="255.00" y="262" width="390.99" height="15" rx="7.5" fill="#139b83"/>
+<text x="653.99" y="274" text-anchor="start" class="value">34.75%</text>
+<text x="239.00" y="305" text-anchor="end" class="model">Read reuse</text>
+<text x="239.00" y="322" text-anchor="end" class="tick">2/8 matched</text>
+<rect x="255.00" y="292" width="360.18" height="15" rx="7.5" fill="#596ee0"/>
+<text x="623.18" y="304" text-anchor="start" class="value">32.02%</text>
+<rect x="255.00" y="311" width="163.68" height="15" rx="7.5" fill="#139b83"/>
+<text x="426.68" y="323" text-anchor="start" class="value">14.55%</text>
+<text x="239.00" y="354" text-anchor="end" class="model">Reasoning effort</text>
+<text x="239.00" y="371" text-anchor="end" class="tick">3/8 matched</text>
+<rect x="255.00" y="341" width="43.05" height="15" rx="7.5" fill="#596ee0"/>
+<text x="306.05" y="353" text-anchor="start" class="value">3.83%</text>
+<rect x="255.00" y="360" width="73.50" height="15" rx="7.5" fill="#139b83"/>
+<text x="336.50" y="372" text-anchor="start" class="value">6.53%</text>
+<rect x="255.00" y="410" width="12.00" height="12" rx="3" fill="#596ee0"/>
+<text x="273.00" y="421" text-anchor="start" class="legend">Input + output tokens</text>
+<rect x="455.00" y="410" width="12.00" height="12" rx="3" fill="#139b83"/>
+<text x="473.00" y="421" text-anchor="start" class="legend">Reported USD</text>
+<text x="48.00" y="445" text-anchor="start" class="note">Only pairs with both arms passing all 88 checks on the same route contribute to reductions.</text>
+<text x="48.00" y="463" text-anchor="start" class="note">Only two Claude models yielded matched pairs. Failed and unavailable arms limit what these results establish.</text>
+</svg>

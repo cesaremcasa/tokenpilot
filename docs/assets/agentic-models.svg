@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="636" viewBox="0 0 1000 636" role="img" aria-labelledby="title description">
+<title id="title">Anthropic · agentic coding by model</title>
+<desc id="description">OpenRouter · token and USD reduction relative to each policy’s own baseline Negative values mean an increase. All arms passed the 22 final checks for their task. Prefetch loads the tiny workspace up front and shortens instructions. The baseline requires a separate read. claude-haiku-5.5, One file · Guidance · 2 pairs, Input + output tokens −21.44%, Reported USD −1.14%. claude-haiku-5.5, One file · Prefetch · 2 pairs, Input + output tokens 4.21%, Reported USD −1.09%. claude-haiku-5.5, Three files · Guidance · 2 pairs, Input + output tokens 1.43%, Reported USD 9.76%. claude-haiku-5.5, Three files · Prefetch · 2 pairs, Input + output tokens 48.38%, Reported USD 44.38%. claude-sonnet-5.5, One file · Guidance · 2 pairs, Input + output tokens −33.36%, Reported USD −12.44%. claude-sonnet-5.5, One file · Prefetch · 2 pairs, Input + output tokens 36.47%, Reported USD 28.34%. claude-sonnet-5.5, Three files · Guidance · 2 pairs, Input + output tokens −8.44%, Reported USD 1.20%. claude-sonnet-5.5, Three files · Prefetch · 2 pairs, Input + output tokens 24.63%, Reported USD 22.72%.</desc>
+<style>text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#202638}.title{font-size:29px;font-weight:700}.subtitle{font-size:14px;fill:#606a7b}.model{font-size:14px}.value{font-size:14px;font-weight:650}.tick,.note{font-size:12px;fill:#606a7b}.legend{font-size:13px}</style>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="48.00" y="55" text-anchor="start" class="title">Anthropic · agentic coding by model</text>
+<text x="48.00" y="82" text-anchor="start" class="subtitle">OpenRouter · token and USD reduction relative to each policy’s own baseline</text>
+<line x1="255.00" y1="128" x2="255.00" y2="529" stroke="#dce1e9" stroke-dasharray="2 5"/>
+<text x="255.00" y="117" text-anchor="middle" class="tick">−60%</text>
+<line x1="367.50" y1="128" x2="367.50" y2="529" stroke="#dce1e9" stroke-dasharray="2 5"/>
+<text x="367.50" y="117" text-anchor="middle" class="tick">−40%</text>
+<line x1="480.00" y1="128" x2="480.00" y2="529" stroke="#dce1e9" stroke-dasharray="2 5"/>
+<text x="480.00" y="117" text-anchor="middle" class="tick">−20%</text>
+<line x1="592.50" y1="128" x2="592.50" y2="529" stroke="#818da2"/>
+<text x="592.50" y="117" text-anchor="middle" class="tick">0%</text>
+<line x1="705.00" y1="128" x2="705.00" y2="529" stroke="#dce1e9" stroke-dasharray="2 5"/>
+<text x="705.00" y="117" text-anchor="middle" class="tick">20%</text>
+<line x1="817.50" y1="128" x2="817.50" y2="529" stroke="#dce1e9" stroke-dasharray="2 5"/>
+<text x="817.50" y="117" text-anchor="middle" class="tick">40%</text>
+<line x1="930.00" y1="128" x2="930.00" y2="529" stroke="#dce1e9" stroke-dasharray="2 5"/>
+<text x="930.00" y="117" text-anchor="middle" class="tick">60%</text>
+<text x="239.00" y="158" text-anchor="end" class="model">claude-haiku-5.5</text>
+<text x="239.00" y="175" text-anchor="end" class="tick">One file · Guidance · 2 pairs</text>
+<rect x="471.92" y="145" width="120.58" height="15" rx="7.5" fill="#596ee0"/>
+<text x="463.92" y="157" text-anchor="end" class="value">−21.44%</text>
+<rect x="586.07" y="164" width="6.43" height="15" rx="7.5" fill="#139b83"/>
+<text x="578.07" y="176" text-anchor="end" class="value">−1.14%</text>
+<text x="239.00" y="207" text-anchor="end" class="model">claude-haiku-5.5</text>
+<text x="239.00" y="224" text-anchor="end" class="tick">One file · Prefetch · 2 pairs</text>
+<rect x="592.50" y="194" width="23.70" height="15" rx="7.5" fill="#596ee0"/>
+<text x="624.20" y="206" text-anchor="start" class="value">4.21%</text>
+<rect x="586.39" y="213" width="6.11" height="15" rx="7.5" fill="#139b83"/>
+<text x="578.39" y="225" text-anchor="end" class="value">−1.09%</text>
+<text x="239.00" y="256" text-anchor="end" class="model">claude-haiku-5.5</text>
+<text x="239.00" y="273" text-anchor="end" class="tick">Three files · Guidance · 2 pairs</text>
+<rect x="592.50" y="243" width="8.07" height="15" rx="7.5" fill="#596ee0"/>
+<text x="608.57" y="255" text-anchor="start" class="value">1.43%</text>
+<rect x="592.50" y="262" width="54.92" height="15" rx="7.5" fill="#139b83"/>
+<text x="655.42" y="274" text-anchor="start" class="value">9.76%</text>
+<text x="239.00" y="305" text-anchor="end" class="model">claude-haiku-5.5</text>
+<text x="239.00" y="322" text-anchor="end" class="tick">Three files · Prefetch · 2 pairs</text>
+<rect x="592.50" y="292" width="272.15" height="15" rx="7.5" fill="#596ee0"/>
+<text x="872.65" y="304" text-anchor="start" class="value">48.38%</text>
+<rect x="592.50" y="311" width="249.66" height="15" rx="7.5" fill="#139b83"/>
+<text x="850.16" y="323" text-anchor="start" class="value">44.38%</text>
+<text x="239.00" y="354" text-anchor="end" class="model">claude-sonnet-5.5</text>
+<text x="239.00" y="371" text-anchor="end" class="tick">One file · Guidance · 2 pairs</text>
+<rect x="404.85" y="341" width="187.65" height="15" rx="7.5" fill="#596ee0"/>
+<text x="396.85" y="353" text-anchor="end" class="value">−33.36%</text>
+<rect x="522.53" y="360" width="69.97" height="15" rx="7.5" fill="#139b83"/>
+<text x="514.53" y="372" text-anchor="end" class="value">−12.44%</text>
+<text x="239.00" y="403" text-anchor="end" class="model">claude-sonnet-5.5</text>
+<text x="239.00" y="420" text-anchor="end" class="tick">One file · Prefetch · 2 pairs</text>
+<rect x="592.50" y="390" width="205.13" height="15" rx="7.5" fill="#596ee0"/>
+<text x="805.63" y="402" text-anchor="start" class="value">36.47%</text>
+<rect x="592.50" y="409" width="159.43" height="15" rx="7.5" fill="#139b83"/>
+<text x="759.93" y="421" text-anchor="start" class="value">28.34%</text>
+<text x="239.00" y="452" text-anchor="end" class="model">claude-sonnet-5.5</text>
+<text x="239.00" y="469" text-anchor="end" class="tick">Three files · Guidance · 2 pairs</text>
+<rect x="545.02" y="439" width="47.48" height="15" rx="7.5" fill="#596ee0"/>
+<text x="537.02" y="451" text-anchor="end" class="value">−8.44%</text>
+<rect x="592.50" y="458" width="6.75" height="15" rx="7.5" fill="#139b83"/>
+<text x="607.25" y="470" text-anchor="start" class="value">1.20%</text>
+<text x="239.00" y="501" text-anchor="end" class="model">claude-sonnet-5.5</text>
+<text x="239.00" y="518" text-anchor="end" class="tick">Three files · Prefetch · 2 pairs</text>
+<rect x="592.50" y="488" width="138.54" height="15" rx="7.5" fill="#596ee0"/>
+<text x="739.04" y="500" text-anchor="start" class="value">24.63%</text>
+<rect x="592.50" y="507" width="127.81" height="15" rx="7.5" fill="#139b83"/>
+<text x="728.31" y="519" text-anchor="start" class="value">22.72%</text>
+<rect x="255.00" y="557" width="12.00" height="12" rx="3" fill="#596ee0"/>
+<text x="273.00" y="568" text-anchor="start" class="legend">Input + output tokens</text>
+<rect x="455.00" y="557" width="12.00" height="12" rx="3" fill="#139b83"/>
+<text x="473.00" y="568" text-anchor="start" class="legend">Reported USD</text>
+<text x="48.00" y="592" text-anchor="start" class="note">Negative values mean an increase. All arms passed the 22 final checks for their task.</text>
+<text x="48.00" y="610" text-anchor="start" class="note">Prefetch loads the tiny workspace up front and shortens instructions. The baseline requires a separate read.</text>
+</svg>
