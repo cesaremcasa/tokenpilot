@@ -49,6 +49,8 @@ The OpenRouter study scripts call the hosted API with a separately supplied key.
 | `x-ai/grok-4.7` | 8,311 → 8,226 | 25,086 → 8,720 |
 | **Pooled over 13 completed routes** | **28,442 → 27,028** | **85,534 → 33,309** |
 
+The [December 13 ledger study](evidence/2026-12-13/cross/README.md) tested 19 routes including three Kimi and four Gemini models. Kimi K3 completed both coding pairs. The native Kimi launcher remains pass-through.
+
 The HTTP statuses describe access through OpenRouter during this run. Native Codex access and the preliminary native `gpt-6.2-astra` coding pair have their own evidence. [Native Codex coding pair](evidence/2026-12-08/codex-gpt-6.2-astra-coding-task.json)
 
 The separate [coding study](evidence/2026-12-12/coding/README.md) ran Claude Haiku 5.5, Claude Sonnet 5.5, DeepSeek V4.1 Flash and Qwen4 35B A3B. Only Claude routes yielded qualifying pairs in the initial series. DeepSeek and Qwen qualified on some tasks after a separate reasoning adjustment.

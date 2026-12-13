@@ -1,0 +1,15 @@
+{"type":"plan","version":2,"started":"2026-12-13T22:18:41.171Z","models":["openai/gpt-5.5"],"pairs":1,"budget":0.15,"syntheticTriggers":true}
+{"type":"request","model":"openai/gpt-5.5","index":0,"mode":"observe","route":"openai"}
+{"type":"stop","reason":"unverified-response","model":"openai/gpt-5.5","index":0,"mode":"observe","httpStatus":"403","verifiedSpend":0}
+{"type":"plan","version":2,"started":"2026-12-13T22:18:41.149Z","models":["openai/gpt-6.1-terra"],"pairs":1,"budget":0.15,"syntheticTriggers":true}
+{"type":"request","model":"openai/gpt-6.1-terra","index":0,"mode":"observe","route":"openai"}
+{"type":"stop","reason":"unverified-response","model":"openai/gpt-6.1-terra","index":0,"mode":"observe","httpStatus":"403","verifiedSpend":0}
+{"type":"plan","version":2,"started":"2026-12-13T22:18:41.028Z","models":["openai/gpt-6.2-sol"],"pairs":1,"budget":0.15,"syntheticTriggers":true}
+{"type":"request","model":"openai/gpt-6.2-sol","index":0,"mode":"observe","route":"openai"}
+{"type":"stop","reason":"unverified-response","model":"openai/gpt-6.2-sol","index":0,"mode":"observe","httpStatus":"403","verifiedSpend":0}
+{"type":"plan","version":2,"started":"2026-12-13T22:18:40.981Z","models":["openai/gpt-6.3-astra"],"pairs":1,"budget":0.15,"syntheticTriggers":true}
+{"type":"request","model":"openai/gpt-6.3-astra","index":0,"mode":"observe","route":"openai"}
+{"type":"stop","reason":"unverified-response","model":"openai/gpt-6.3-astra","index":0,"mode":"observe","httpStatus":"403","verifiedSpend":0}
+{"type":"plan","version":2,"started":"2026-12-13T22:18:41.007Z","models":["moonshotai/kimi-k3"],"pairs":1,"budget":0.15,"syntheticTriggers":true}
+{"type":"request","model":"moonshotai/kimi-k3","index":0,"mode":"observe","route":"wafer"}
+{"type":"stop","reason":"unverified-response","model":"moonshotai/kimi-k3","index":0,"mode":"observe","verifiedSpend":0}
