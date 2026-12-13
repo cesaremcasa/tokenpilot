@@ -106,6 +106,12 @@ def main(paths):
                 raise ValueError("invalid order")
             for side in order:
                 a = pair[side]
+                if a['checks'] != 88:
+                    raise ValueError("expected the 88-case coding protocol")
+                if not a.get("error"):
+                    tasks = [t for c in a["calls"] for t in c["tasks"]]
+                    if tasks != ["isSupportedNodeVersion","isPricingProfile","upsertPricingProfile"] or any(c.get("incomplete") for c in a["calls"]):
+                        raise ValueError("invalid task coverage or incomplete reply")
                 if any(c['model'] != model for c in a['calls']):
                     raise ValueError("unexpected model")
                 if not a.get('error') and (a['passed']+len(a['failures'])!=a['checks'] or len(a['calls'])!=(3 if strategy.endswith('batch') and side=='baseline' else 1)):

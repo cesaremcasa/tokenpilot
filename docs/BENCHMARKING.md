@@ -19,13 +19,13 @@ Create `checks.json` as an array of argv arrays. Commands run without a shell. T
 [["npm", "test"], ["npm", "run", "check"]]
 ```
 
-Then run at least three pairs:
+Choose a model enabled for your account. See the [Astra protocol and results](evidence/2026-12-12/agentic/astra.md) for a worked example. Run at least three pairs.
 
 ```sh
 npm run benchmark:codex -- \
   --repo . \
   --prompt-file /path/to/prompt.txt \
-  --model YOUR_CODEX_MODEL \
+  --model gpt-6.3-astra \
   --task-id tokenpilot-docs-task-01 \
   --task-kind feature \
   --checks-json-file /path/to/checks.json \

@@ -1,6 +1,6 @@
 # OpenRouter efficiency study, December 12, 2026 (New York)
 
-See also the [five-strategy coding study](coding/README.md) and its [model-level audit](coding/AUDIT.md). The totals below cover ticket experiments only.
+See the [agentic study](agentic/README.md), [native Astra results](agentic/astra.md), the [five-strategy coding study](coding/README.md) and its [model-level audit](coding/AUDIT.md). The totals below cover ticket experiments only.
 
 Exploratory paired tests on three fictional maintenance tickets. Each task requires one exact priority label. No private tickets, human activity or native CLI measurements are involved. OpenRouter usage and elapsed times were observed. Trigger times and operator labels are fixtures, never evidence of real human attribution. In the matrix the timing rule abstained on 52/156 inputs at dispatch and 121/156 after adding measured latency. This illustrates a timing confound.
 

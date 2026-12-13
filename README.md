@@ -65,9 +65,23 @@ The capture below shows actual version/help stdout in a browser viewer; it is no
 
 ![Actual CLI version and help output capture](https://raw.githubusercontent.com/cesaremcasa/tokenpilot/main/docs/assets/cli-smoke.png)
 
+## GPT-6.3 Astra • native Codex
+
+In a source checkout, `codex exec --model gpt-6.3-astra --json -` now accepts stdin with the explicit model recognized for treatment. This change is unreleased. We compared measurement only with TokenPilot v18 on the same tasks. **All three dashboard pairs used more tokens with v18** (249,963 → 257,747 overall, up 3.11%). The Node parser used 20.91% fewer tokens across four pairs (317,109 → 250,814). One pair saved 46,573 tokens, so the pooled result is sensitive to individual runs. [Inspect every attempt, check and total](docs/evidence/2026-12-12/agentic/astra.md).
+
+![Individual native Codex comparisons including increases](docs/assets/astra-coding.svg)
+
 ## OpenRouter research • December 2026
 
 The optional research scripts run from a source checkout. Native CLI sessions stay with their original provider. The [model matrix](docs/PROVIDERS.md) lists 18 attempted API routes, 13 completed ticket benchmarks and the five unavailable routes.
+
+### Agentic coding
+
+In two small JavaScript projects, the agent could read files, edit and rerun tests. Each row below covers two rounds each with Claude Haiku 5.5 and Sonnet 5.5. All 32 arms passed their 22 final checks.
+
+**Loading the small workspace up front and shortening instructions** cut three-file dashboard calls from 9 to 4 and tokens from 22,693 to 13,494 (40.54%). Reported cost fell 24.97%. The one-file task used 17.62% fewer tokens overall, with one increase in four pairs. Guidance and snapshots alone increased tokens on both tasks. These policies are experimental and confined to the [API study](docs/evidence/2026-12-12/agentic/README.md).
+
+![Token and cost reductions including regressions for two agentic tasks](docs/assets/agentic-comparison.svg)
 
 ### Programming tasks
 
@@ -83,9 +97,13 @@ Lower reasoning effort | 3/8 | 3.83% | 6.53%
 
 These percentages cover only matched pairs. Only Claude Haiku 5.5 and Sonnet 5.5 qualified in the first series. The [coding report](docs/evidence/2026-12-12/coding/README.md) separates the DeepSeek and Qwen follow-up, unverified usage, failures and [per-model measurements](docs/evidence/2026-12-12/coding/AUDIT.md). These small samples do not establish equivalent quality on other projects.
 
+![Coding strategies, tokens and cost reductions for eligible pairs](docs/assets/coding-strategies.svg)
+
 ### Ticket classification
 
 For 78 queues of three fictional maintenance tickets, batching reduced pooled tokens from 85,534 to 33,309 (61.06%) and reported cost by 55.40%. Five queues cost more. All labels passed. This separate [ticket experiment](docs/evidence/2026-12-12/README.md) measures a much simpler task than writing code.
+
+![Batching outcomes by model including cost increases](docs/assets/ticket-batching.svg)
 
 ## Historical native CLI task results
 

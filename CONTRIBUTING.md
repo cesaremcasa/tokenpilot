@@ -23,7 +23,7 @@ npm run test:install
 npm run test:release
 ```
 
-Node.js 22.13.0 or 23.4.0 and newer is required. Tests must use synthetic, content-free fixtures.
+For development use Node.js 22.13+ in the 22.x line or Node.js 24.x, the two CI targets. The installed CLI has a separate runtime range. Tests must use synthetic, content-free fixtures.
 
 ## Pull requests
 

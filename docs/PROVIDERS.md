@@ -21,6 +21,8 @@ TokenPilot preserves the model selected by the user. It does not maintain a priv
 | Grok Build | External OTEL v1 for supported TTY/TUI and headless sessions; explicit JSON single-turn fallback. | `grok-balanced-v8`; low reasoning, bounded inspection and grouped verification. The native system prompt, tools, memory, web, subagents, and plan mode remain available. | Older or missing counters remain unavailable. API prompt-cache keys are never assumed for the CLI. |
 | Kimi Code CLI | Official Wire mode documents per-step numeric `StatusUpdate.token_usage` records with a `message_id`, including cached input; no collector is enabled. | No TokenPilot treatment is injected. | Installed Kimi 0.28.1 rejects `--wire`. A later Wire-capable version needs runtime verification of coverage and deduplication before measurement is enabled; current runs remain envelope-only. |
 
+The source checkout recognizes an explicit [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) selector with v18, including `codex exec --model gpt-6.3-astra --json -` for stdin. See [native Codex results](evidence/2026-12-12/agentic/astra.md). API route availability is independent of Codex access.
+
 ## Experimental OpenRouter API routes
 
 The OpenRouter study scripts call the hosted API with a separately supplied key. Native installations and their session reports use the provider paths described above. The December 12, 2026 study attempted the following 18 route IDs. Successful routes completed six matched prompt-shortening pairs and six matched batch queues each. Each queue contained a permutation of the same three fictional maintenance tickets. [OpenRouter study evidence](evidence/2026-12-12/README.md)

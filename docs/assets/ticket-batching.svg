@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="881" viewBox="0 0 1000 881" role="img" aria-labelledby="title description">
+<title id="title">Measured reductions from batching tickets</title>
+<desc id="description">OpenRouter · 13 models · three calls versus one per queue · 2026-12-12 evidence Six queues per model permuted the same three fictional tickets. Queue wait time is excluded. Negative reduction indicates an increase. MiniMax M4 used fewer tokens and cost more. claude-haiku-5.5, 6/6 matched, Input + output tokens 54.14%, Reported USD 47.49%. claude-opus-5.5, 6/6 matched, Input + output tokens 53.03%, Reported USD 42.82%. claude-sonnet-5.5, 6/6 matched, Input + output tokens 54.14%, Reported USD 47.49%. deepseek-v4-pro, 6/6 matched, Input + output tokens 44.89%, Reported USD 41.59%. deepseek-v4.1-flash, 6/6 matched, Input + output tokens 49.08%, Reported USD 32.17%. gemini-4-hydrogen, 6/6 matched, Input + output tokens 61.01%, Reported USD 63.19%. gemini-4-neon, 6/6 matched, Input + output tokens 56.10%, Reported USD 55.65%. grok-4.6, 6/6 matched, Input + output tokens 65.44%, Reported USD 60.58%. grok-4.7, 6/6 matched, Input + output tokens 65.24%, Reported USD 57.04%. kimi-k2.7-code, 6/6 matched, Input + output tokens 48.36%, Reported USD 41.32%. minimax-m4, 6/6 matched, Input + output tokens 58.59%, Reported USD −45.61%. qwen4-35b-a3b, 6/6 matched, Input + output tokens 56.63%, Reported USD 57.07%. qwen4-max, 6/6 matched, Input + output tokens 56.43%, Reported USD 56.41%.</desc>
+<style>text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#202638}.title{font-size:29px;font-weight:700}.subtitle{font-size:14px;fill:#606a7b}.model{font-size:14px}.value{font-size:14px;font-weight:650}.tick,.note{font-size:12px;fill:#606a7b}.legend{font-size:13px}</style>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="48.00" y="55" text-anchor="start" class="title">Measured reductions from batching tickets</text>
+<text x="48.00" y="82" text-anchor="start" class="subtitle">OpenRouter · 13 models · three calls versus one per queue · 2026-12-12 evidence</text>
+<line x1="255.00" y1="128" x2="255.00" y2="774" stroke="#dce1e9" stroke-dasharray="2 5"/>
+<text x="255.00" y="117" text-anchor="middle" class="tick">−60%</text>
+<line x1="351.43" y1="128" x2="351.43" y2="774" stroke="#dce1e9" stroke-dasharray="2 5"/>
+<text x="351.43" y="117" text-anchor="middle" class="tick">−40%</text>
+<line x1="447.86" y1="128" x2="447.86" y2="774" stroke="#dce1e9" stroke-dasharray="2 5"/>
+<text x="447.86" y="117" text-anchor="middle" class="tick">−20%</text>
+<line x1="544.29" y1="128" x2="544.29" y2="774" stroke="#818da2"/>
+<text x="544.29" y="117" text-anchor="middle" class="tick">0%</text>
+<line x1="640.71" y1="128" x2="640.71" y2="774" stroke="#dce1e9" stroke-dasharray="2 5"/>
+<text x="640.71" y="117" text-anchor="middle" class="tick">20%</text>
+<line x1="737.14" y1="128" x2="737.14" y2="774" stroke="#dce1e9" stroke-dasharray="2 5"/>
+<text x="737.14" y="117" text-anchor="middle" class="tick">40%</text>
+<line x1="833.57" y1="128" x2="833.57" y2="774" stroke="#dce1e9" stroke-dasharray="2 5"/>
+<text x="833.57" y="117" text-anchor="middle" class="tick">60%</text>
+<line x1="930.00" y1="128" x2="930.00" y2="774" stroke="#dce1e9" stroke-dasharray="2 5"/>
+<text x="930.00" y="117" text-anchor="middle" class="tick">80%</text>
+<text x="239.00" y="158" text-anchor="end" class="model">claude-haiku-5.5</text>
+<text x="239.00" y="175" text-anchor="end" class="tick">6/6 matched</text>
+<rect x="544.29" y="145" width="261.02" height="15" rx="7.5" fill="#596ee0"/>
+<text x="813.30" y="157" text-anchor="start" class="value">54.14%</text>
+<rect x="544.29" y="164" width="228.99" height="15" rx="7.5" fill="#139b83"/>
+<text x="781.28" y="176" text-anchor="start" class="value">47.49%</text>
+<text x="239.00" y="207" text-anchor="end" class="model">claude-opus-5.5</text>
+<text x="239.00" y="224" text-anchor="end" class="tick">6/6 matched</text>
+<rect x="544.29" y="194" width="255.70" height="15" rx="7.5" fill="#596ee0"/>
+<text x="807.98" y="206" text-anchor="start" class="value">53.03%</text>
+<rect x="544.29" y="213" width="206.45" height="15" rx="7.5" fill="#139b83"/>
+<text x="758.73" y="225" text-anchor="start" class="value">42.82%</text>
+<text x="239.00" y="256" text-anchor="end" class="model">claude-sonnet-5.5</text>
+<text x="239.00" y="273" text-anchor="end" class="tick">6/6 matched</text>
+<rect x="544.29" y="243" width="261.02" height="15" rx="7.5" fill="#596ee0"/>
+<text x="813.30" y="255" text-anchor="start" class="value">54.14%</text>
+<rect x="544.29" y="262" width="228.99" height="15" rx="7.5" fill="#139b83"/>
+<text x="781.28" y="274" text-anchor="start" class="value">47.49%</text>
+<text x="239.00" y="305" text-anchor="end" class="model">deepseek-v4-pro</text>
+<text x="239.00" y="322" text-anchor="end" class="tick">6/6 matched</text>
+<rect x="544.29" y="292" width="216.44" height="15" rx="7.5" fill="#596ee0"/>
+<text x="768.73" y="304" text-anchor="start" class="value">44.89%</text>
+<rect x="544.29" y="311" width="200.54" height="15" rx="7.5" fill="#139b83"/>
+<text x="752.83" y="323" text-anchor="start" class="value">41.59%</text>
+<text x="239.00" y="354" text-anchor="end" class="model">deepseek-v4.1-flash</text>
+<text x="239.00" y="371" text-anchor="end" class="tick">6/6 matched</text>
+<rect x="544.29" y="341" width="236.64" height="15" rx="7.5" fill="#596ee0"/>
+<text x="788.92" y="353" text-anchor="start" class="value">49.08%</text>
+<rect x="544.29" y="360" width="155.11" height="15" rx="7.5" fill="#139b83"/>
+<text x="707.39" y="372" text-anchor="start" class="value">32.17%</text>
+<text x="239.00" y="403" text-anchor="end" class="model">gemini-4-hydrogen</text>
+<text x="239.00" y="420" text-anchor="end" class="tick">6/6 matched</text>
+<rect x="544.29" y="390" width="294.16" height="15" rx="7.5" fill="#596ee0"/>
+<text x="846.44" y="402" text-anchor="start" class="value">61.01%</text>
+<rect x="544.29" y="409" width="304.67" height="15" rx="7.5" fill="#139b83"/>
+<text x="856.95" y="421" text-anchor="start" class="value">63.19%</text>
+<text x="239.00" y="452" text-anchor="end" class="model">gemini-4-neon</text>
+<text x="239.00" y="469" text-anchor="end" class="tick">6/6 matched</text>
+<rect x="544.29" y="439" width="270.46" height="15" rx="7.5" fill="#596ee0"/>
+<text x="822.74" y="451" text-anchor="start" class="value">56.10%</text>
+<rect x="544.29" y="458" width="268.32" height="15" rx="7.5" fill="#139b83"/>
+<text x="820.61" y="470" text-anchor="start" class="value">55.65%</text>
+<text x="239.00" y="501" text-anchor="end" class="model">grok-4.6</text>
+<text x="239.00" y="518" text-anchor="end" class="tick">6/6 matched</text>
+<rect x="544.29" y="488" width="315.54" height="15" rx="7.5" fill="#596ee0"/>
+<text x="867.82" y="500" text-anchor="start" class="value">65.44%</text>
+<rect x="544.29" y="507" width="292.07" height="15" rx="7.5" fill="#139b83"/>
+<text x="844.35" y="519" text-anchor="start" class="value">60.58%</text>
+<text x="239.00" y="550" text-anchor="end" class="model">grok-4.7</text>
+<text x="239.00" y="567" text-anchor="end" class="tick">6/6 matched</text>
+<rect x="544.29" y="537" width="314.55" height="15" rx="7.5" fill="#596ee0"/>
+<text x="866.83" y="549" text-anchor="start" class="value">65.24%</text>
+<rect x="544.29" y="556" width="275.00" height="15" rx="7.5" fill="#139b83"/>
+<text x="827.29" y="568" text-anchor="start" class="value">57.04%</text>
+<text x="239.00" y="599" text-anchor="end" class="model">kimi-k2.7-code</text>
+<text x="239.00" y="616" text-anchor="end" class="tick">6/6 matched</text>
+<rect x="544.29" y="586" width="233.15" height="15" rx="7.5" fill="#596ee0"/>
+<text x="785.44" y="598" text-anchor="start" class="value">48.36%</text>
+<rect x="544.29" y="605" width="199.23" height="15" rx="7.5" fill="#139b83"/>
+<text x="751.51" y="617" text-anchor="start" class="value">41.32%</text>
+<text x="239.00" y="648" text-anchor="end" class="model">minimax-m4</text>
+<text x="239.00" y="665" text-anchor="end" class="tick">6/6 matched</text>
+<rect x="544.29" y="635" width="282.50" height="15" rx="7.5" fill="#596ee0"/>
+<text x="834.79" y="647" text-anchor="start" class="value">58.59%</text>
+<rect x="324.39" y="654" width="219.90" height="15" rx="7.5" fill="#139b83"/>
+<text x="316.39" y="666" text-anchor="end" class="value">−45.61%</text>
+<text x="239.00" y="697" text-anchor="end" class="model">qwen4-35b-a3b</text>
+<text x="239.00" y="714" text-anchor="end" class="tick">6/6 matched</text>
+<rect x="544.29" y="684" width="273.05" height="15" rx="7.5" fill="#596ee0"/>
+<text x="825.33" y="696" text-anchor="start" class="value">56.63%</text>
+<rect x="544.29" y="703" width="275.17" height="15" rx="7.5" fill="#139b83"/>
+<text x="827.46" y="715" text-anchor="start" class="value">57.07%</text>
+<text x="239.00" y="746" text-anchor="end" class="model">qwen4-max</text>
+<text x="239.00" y="763" text-anchor="end" class="tick">6/6 matched</text>
+<rect x="544.29" y="733" width="272.07" height="15" rx="7.5" fill="#596ee0"/>
+<text x="824.36" y="745" text-anchor="start" class="value">56.43%</text>
+<rect x="544.29" y="752" width="271.96" height="15" rx="7.5" fill="#139b83"/>
+<text x="824.25" y="764" text-anchor="start" class="value">56.41%</text>
+<rect x="255.00" y="802" width="12.00" height="12" rx="3" fill="#596ee0"/>
+<text x="273.00" y="813" text-anchor="start" class="legend">Input + output tokens</text>
+<rect x="455.00" y="802" width="12.00" height="12" rx="3" fill="#139b83"/>
+<text x="473.00" y="813" text-anchor="start" class="legend">Reported USD</text>
+<text x="48.00" y="837" text-anchor="start" class="note">Six queues per model permuted the same three fictional tickets. Queue wait time is excluded.</text>
+<text x="48.00" y="855" text-anchor="start" class="note">Negative reduction indicates an increase. MiniMax M4 used fewer tokens and cost more.</text>
+</svg>
