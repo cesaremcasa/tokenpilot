@@ -26,6 +26,8 @@ Ticket classification and native coding use separate metrics and are never combi
 [native Codex table](#openai-codex--agentic-coding) · [OpenRouter ticket table](#token-reduction-by-provider-and-model) · [agentic table](#agentic-coding) · [native project evidence](docs/evidence/2026-12-13/README.md) · [ticket evidence](docs/evidence/2026-12-12/README.md) · [agentic evidence](docs/evidence/2026-12-12/agentic/README.md)
 <!-- tokenpilot-overview:end -->
 
+**Adaptive policy follow-up.** Four of seven selected model routes repeated both token and cost savings. Six pairs passed all checks on both sides, using 9.45% fewer tokens and costing 4.34% less in aggregate. One attempt was incomplete. [Read the offline selection rule and all seven fresh trials](docs/evidence/2026-12-13/adaptive/README.md). This stays experimental.
+
 ## Install and run
 
 [GitHub v0.5.7](https://github.com/cesaremcasa/tokenpilot/releases/tag/v0.5.7) and npm shipped identical archives in the [December 13 release check](docs/evidence/2026-12-13/releases.json). The new Astra selector handling and research scripts below are source changes awaiting release.
