@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="734" viewBox="0 0 1400 734" role="img" aria-labelledby="t d" font-family="Helvetica,Arial,sans-serif">
+<title id="t">Ledger repair · OpenRouter</title>
+<desc id="d">Diverging bars per model showing token and cost reduction from context preload. Indigo is savings, rust is increase. qwen/qwen4-35b-a3b: tokens +54.35%, cost +58.00%; minimax/minimax-m4: tokens +31.56%, cost +33.86%; moonshotai/kimi-k2.7-code: tokens +30.12%, cost +35.59%; moonshotai/kimi-k3: tokens +26.83%, cost +28.46%; google/gemini-4-carbon: tokens +22.15%, cost +22.42%; anthropic/claude-sonnet-5.5: tokens +17.24%, cost +12.71%; qwen/qwen4-max: tokens +15.95%, cost +12.06%; anthropic/claude-opus-5.5: tokens +14.49%, cost +7.63%; x-ai/grok-4.6: tokens +9.92%, cost -10.26%; anthropic/claude-haiku-5.5: tokens +8.20%, cost -0.73%; google/gemini-4-hydrogen: tokens +4.74%, cost -3.13%; google/gemini-4-neon: tokens -1.80%, cost +2.25%; z-ai/glm-5.4: tokens -2.63%, cost -8.30%; moonshotai/kimi-k3.1-pro: tokens -5.04%, cost -20.53%; x-ai/grok-4.7: tokens -13.59%, cost -62.30%; deepseek/deepseek-v4-pro: tokens -17.47%, cost -11.23%</desc>
+<rect width="1400" height="734" fill="#fff"/>
+<rect x="20" y="606" width="1360" height="34" fill="#f6f6fa"/>
+<rect x="20" y="538" width="1360" height="34" fill="#f6f6fa"/>
+<rect x="20" y="470" width="1360" height="34" fill="#f6f6fa"/>
+<rect x="20" y="402" width="1360" height="34" fill="#f6f6fa"/>
+<rect x="20" y="334" width="1360" height="34" fill="#f6f6fa"/>
+<rect x="20" y="266" width="1360" height="34" fill="#f6f6fa"/>
+<rect x="20" y="198" width="1360" height="34" fill="#f6f6fa"/>
+<rect x="20" y="130" width="1360" height="34" fill="#f6f6fa"/>
+<text x="30" y="46" font-size="26" font-weight="bold" fill="#1a1a2e">Ledger repair · OpenRouter</text>
+<text x="30" y="72" font-size="15" fill="#444">2 pairs per model · both sides passed 36/36 · experimental context preload</text>
+<rect x="30" y="88" width="12" height="12" fill="#3f3fa6"/><text x="48" y="99" font-size="13" fill="#1a1a2e">savings</text>
+<rect x="120" y="88" width="12" height="12" fill="#b5482a"/><text x="138" y="99" font-size="13" fill="#1a1a2e">increase</text>
+<text x="290" y="112" font-size="14" font-weight="bold" fill="#1a1a2e">Tokens before → after</text>
+<text x="620" y="112" font-size="14" font-weight="bold" fill="#1a1a2e">Token reduction %</text>
+<rect x="702.5" y="136" width="224.2" height="20" fill="#3f3fa6"/>
+<rect x="702.5" y="170" width="130.2" height="20" fill="#3f3fa6"/>
+<rect x="702.5" y="204" width="124.2" height="20" fill="#3f3fa6"/>
+<rect x="702.5" y="238" width="110.7" height="20" fill="#3f3fa6"/>
+<rect x="702.5" y="272" width="91.4" height="20" fill="#3f3fa6"/>
+<rect x="702.5" y="306" width="71.1" height="20" fill="#3f3fa6"/>
+<rect x="702.5" y="340" width="65.8" height="20" fill="#3f3fa6"/>
+<rect x="702.5" y="374" width="59.8" height="20" fill="#3f3fa6"/>
+<rect x="702.5" y="408" width="40.9" height="20" fill="#3f3fa6"/>
+<rect x="702.5" y="442" width="33.8" height="20" fill="#3f3fa6"/>
+<rect x="702.5" y="476" width="19.6" height="20" fill="#3f3fa6"/>
+<rect x="695.1" y="510" width="7.4" height="20" fill="#b5482a"/>
+<rect x="691.7" y="544" width="10.8" height="20" fill="#b5482a"/>
+<rect x="681.7" y="578" width="20.8" height="20" fill="#b5482a"/>
+<rect x="646.4" y="612" width="56.1" height="20" fill="#b5482a"/>
+<rect x="630.4" y="646" width="72.1" height="20" fill="#b5482a"/>
+<line x1="702.5" y1="126" x2="702.5" y2="674" stroke="#1a1a2e"/>
+<text x="1010" y="112" font-size="14" font-weight="bold" fill="#1a1a2e">Cost reduction %</text>
+<rect x="1181.6" y="136" width="153.1" height="20" fill="#3f3fa6"/>
+<rect x="1181.6" y="170" width="89.4" height="20" fill="#3f3fa6"/>
+<rect x="1181.6" y="204" width="94.0" height="20" fill="#3f3fa6"/>
+<rect x="1181.6" y="238" width="75.1" height="20" fill="#3f3fa6"/>
+<rect x="1181.6" y="272" width="59.2" height="20" fill="#3f3fa6"/>
+<rect x="1181.6" y="306" width="33.5" height="20" fill="#3f3fa6"/>
+<rect x="1181.6" y="340" width="31.8" height="20" fill="#3f3fa6"/>
+<rect x="1181.6" y="374" width="20.1" height="20" fill="#3f3fa6"/>
+<rect x="1154.5" y="408" width="27.1" height="20" fill="#b5482a"/>
+<rect x="1179.7" y="442" width="1.9" height="20" fill="#b5482a"/>
+<rect x="1173.3" y="476" width="8.3" height="20" fill="#b5482a"/>
+<rect x="1181.6" y="510" width="6.0" height="20" fill="#3f3fa6"/>
+<rect x="1159.7" y="544" width="21.9" height="20" fill="#b5482a"/>
+<rect x="1127.4" y="578" width="54.2" height="20" fill="#b5482a"/>
+<rect x="1017.1" y="612" width="164.5" height="20" fill="#b5482a"/>
+<rect x="1152.0" y="646" width="29.6" height="20" fill="#b5482a"/>
+<line x1="1181.6" y1="126" x2="1181.6" y2="674" stroke="#1a1a2e"/>
+<text x="30" y="152" font-size="13" fill="#1a1a2e">qwen/qwen4-35b-a3b</text>
+<text x="290" y="152" font-size="12" fill="#1a1a2e">9,703 → 4,429</text>
+<text x="400" y="152" font-size="12" fill="#444">$0.0009 → $0.0004</text>
+<text x="958" y="152" font-size="12" font-weight="bold" fill="#3f3fa6">+54.35%</text>
+<text x="1348" y="152" font-size="12" font-weight="bold" fill="#3f3fa6">+58.00%</text>
+<text x="30" y="186" font-size="13" fill="#1a1a2e">minimax/minimax-m4</text>
+<text x="290" y="186" font-size="12" fill="#1a1a2e">9,713 → 6,648</text>
+<text x="400" y="186" font-size="12" fill="#444">$0.0208 → $0.0138</text>
+<text x="958" y="186" font-size="12" font-weight="bold" fill="#3f3fa6">+31.56%</text>
+<text x="1348" y="186" font-size="12" font-weight="bold" fill="#3f3fa6">+33.86%</text>
+<text x="30" y="220" font-size="13" fill="#1a1a2e">moonshotai/kimi-k2.7-code</text>
+<text x="290" y="220" font-size="12" fill="#1a1a2e">8,244 → 5,761</text>
+<text x="400" y="220" font-size="12" fill="#444">$0.0184 → $0.0119</text>
+<text x="958" y="220" font-size="12" font-weight="bold" fill="#3f3fa6">+30.12%</text>
+<text x="1348" y="220" font-size="12" font-weight="bold" fill="#3f3fa6">+35.59%</text>
+<text x="30" y="254" font-size="13" fill="#1a1a2e">moonshotai/kimi-k3</text>
+<text x="290" y="254" font-size="12" fill="#1a1a2e">8,036 → 5,880</text>
+<text x="400" y="254" font-size="12" fill="#444">$0.0831 → $0.0595</text>
+<text x="958" y="254" font-size="12" font-weight="bold" fill="#3f3fa6">+26.83%</text>
+<text x="1348" y="254" font-size="12" font-weight="bold" fill="#3f3fa6">+28.46%</text>
+<text x="30" y="288" font-size="13" fill="#1a1a2e">google/gemini-4-carbon</text>
+<text x="290" y="288" font-size="12" fill="#1a1a2e">6,789 → 5,285</text>
+<text x="400" y="288" font-size="12" fill="#444">$0.0898 → $0.0697</text>
+<text x="958" y="288" font-size="12" font-weight="bold" fill="#3f3fa6">+22.15%</text>
+<text x="1348" y="288" font-size="12" font-weight="bold" fill="#3f3fa6">+22.42%</text>
+<text x="30" y="322" font-size="13" fill="#1a1a2e">anthropic/claude-sonnet-5.5</text>
+<text x="290" y="322" font-size="12" fill="#1a1a2e">6,178 → 5,113</text>
+<text x="400" y="322" font-size="12" fill="#444">$0.0299 → $0.0261</text>
+<text x="958" y="322" font-size="12" font-weight="bold" fill="#3f3fa6">+17.24%</text>
+<text x="1348" y="322" font-size="12" font-weight="bold" fill="#3f3fa6">+12.71%</text>
+<text x="30" y="356" font-size="13" fill="#1a1a2e">qwen/qwen4-max</text>
+<text x="290" y="356" font-size="12" fill="#1a1a2e">4,213 → 3,541</text>
+<text x="400" y="356" font-size="12" fill="#444">$0.0105 → $0.0093</text>
+<text x="958" y="356" font-size="12" font-weight="bold" fill="#3f3fa6">+15.95%</text>
+<text x="1348" y="356" font-size="12" font-weight="bold" fill="#3f3fa6">+12.06%</text>
+<text x="30" y="390" font-size="13" fill="#1a1a2e">anthropic/claude-opus-5.5</text>
+<text x="290" y="390" font-size="12" fill="#1a1a2e">6,440 → 5,507</text>
+<text x="400" y="390" font-size="12" fill="#444">$0.0651 → $0.0601</text>
+<text x="958" y="390" font-size="12" font-weight="bold" fill="#3f3fa6">+14.49%</text>
+<text x="1348" y="390" font-size="12" font-weight="bold" fill="#3f3fa6">+7.63%</text>
+<text x="30" y="424" font-size="13" fill="#1a1a2e">x-ai/grok-4.6</text>
+<text x="290" y="424" font-size="12" fill="#1a1a2e">14,864 → 13,390</text>
+<text x="400" y="424" font-size="12" fill="#444">$0.0517 → $0.0570</text>
+<text x="958" y="424" font-size="12" font-weight="bold" fill="#3f3fa6">+9.92%</text>
+<text x="1348" y="424" font-size="12" font-weight="bold" fill="#b5482a">-10.26%</text>
+<text x="30" y="458" font-size="13" fill="#1a1a2e">anthropic/claude-haiku-5.5</text>
+<text x="290" y="458" font-size="12" fill="#1a1a2e">7,930 → 7,280</text>
+<text x="400" y="458" font-size="12" fill="#444">$0.0024 → $0.0024</text>
+<text x="958" y="458" font-size="12" font-weight="bold" fill="#3f3fa6">+8.20%</text>
+<text x="1348" y="458" font-size="12" font-weight="bold" fill="#b5482a">-0.73%</text>
+<text x="30" y="492" font-size="13" fill="#1a1a2e">google/gemini-4-hydrogen</text>
+<text x="290" y="492" font-size="12" fill="#1a1a2e">7,235 → 6,892</text>
+<text x="400" y="492" font-size="12" fill="#444">$0.0370 → $0.0382</text>
+<text x="958" y="492" font-size="12" font-weight="bold" fill="#3f3fa6">+4.74%</text>
+<text x="1348" y="492" font-size="12" font-weight="bold" fill="#b5482a">-3.13%</text>
+<text x="30" y="526" font-size="13" fill="#1a1a2e">google/gemini-4-neon</text>
+<text x="290" y="526" font-size="12" fill="#1a1a2e">11,712 → 11,923</text>
+<text x="400" y="526" font-size="12" fill="#444">$0.1412 → $0.1380</text>
+<text x="958" y="526" font-size="12" font-weight="bold" fill="#b5482a">-1.80%</text>
+<text x="1348" y="526" font-size="12" font-weight="bold" fill="#3f3fa6">+2.25%</text>
+<text x="30" y="560" font-size="13" fill="#1a1a2e">z-ai/glm-5.4</text>
+<text x="290" y="560" font-size="12" fill="#1a1a2e">8,822 → 9,054</text>
+<text x="400" y="560" font-size="12" fill="#444">$0.0304 → $0.0329</text>
+<text x="958" y="560" font-size="12" font-weight="bold" fill="#b5482a">-2.63%</text>
+<text x="1348" y="560" font-size="12" font-weight="bold" fill="#b5482a">-8.30%</text>
+<text x="30" y="594" font-size="13" fill="#1a1a2e">moonshotai/kimi-k3.1-pro</text>
+<text x="290" y="594" font-size="12" fill="#1a1a2e">6,909 → 7,257</text>
+<text x="400" y="594" font-size="12" fill="#444">$0.0220 → $0.0265</text>
+<text x="958" y="594" font-size="12" font-weight="bold" fill="#b5482a">-5.04%</text>
+<text x="1348" y="594" font-size="12" font-weight="bold" fill="#b5482a">-20.53%</text>
+<text x="30" y="628" font-size="13" fill="#1a1a2e">x-ai/grok-4.7</text>
+<text x="290" y="628" font-size="12" fill="#1a1a2e">13,650 → 15,505</text>
+<text x="400" y="628" font-size="12" fill="#444">$0.0437 → $0.0709</text>
+<text x="958" y="628" font-size="12" font-weight="bold" fill="#b5482a">-13.59%</text>
+<text x="1348" y="628" font-size="12" font-weight="bold" fill="#b5482a">-62.30%</text>
+<text x="30" y="662" font-size="13" fill="#1a1a2e">deepseek/deepseek-v4-pro</text>
+<text x="290" y="662" font-size="12" fill="#1a1a2e">12,017 → 14,116</text>
+<text x="400" y="662" font-size="12" fill="#444">$0.0044 → $0.0049</text>
+<text x="958" y="662" font-size="12" font-weight="bold" fill="#b5482a">-17.47%</text>
+<text x="1348" y="662" font-size="12" font-weight="bold" fill="#b5482a">-11.23%</text>
+<text x="30" y="714" font-size="12" fill="#555">Totals before → after: tokens and USD per model; calls dropped in most runs. Reduction = (before − after) / before.</text>
+</svg>

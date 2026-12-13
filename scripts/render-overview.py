@@ -82,15 +82,14 @@ def f(n):
 def render(tickets, cards):
     o = []
     add = o.append
-    W, H = 1000, 770
+    W, H = 1000, 650
     desc = ("Horizontal bars show batched-queue token reduction for 13 OpenRouter ticket models, "
-            "then separate native GPT-6.3 Astra Click and Requests coding results, "
-            "then five API models with no matched data.")
+            "then separate native GPT-6.3 Astra Click and Requests coding results.")
     add('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d" role="img" '
         'aria-labelledby="t d" font-family="Helvetica,Arial,sans-serif">' % (W, H, W, H))
     add('<title id="t">TokenPilot measured token reductions by provider and model</title>')
     add('<desc id="d">%s</desc>' % escape(desc))
-    add('<rect width="1000" height="770" fill="#fff"/>')
+    add('<rect width="1000" height="650" fill="#fff"/>')
     add('<text x="24" y="34" font-size="22" font-weight="700" fill="#1b2a5c">Token reduction by provider and model</text>')
     add('<text x="24" y="56" font-size="13" fill="#333">December 2026 · Controlled comparisons · Results are specific to each task</text>')
     add('<text x="24" y="90" font-size="15" font-weight="700" fill="#1b2a5c">OpenRouter · Ticket classification · Three calls vs. one batch · 6 matched pairs per model</text>')
@@ -123,18 +122,15 @@ def render(tickets, cards):
         add('<rect x="%d" y="592" width="%.1f" height="20" rx="3" fill="#0a6b3d"/>' % (x, 400.0 * a / b))
         add('<text x="%d" y="607" font-size="12" fill="#fff">TokenPilot v18 %s</text>' % (x + 8, f(a)))
         add('<text x="%d" y="630" font-size="12" fill="#222">%s pairs used fewer tokens</text>' % (x, escape(fewer)))
-    add('<rect x="24" y="656" width="952" height="100" rx="8" fill="#f4f4f4" stroke="#333" stroke-width="1.5"/>')
-    add('<text x="40" y="680" font-size="14" font-weight="700" fill="#111">Unavailable API models (5), no matched data and not charted</text>')
-    add('<text x="40" y="702" font-size="13" fill="#111">OpenAI %s · HTTP 403</text>' % escape(", ".join(GONE[:4])))
-    add('<text x="40" y="722" font-size="13" fill="#111">Moonshot %s · HTTP 429</text>' % GONE[4])
-    add('<text x="40" y="743" font-size="12" fill="#333">Native Codex results are independent of these API routes.</text>')
     add("</svg>")
     return "\n".join(o) + "\n"
 
 
 HERO = (START + "\n"
-        "[![TokenPilot measured token reductions: 13 OpenRouter ticket models, native GPT-6.3 Astra Click and Requests results, "
-        "and five unavailable API models](docs/assets/provider-overview.svg)](docs/assets/provider-overview.svg)\n\n"
+        "[![Native models. OpenAI via Codex and xAI via Grok, with historical task-specific pairs kept separate from OpenRouter. No ChatGPT web.](docs/assets/native-models.svg)](docs/assets/native-models.svg)\n\n"
+        "[![Ledger models. 19 models attempted via OpenRouter, including Kimi and Gemini, across 2 rounds of four-file JS ledger repair. Only both 36/36 passing counts. Experimental context policy, not an installed product.](docs/assets/ledger-models.svg)](docs/assets/ledger-models.svg)\n\n"
+        "[ledger results](docs/evidence/2026-12-13/cross/RESULTS.md) · [ledger README](docs/evidence/2026-12-13/cross/README.md)\n\n"
+        "[![TokenPilot measured token reductions: 13 OpenRouter ticket models and native GPT-6.3 Astra Click and Requests results](docs/assets/provider-overview.svg)](docs/assets/provider-overview.svg)\n\n"
         "Ticket classification and native coding use separate metrics and are never combined.\n\n"
         "[native Codex table](#openai-codex--agentic-coding) · "
         "[OpenRouter ticket table](#token-reduction-by-provider-and-model) · "

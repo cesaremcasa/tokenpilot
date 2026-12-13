@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import os from "node:os";
 import { describe, expect, it } from "vitest";
 import { isVersionCommand, TOKENPILOT_VERSION } from "../src/version.js";
 
@@ -27,5 +28,29 @@ describe("TokenPilot CLI identity", () => {
     expect(result.status).toBe(0);
     expect(result.stdout).toBe(`tokenpilot ${TOKENPILOT_VERSION}\n`);
     expect(result.stderr).toBe("");
+  });
+
+  it.each([
+    ["install", "--help"],
+    ["install", "-h"],
+    ["uninstall", "--help"],
+    ["uninstall", "-h"]
+  ])("prints help for %s %s without running it", (command, helpFlag) => {
+    const home = fs.mkdtempSync(path.join(os.tmpdir(), "tokenpilot-help-"));
+    try {
+      // --dry-run is an extra safety net: a regression still cannot change anything.
+      const result = spawnSync(process.execPath, ["--import", "tsx", "src/cli.ts", command, "--dry-run", helpFlag], {
+        cwd: process.cwd(),
+        encoding: "utf8",
+        env: { ...process.env, HOME: home, USERPROFILE: home, NODE_NO_WARNINGS: "1" }
+      });
+      expect(result.status).toBe(0);
+      expect(result.stdout.startsWith("TokenPilot — local-first CLI telemetry\n")).toBe(true);
+      expect(result.stdout).toContain("Usage:");
+      expect(result.stdout).toContain("tokenpilot uninstall [--dry-run]");
+      expect(result.stderr).toBe("");
+    } finally {
+      fs.rmSync(home, { recursive: true, force: true });
+    }
   });
 });

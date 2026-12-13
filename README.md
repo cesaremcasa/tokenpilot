@@ -8,8 +8,18 @@
 
 Local token measurement and efficiency treatments for AI coding command-line tools. TokenPilot wraps provider CLIs already installed on your machine; it does not proxy traffic or store prompts, responses, source code, or credentials.
 
+**Read the charts by task.** The first compares native CLI sessions, including OpenAI via Codex. The second tests preloading context on a four-file coding exercise through OpenRouter. The third covers ticket batching and two native coding tasks. Positive reduction means fewer tokens. Negative values mean more.
+
+**Ledger repair across 19 models.** In 32 of 38 attempted pairs, both solutions passed all 36 checks. Across those pairs, preloading cut calls from 66 to 34, tokens from 142,455 to 127,581 (10.44%) and reported cost by 4.59%. Eleven models used fewer tokens and five used more. This experimental strategy is separate from the installed CLI. [See every round and exclusion](docs/evidence/2026-12-13/cross/RESULTS.md).
+
 <!-- tokenpilot-overview:start -->
-[![TokenPilot measured token reductions: 13 OpenRouter ticket models, native GPT-6.3 Astra Click and Requests results, and five unavailable API models](docs/assets/provider-overview.svg)](docs/assets/provider-overview.svg)
+[![Native models. OpenAI via Codex and xAI via Grok, with historical task-specific pairs kept separate from OpenRouter. No ChatGPT web.](docs/assets/native-models.svg)](docs/assets/native-models.svg)
+
+[![Ledger models. 19 models attempted via OpenRouter, including Kimi and Gemini, across 2 rounds of four-file JS ledger repair. Only both 36/36 passing counts. Experimental context policy, not an installed product.](docs/assets/ledger-models.svg)](docs/assets/ledger-models.svg)
+
+[ledger results](docs/evidence/2026-12-13/cross/RESULTS.md) · [ledger README](docs/evidence/2026-12-13/cross/README.md)
+
+[![TokenPilot measured token reductions: 13 OpenRouter ticket models and native GPT-6.3 Astra Click and Requests results](docs/assets/provider-overview.svg)](docs/assets/provider-overview.svg)
 
 Ticket classification and native coding use separate metrics and are never combined.
 
@@ -146,6 +156,10 @@ For 78 queues of three fictional maintenance tickets, batching reduced pooled to
 
 ![Batching outcomes by model including cost increases](docs/assets/ticket-batching.svg)
 
+**Why did MiniMax M4 cost 45.61% more?** The same 18 tickets used 58.59% fewer tokens in six batches. Almost all the original input was cached. Uncached input rose from 24 to 404 tokens and output rose from 226 to 325. The provider reported $0.0009610 before and $0.0013993 after. These counters show how the mix changed, without isolating the price of each component.
+
+![MiniMax M4 cache, output and cost totals](docs/assets/minimax-cost.svg)
+
 ### Token reduction by provider and model
 
 Each column has its own baseline and six matched pairs per row. The provider is the actual serving route reported by OpenRouter. The model ID identifies the publisher. These percentages apply only to ticket classification.
@@ -168,7 +182,7 @@ xAI | `x-ai/grok-4.6` | 8,893 → 8,769 (1.39%) | 26,436 → 9,135 (65.44%)
 xAI | `x-ai/grok-4.7` | 8,311 → 8,226 (1.02%) | 25,086 → 8,720 (65.24%)
 <!-- /ticket-models -->
 
-No matched API data for OpenAI `gpt-5.5`, `gpt-6.1-terra`, `gpt-6.2-sol`, `gpt-6.3-astra` (HTTP 403) or Moonshot `kimi-k3` (HTTP 429). Native Codex results are independent of these API routes.
+December 12 ticket study only. No matched API data for OpenAI `gpt-5.5`, `gpt-6.1-terra`, `gpt-6.2-sol`, `gpt-6.3-astra` (HTTP 403) or Moonshot `kimi-k3` (HTTP 429). Native Codex results are independent of these API routes. Kimi K3 subsequently completed both [December 13 ledger rounds](docs/evidence/2026-12-13/cross/RESULTS.md).
 
 ## Historical native CLI task results
 
