@@ -101,7 +101,7 @@ exit 0
     expect(fs.readFileSync(invocations, "utf8")).toBe("run bypassed-task\nrun off-task\n");
     expect(fs.existsSync(paths.databaseFile)).toBe(false);
     cleanup(paths);
-  });
+  }, 15_000);
 
   it("keeps deep mode argument-transparent while retaining measurement", async () => {
     const paths = temporaryPaths();

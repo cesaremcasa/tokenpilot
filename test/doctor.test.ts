@@ -76,6 +76,7 @@ describe("doctor", () => {
     expect(markdown).toContain("Installation: ready");
     expect(markdown).toContain("Measurement: limited");
     expect(markdown).not.toContain("claude CLI: Update the provider CLI");
+    // This test probes four temporary executable fixtures and exceeded the 5s default twice under contention.
     cleanup(paths);
-  });
+  }, 15_000);
 });

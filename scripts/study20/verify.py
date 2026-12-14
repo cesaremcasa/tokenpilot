@@ -1,4 +1,8 @@
 import csv, sys, os, re, json, math, statistics as st
+
+if not __debug__:
+    raise SystemExit("verify.py relies on assert statements for its data checks; do not run with -O or PYTHONOPTIMIZE. Rerun without optimization.")
+
 from collections import defaultdict, Counter
 from adaptive import decide
 
