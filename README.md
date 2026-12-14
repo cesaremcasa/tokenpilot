@@ -121,6 +121,29 @@ The optional research scripts run from a source checkout. Native CLI sessions st
 
 ### Agentic coding
 
+#### Reusing unchanged files across turns
+
+**Gemini 4 Neon used 22.24% fewer tokens in the action loop and 21.66% fewer in the fixed sequence.** It passed all 22 checks in all three repetitions on each side of both comparisons. This is one JavaScript repair task repeated under two protocols. The research scripts leave the CLI unchanged.
+
+| Model | Action loop reduction | Solves | Fixed sequence reduction | Solves | Fixed sequence USD per solve |
+|---|---:|---:|---:|---:|---:|
+| Haiku 5.5 | 59.64% | 0 → 2 | 29.28% | 3 → 3 | $0.002120 → $0.001563 |
+| Gemini 4 Neon | 22.24% | 3 → 3 | 21.66% | 3 → 3 | $0.059064 → $0.054776 |
+| Kimi K3.1 Pro | 39.89% | 0 → 0 | 25.58% | 3 → 3 | $0.008518 → $0.008530 |
+| MiniMax M4 | 39.33% | 0 → 0 | 23.85% | 3 → 2 | $0.007273 → $0.009878 |
+
+Reductions include failed attempts. In the action loop only Gemini had pairs where both sides passed. Many replies failed the action format. In the fixed sequence the runner requested each file directly. Kimi's cost per solve increased slightly and MiniMax lost a pass. Both charts include A/A controls with no change to either side.
+
+**Action loop** · The model chooses the next edit.
+
+![Action loop token differences including failed attempts and pass counts](docs/evidence/2026-12-14/context/context.svg)
+
+**Fixed sequence** · The runner assigns three edits in order.
+
+![Fixed sequence token differences and pass counts](docs/evidence/2026-12-14/context/sequence.svg)
+
+[Study design and logs](docs/evidence/2026-12-14/context/) · [Action loop totals](docs/evidence/2026-12-14/context/results.md) · [Fixed sequence totals](docs/evidence/2026-12-14/context/sequence.md)
+
 #### Adaptive guidance on 20 tasks
 
 **Haiku passed one more task with adaptive guidance. Sonnet passed one fewer.** We tested two Anthropic models via OpenRouter on the same 12 SWE-Bench Pro V2 and eight Terminal-Bench 2.0 tasks. Each model had 18 valid comparisons. Regex Chess produced no agent grades and the unchanged SQL control timed out.

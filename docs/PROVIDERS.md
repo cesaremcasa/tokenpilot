@@ -25,6 +25,15 @@ The source checkout recognizes an explicit [GPT-6.3 Astra](https://developers.op
 
 ## Experimental OpenRouter API routes
 
+On December 14 the [context reuse pilot](evidence/2026-12-14/context/) recorded four model and provider combinations in two coding protocols. These observations apply to the API calls in this sample only.
+
+| Model requested | Provider reported |
+|---|---|
+| `anthropic/claude-haiku-5.5` | Anthropic |
+| `google/gemini-4-neon` | Google |
+| `moonshotai/kimi-k3.1-pro` | Wafer |
+| `minimax/minimax-m4` | Minimax |
+
 The OpenRouter study scripts call the hosted API with a separately supplied key. Native installations and their session reports use the provider paths described above. The December 12, 2026 study attempted the following 18 route IDs. Successful routes completed six matched prompt-shortening pairs and six matched batch queues each. Each queue contained a permutation of the same three fictional maintenance tickets. [OpenRouter study evidence](evidence/2026-12-12/README.md)
 
 | OpenRouter model ID | Prompt-shortening tokens, original → compact | Queue tokens, separate calls → one batch |
