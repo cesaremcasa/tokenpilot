@@ -117,6 +117,21 @@ The optional research scripts run from a source checkout. Native CLI sessions st
 
 ### Agentic coding
 
+**Four Harbor pilots with Claude Sonnet 5.5.** Both arms passed all four task verifiers in the revised run. Across the three pairs with valid controls, TokenPilot v13 guidance reduced total tokens from 57,460 to 40,055 (**30.29%**). Navidrome accounted for the entire net saving. Usage rose on both smaller tasks.
+
+![Paired token totals and verifier outcomes for four Sonnet 5.5 tasks](docs/assets/harbor-pilots.svg)
+
+| Task | Baseline | With guidance | Token reduction | Checks passed per arm |
+|---|---:|---:|---:|---:|
+| Async cancellation | 2,828 | 3,329 | −17.72% | 6/6 |
+| Cython build | 78,623 | 36,711 | 53.31% (excluded) | 11/11 |
+| OpenLibrary | 8,153 | 9,997 | −22.62% | 20/20 |
+| Navidrome | 46,479 | 26,729 | 42.49% | 1/1 |
+
+One revised pair per task. Cython's reference solution failed the same test twice. Its observed difference is excluded from the aggregate. [Protocol, controls, initial errors and per-call data](docs/evidence/2026-12-13/harbor/README.md)
+
+#### Smaller JavaScript projects
+
 In two small JavaScript projects, the agent could read files, edit and rerun tests. Each row below covers two rounds each with Claude Haiku 5.5 and Sonnet 5.5. All 32 arms passed their 22 final checks.
 
 **Loading the small workspace up front and shortening instructions** cut three-file dashboard calls from 9 to 4 and tokens from 22,693 to 13,494 (40.54%). Reported cost fell 24.97%. The one-file task used 17.62% fewer tokens overall, with one increase in four pairs. Guidance and snapshots alone increased tokens on both tasks. These policies are experimental and confined to the [API study](docs/evidence/2026-12-12/agentic/README.md).
