@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="440" viewBox="0 0 1100 440" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">How much does one task change the result?</title>
+<desc id="d">Sonnet: leave-one-out range −4.5% to +6.8%, full +1.6%, crosses zero; Haiku: leave-one-out range −6.7% to +10.5%, full +2.2%, crosses zero. Both ranges cross zero.</desc>
+<rect width="1100" height="440" fill="#ffffff"/>
+<text x="40" y="48" font-size="26" font-weight="700" fill="#1f2933">How much does one task change the result?</text>
+<text x="40" y="74" font-size="15" fill="#52606d">Token reduction on double passes where guidance activated · one task omitted at a time</text>
+<line x1="210.0" y1="115" x2="210.0" y2="330" stroke="#e4e7eb" stroke-width="1"/>
+<text x="210.0" y="352" font-size="13" fill="#52606d" text-anchor="middle">−12.0%</text>
+<line x1="278.3" y1="115" x2="278.3" y2="330" stroke="#e4e7eb" stroke-width="1"/>
+<text x="278.3" y="352" font-size="13" fill="#52606d" text-anchor="middle">−10.0%</text>
+<line x1="346.7" y1="115" x2="346.7" y2="330" stroke="#e4e7eb" stroke-width="1"/>
+<text x="346.7" y="352" font-size="13" fill="#52606d" text-anchor="middle">−8.0%</text>
+<line x1="415.0" y1="115" x2="415.0" y2="330" stroke="#e4e7eb" stroke-width="1"/>
+<text x="415.0" y="352" font-size="13" fill="#52606d" text-anchor="middle">−6.0%</text>
+<line x1="483.3" y1="115" x2="483.3" y2="330" stroke="#e4e7eb" stroke-width="1"/>
+<text x="483.3" y="352" font-size="13" fill="#52606d" text-anchor="middle">−4.0%</text>
+<line x1="551.7" y1="115" x2="551.7" y2="330" stroke="#e4e7eb" stroke-width="1"/>
+<text x="551.7" y="352" font-size="13" fill="#52606d" text-anchor="middle">−2.0%</text>
+<line x1="620.0" y1="115" x2="620.0" y2="330" stroke="#e4e7eb" stroke-width="1"/>
+<text x="620.0" y="352" font-size="13" fill="#52606d" text-anchor="middle">0%</text>
+<line x1="688.3" y1="115" x2="688.3" y2="330" stroke="#e4e7eb" stroke-width="1"/>
+<text x="688.3" y="352" font-size="13" fill="#52606d" text-anchor="middle">+2.0%</text>
+<line x1="756.7" y1="115" x2="756.7" y2="330" stroke="#e4e7eb" stroke-width="1"/>
+<text x="756.7" y="352" font-size="13" fill="#52606d" text-anchor="middle">+4.0%</text>
+<line x1="825.0" y1="115" x2="825.0" y2="330" stroke="#e4e7eb" stroke-width="1"/>
+<text x="825.0" y="352" font-size="13" fill="#52606d" text-anchor="middle">+6.0%</text>
+<line x1="893.3" y1="115" x2="893.3" y2="330" stroke="#e4e7eb" stroke-width="1"/>
+<text x="893.3" y="352" font-size="13" fill="#52606d" text-anchor="middle">+8.0%</text>
+<line x1="961.7" y1="115" x2="961.7" y2="330" stroke="#e4e7eb" stroke-width="1"/>
+<text x="961.7" y="352" font-size="13" fill="#52606d" text-anchor="middle">+10.0%</text>
+<line x1="1030.0" y1="115" x2="1030.0" y2="330" stroke="#e4e7eb" stroke-width="1"/>
+<text x="1030.0" y="352" font-size="13" fill="#52606d" text-anchor="middle">+12.0%</text>
+<line x1="210" y1="330" x2="1030" y2="330" stroke="#9aa5b1" stroke-width="1"/>
+<line x1="620.0" y1="105" x2="620.0" y2="330" stroke="#1f2933" stroke-width="2.5"/>
+<text x="620.0" y="99" font-size="13" font-weight="700" fill="#1f2933" text-anchor="middle">0 (no change)</text>
+<text x="620.0" y="374" font-size="13" fill="#52606d" text-anchor="middle">Token reduction % (negative = more tokens, positive = fewer tokens)</text>
+<text x="40" y="190" font-size="18" font-weight="700" fill="#1f2933">Sonnet</text>
+<text x="40" y="210" font-size="12" fill="#52606d">8 pairs</text>
+<line x1="466.5" y1="185" x2="620.0" y2="185" stroke="#d9660a" stroke-width="8" stroke-linecap="butt" opacity="0.55"/>
+<line x1="620.0" y1="185" x2="853.8" y2="185" stroke="#0f8b8d" stroke-width="8" stroke-linecap="butt" opacity="0.55"/>
+<line x1="466.5" y1="171" x2="466.5" y2="199" stroke="#d9660a" stroke-width="3"/>
+<text x="456.5" y="190" font-size="14" font-weight="700" fill="#d9660a" text-anchor="end">−4.5%</text>
+<line x1="853.8" y1="171" x2="853.8" y2="199" stroke="#0f8b8d" stroke-width="3"/>
+<text x="863.8" y="190" font-size="14" font-weight="700" fill="#0f8b8d" text-anchor="start">+6.8%</text>
+<circle cx="675.6" cy="185" r="9" fill="#0f8b8d" stroke="#ffffff" stroke-width="2.5"/>
+<text x="675.6" y="165" font-size="13" font-weight="700" fill="#0f8b8d" text-anchor="middle">full +1.6%</text>
+<text x="1030.0" y="227" font-size="12" fill="#52606d" text-anchor="end">Range crosses zero</text>
+<text x="40" y="280" font-size="18" font-weight="700" fill="#1f2933">Haiku</text>
+<text x="40" y="300" font-size="12" fill="#52606d">15 pairs</text>
+<line x1="389.6" y1="275" x2="620.0" y2="275" stroke="#d9660a" stroke-width="8" stroke-linecap="butt" opacity="0.55"/>
+<line x1="620.0" y1="275" x2="977.5" y2="275" stroke="#0f8b8d" stroke-width="8" stroke-linecap="butt" opacity="0.55"/>
+<line x1="389.6" y1="261" x2="389.6" y2="289" stroke="#d9660a" stroke-width="3"/>
+<text x="379.6" y="280" font-size="14" font-weight="700" fill="#d9660a" text-anchor="end">−6.7%</text>
+<line x1="977.5" y1="261" x2="977.5" y2="289" stroke="#0f8b8d" stroke-width="3"/>
+<text x="987.5" y="280" font-size="14" font-weight="700" fill="#0f8b8d" text-anchor="start">+10.5%</text>
+<circle cx="693.9" cy="275" r="9" fill="#0f8b8d" stroke="#ffffff" stroke-width="2.5"/>
+<text x="693.9" y="255" font-size="13" font-weight="700" fill="#0f8b8d" text-anchor="middle">full +2.2%</text>
+<text x="1030.0" y="317" font-size="12" fill="#52606d" text-anchor="end">Range crosses zero</text>
+<circle cx="60" cy="404" r="7" fill="#52606d"/>
+<text x="74" y="408" font-size="13" fill="#1f2933">Full-sample reduction</text>
+<line x1="240" y1="404" x2="280" y2="404" stroke="#52606d" stroke-width="8" opacity="0.55"/>
+<line x1="240" y1="396" x2="240" y2="412" stroke="#52606d" stroke-width="3"/>
+<line x1="280" y1="396" x2="280" y2="412" stroke="#52606d" stroke-width="3"/>
+<text x="290" y="408" font-size="13" fill="#1f2933">Min to max leave-one-out</text>
+<rect x="500" y="396" width="14" height="14" fill="#d9660a"/>
+<text x="520" y="408" font-size="13" fill="#1f2933">Negative (more tokens)</text>
+<rect x="690" y="396" width="14" height="14" fill="#0f8b8d"/>
+<text x="710" y="408" font-size="13" fill="#1f2933">Positive (fewer tokens)</text>
+<line x1="870" y1="395" x2="870" y2="411" stroke="#1f2933" stroke-width="2.5"/>
+<text x="882" y="408" font-size="13" fill="#1f2933">Zero line</text>
+</svg>

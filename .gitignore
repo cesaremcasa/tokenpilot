@@ -15,3 +15,14 @@ data/
 *.jsonl
 reports/personal-*.md
 release-artifacts/
+
+# Study20 / Harbor generated outputs
+runs20/
+jobs/
+export20/
+__pycache__/
+*.py[cod]
+.venv/
+.modal.toml
+scratch20/
+tmp20/

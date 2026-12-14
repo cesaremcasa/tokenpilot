@@ -1,4 +1,8 @@
 import csv, json, math, os, re, sys
+
+if not __debug__:
+    raise SystemExit("audit.py relies on assert statements for its data checks; do not run with -O or PYTHONOPTIMIZE. Rerun without optimization.")
+
 from datetime import datetime
 
 ROOT, OUT = "runs20", "export20"

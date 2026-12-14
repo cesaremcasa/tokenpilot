@@ -22,6 +22,16 @@ The primary [394 model calls](calls.csv) consumed 1,781,787 tokens and USD 1.448
 
 ![Change in total tokens by task and model](outcomes.svg)
 
+## Cost and sensitivity
+
+[Machine-readable breakdown](economics.json) · [Offline calculation](../../../scripts/study20/economics.py)
+
+Across the 18 matched tasks, Haiku spent $0.0837678 for 15 passes without guidance and $0.0809940 for 16 passes with the selector. Sonnet spent $0.568382 for 17 passes and $0.521234 for 16. These totals retain failed attempts, so they answer a different question from the double-pass analysis. The JSON also reports all 20 attempts per arm with the costs of ungraded calls. Only the matched comparison supports the per-solve table in the README.
+
+Among activated double passes, tokens fell in 3 of 8 Sonnet pairs and 6 of 15 Haiku pairs. Omitting topic thumbnails (t10) changes Sonnet's reduction from +1.63% to −4.49%. Omitting the distribution task (t20) changes Haiku's from +2.16% to −6.74%. We computed each range by dropping each eligible task in turn, then recomputing the ratio of the remaining token sums. No task was removed from the primary study.
+
+![Sensitivity to one omitted task](sensitivity.svg)
+
 ## Design
 
 We selected 12 public SWE-Bench Pro V2 tasks from OpenLibrary, Ansible, NodeBB and Navidrome and eight Terminal-Bench 2.0 tasks. The [manifest](../../../scripts/study20/tasks.txt) gives the exact order and task identifiers. This is a purposive sample with one pair per model and task. The custom agent uses the task verifiers in the execution environments. No official leaderboard score or fresh patch regrading is claimed.

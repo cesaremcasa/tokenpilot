@@ -1,0 +1,127 @@
+{
+  "models": {
+    "haiku": {
+      "all_attempts_by_arm": {
+        "haiku-baseline": {
+          "attempts": 20,
+          "cost_per_solved_usd": "0.005859013",
+          "passed": 16,
+          "tokens_per_solved": "43339.875000000",
+          "total_cost_usd": "0.093744200",
+          "total_tokens": "693438"
+        },
+        "haiku-candidate": {
+          "attempts": 20,
+          "cost_per_solved_usd": "0.005362059",
+          "passed": 17,
+          "tokens_per_solved": "39724.823529412",
+          "total_cost_usd": "0.091155000",
+          "total_tokens": "675322"
+        }
+      },
+      "both_pass_activated_leave_one_out_tokens": {
+        "max_leave_one_out_reduction_pct": "10.462510282",
+        "min_leave_one_out_reduction_pct": "-6.742775673",
+        "most_influential_task": "t20",
+        "pairs": 15,
+        "raw_token_reduction_pct": "2.161764039",
+        "reduction_pct_without_it": "-6.742775673",
+        "token_decreases": 6,
+        "token_increases": 9
+      },
+      "both_pass_leave_one_out_tokens": {
+        "max_leave_one_out_reduction_pct": "10.462510282",
+        "min_leave_one_out_reduction_pct": "-6.742775673",
+        "most_influential_task": "t20",
+        "pairs": 15,
+        "raw_token_reduction_pct": "2.161764039",
+        "reduction_pct_without_it": "-6.742775673",
+        "token_decreases": 6,
+        "token_increases": 9
+      },
+      "matched": {
+        "baseline": {
+          "attempts": 18,
+          "cost_per_solved_usd": "0.005584520",
+          "passed": 15,
+          "tokens_per_solved": "41419.866666667",
+          "total_cost_usd": "0.083767800",
+          "total_tokens": "621298"
+        },
+        "candidate": {
+          "attempts": 18,
+          "cost_per_solved_usd": "0.005062125",
+          "passed": 16,
+          "tokens_per_solved": "37715.750000000",
+          "total_cost_usd": "0.080994000",
+          "total_tokens": "603452"
+        },
+        "cost_per_solved_reduction_pct": "9.354340212",
+        "pairs": 18,
+        "tokens_per_solved_reduction_pct": "8.942850291"
+      }
+    },
+    "sonnet": {
+      "all_attempts_by_arm": {
+        "sonnet-baseline": {
+          "attempts": 20,
+          "cost_per_solved_usd": "0.039703294",
+          "passed": 17,
+          "tokens_per_solved": "13146.235294118",
+          "total_cost_usd": "0.674956000",
+          "total_tokens": "223486"
+        },
+        "sonnet-candidate": {
+          "attempts": 20,
+          "cost_per_solved_usd": "0.034598235",
+          "passed": 17,
+          "tokens_per_solved": "11149.470588235",
+          "total_cost_usd": "0.588170000",
+          "total_tokens": "189541"
+        }
+      },
+      "both_pass_activated_leave_one_out_tokens": {
+        "max_leave_one_out_reduction_pct": "6.842931521",
+        "min_leave_one_out_reduction_pct": "-4.491343582",
+        "most_influential_task": "t10",
+        "pairs": 8,
+        "raw_token_reduction_pct": "1.628500437",
+        "reduction_pct_without_it": "-4.491343582",
+        "token_decreases": 3,
+        "token_increases": 5
+      },
+      "both_pass_leave_one_out_tokens": {
+        "max_leave_one_out_reduction_pct": "15.070660260",
+        "min_leave_one_out_reduction_pct": "2.936178527",
+        "most_influential_task": "t20",
+        "pairs": 16,
+        "raw_token_reduction_pct": "10.968953390",
+        "reduction_pct_without_it": "2.936178527",
+        "token_decreases": 8,
+        "token_increases": 8
+      },
+      "matched": {
+        "baseline": {
+          "attempts": 18,
+          "cost_per_solved_usd": "0.033434235",
+          "passed": 17,
+          "tokens_per_solved": "11488.647058824",
+          "total_cost_usd": "0.568382000",
+          "total_tokens": "195307"
+        },
+        "candidate": {
+          "attempts": 18,
+          "cost_per_solved_usd": "0.032577125",
+          "passed": 16,
+          "tokens_per_solved": "11049.062500000",
+          "total_cost_usd": "0.521234000",
+          "total_tokens": "176785"
+        },
+        "cost_per_solved_reduction_pct": "2.563569946",
+        "pairs": 18,
+        "tokens_per_solved_reduction_pct": "3.826251747"
+      }
+    }
+  },
+  "note": "research estimates from observed usage only"
+}

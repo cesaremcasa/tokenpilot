@@ -2,6 +2,8 @@
 
 [New study · Adaptive guidance on 20 tasks](#adaptive-guidance-on-20-tasks) · [Task results and controls](docs/evidence/2026-12-14/README.md)
 
+**How stable are the savings?** Removing one task at a time can turn the observed token savings into an increase for both models. [See the sensitivity chart and cost per solved task](#cost-per-solved-task) · [Next experiments](docs/RESEARCH_PLAN.md)
+
 [![CI](https://github.com/cesaremcasa/tokenpilot/actions/workflows/ci.yml/badge.svg)](https://github.com/cesaremcasa/tokenpilot/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/%40cesaremcasa%2Ftokenpilot.svg)](https://www.npmjs.com/package/@cesaremcasa/tokenpilot)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -135,6 +137,21 @@ An asterisk marks a run where the policy stayed off. Sonnet's largest drop (80.0
 ![Per-task token reductions and increases for Sonnet and Haiku](docs/evidence/2026-12-14/outcomes.svg)
 
 [Methods and exclusions](docs/evidence/2026-12-14/README.md) · [Pair ledger](docs/evidence/2026-12-14/pairs.csv) · [Experimental policy and verification](scripts/study20/README.md)
+
+#### Cost per solved task
+
+We counted the cost of every attempt in the 18 valid comparisons per model, including failed solutions. We then divided each arm's inference cost by its number of passes. Sandbox charges are separate.
+
+| Model | Baseline USD per pass | Adaptive USD per pass | Cost reduction | Passes |
+|---|---:|---:|---:|---:|
+| Haiku 5.5 | $0.005585 | $0.005062 | 9.35% | 15 → 16 |
+| Sonnet 5.5 | $0.033434 | $0.032577 | 2.56% | 17 → 16 |
+
+Sonnet solved one fewer task, so its lower cost per pass does not meet the quality goal. The chart below uses a narrower sample to test sensitivity to individual tasks. It covers only pairs that passed twice and activated guidance.
+
+![Omitting any one activated double pass puts Sonnet between −4.49% and +6.84% reduction and Haiku between −6.74% and +10.46%](docs/evidence/2026-12-14/sensitivity.svg)
+
+These ranges measure the influence of individual tasks. They are not confidence intervals. [Calculations and limitations](docs/evidence/2026-12-14/README.md#cost-and-sensitivity)
 
 #### Earlier fixed-guidance pilots
 
