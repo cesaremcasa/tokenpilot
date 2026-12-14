@@ -1,5 +1,7 @@
 # TokenPilot
 
+[New study · Adaptive guidance on 20 tasks](#adaptive-guidance-on-20-tasks) · [Task results and controls](docs/evidence/2026-12-14/README.md)
+
 [![CI](https://github.com/cesaremcasa/tokenpilot/actions/workflows/ci.yml/badge.svg)](https://github.com/cesaremcasa/tokenpilot/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/%40cesaremcasa%2Ftokenpilot.svg)](https://www.npmjs.com/package/@cesaremcasa/tokenpilot)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -116,6 +118,25 @@ In a source checkout, `codex exec --model gpt-6.3-astra --json -` now accepts st
 The optional research scripts run from a source checkout. Native CLI sessions stay with their original provider. The [model matrix](docs/PROVIDERS.md) lists 18 attempted API routes, 13 completed ticket benchmarks and the five unavailable routes.
 
 ### Agentic coding
+
+#### Adaptive guidance on 20 tasks
+
+**Haiku passed one more task with adaptive guidance. Sonnet passed one fewer.** We tested two Anthropic models via OpenRouter on the same 12 SWE-Bench Pro V2 and eight Terminal-Bench 2.0 tasks. Each model had 18 valid comparisons. Regex Chess produced no agent grades and the unchanged SQL control timed out.
+
+![Verifier outcomes for both models, including failures and exclusions](docs/evidence/2026-12-14/quality.svg)
+
+| Model | Baseline → adaptive passes | Both passed | Tokens on double passes | Reduction | Reduction when active |
+|---|---:|---:|---:|---:|---:|
+| Sonnet 5.5 | 17 → 16 | 16 | 188,523 → 167,844 | 10.97% | 1.63% (8 pairs) |
+| Haiku 5.5 | 15 → 16 | 15 | 572,958 → 560,572 | 2.16% | 2.16% (15 pairs) |
+
+An asterisk marks a run where the policy stayed off. Sonnet's largest drop (80.08%) and its Vim regression both occurred without intervention. The aggregate therefore overstates what we can attribute to the guidance. Neither policy is enabled by default.
+
+![Per-task token reductions and increases for Sonnet and Haiku](docs/evidence/2026-12-14/outcomes.svg)
+
+[Methods and exclusions](docs/evidence/2026-12-14/README.md) · [Pair ledger](docs/evidence/2026-12-14/pairs.csv) · [Experimental policy and verification](scripts/study20/README.md)
+
+#### Earlier fixed-guidance pilots
 
 **Four Harbor pilots with Claude Sonnet 5.5.** Both arms passed all four task verifiers in the revised run. Across the three pairs with valid controls, TokenPilot v13 guidance reduced total tokens from 57,460 to 40,055 (**30.29%**). Navidrome accounted for the entire net saving. Usage rose on both smaller tasks.
 

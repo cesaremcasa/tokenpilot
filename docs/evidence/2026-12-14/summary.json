@@ -1,0 +1,188 @@
+{
+  "classification": {
+    "both_fail": 3,
+    "both_pass": 31,
+    "gain": 1,
+    "regression": 1
+  },
+  "decision": "HOLD",
+  "double_pass_activated": {
+    "aggregate_cost_reduction_pct": 0.317,
+    "aggregate_token_reduction_pct": 2.07,
+    "baseline_cost": 0.412385,
+    "baseline_tokens": 692086,
+    "candidate_cost": 0.411078,
+    "candidate_tokens": 677760,
+    "median_token_reduction_pct": -2.3643,
+    "n": 23
+  },
+  "double_pass_all": {
+    "aggregate_cost_reduction_pct": 9.1577,
+    "aggregate_token_reduction_pct": 4.3422,
+    "baseline_cost": 0.621135,
+    "baseline_tokens": 761481,
+    "candidate_cost": 0.564254,
+    "candidate_tokens": 728416,
+    "median_token_reduction_pct": -1.0828,
+    "n": 31
+  },
+  "double_pass_not_activated": {
+    "aggregate_cost_reduction_pct": 26.6223,
+    "aggregate_token_reduction_pct": 27.0034,
+    "baseline_cost": 0.20875,
+    "baseline_tokens": 69395,
+    "candidate_cost": 0.153176,
+    "candidate_tokens": 50656,
+    "median_token_reduction_pct": 1.3368,
+    "n": 8
+  },
+  "excluded": 4,
+  "models": {
+    "haiku": {
+      "approvals": {
+        "baseline": 15,
+        "candidate": 16
+      },
+      "classes": {
+        "both_fail": 2,
+        "both_pass": 15,
+        "gain": 1
+      },
+      "double_pass_activated": {
+        "aggregate_cost_reduction_pct": 2.6437,
+        "aggregate_token_reduction_pct": 2.1618,
+        "baseline_cost": 0.074569,
+        "baseline_tokens": 572958,
+        "candidate_cost": 0.072598,
+        "candidate_tokens": 560572,
+        "median_token_reduction_pct": -1.0828,
+        "n": 15
+      },
+      "double_pass_all": {
+        "aggregate_cost_reduction_pct": 2.6437,
+        "aggregate_token_reduction_pct": 2.1618,
+        "baseline_cost": 0.074569,
+        "baseline_tokens": 572958,
+        "candidate_cost": 0.072598,
+        "candidate_tokens": 560572,
+        "median_token_reduction_pct": -1.0828,
+        "n": 15
+      },
+      "excluded": 2,
+      "pairs": 20,
+      "report": {
+        "approvals": {
+          "all_attempts": {
+            "baseline": {
+              "approved": 16,
+              "attempts": 20,
+              "graded_not_approved": 3,
+              "ungraded": 1
+            },
+            "candidate": {
+              "approved": 17,
+              "attempts": 20,
+              "graded_not_approved": 2,
+              "ungraded": 1
+            }
+          },
+          "excluded_graded_attempts": {
+            "baseline": {
+              "approved": 1,
+              "graded": 1
+            },
+            "candidate": {
+              "approved": 1,
+              "graded": 1
+            }
+          }
+        },
+        "promotion_decision": "HOLD",
+        "promotion_reasons": [
+          "exclusion"
+        ],
+        "regressions": 0,
+        "regressions_with_intervention_active": 0,
+        "valid_activation_pairs": 18
+      },
+      "valid": 18
+    },
+    "sonnet": {
+      "approvals": {
+        "baseline": 17,
+        "candidate": 16
+      },
+      "classes": {
+        "both_fail": 1,
+        "both_pass": 16,
+        "regression": 1
+      },
+      "double_pass_activated": {
+        "aggregate_cost_reduction_pct": -0.1966,
+        "aggregate_token_reduction_pct": 1.6285,
+        "baseline_cost": 0.337816,
+        "baseline_tokens": 119128,
+        "candidate_cost": 0.33848,
+        "candidate_tokens": 117188,
+        "median_token_reduction_pct": -6.0435,
+        "n": 8
+      },
+      "double_pass_all": {
+        "aggregate_cost_reduction_pct": 10.0464,
+        "aggregate_token_reduction_pct": 10.969,
+        "baseline_cost": 0.546566,
+        "baseline_tokens": 188523,
+        "candidate_cost": 0.491656,
+        "candidate_tokens": 167844,
+        "median_token_reduction_pct": -0.8271,
+        "n": 16
+      },
+      "excluded": 2,
+      "pairs": 20,
+      "report": {
+        "approvals": {
+          "all_attempts": {
+            "baseline": {
+              "approved": 17,
+              "attempts": 20,
+              "graded_not_approved": 2,
+              "ungraded": 1
+            },
+            "candidate": {
+              "approved": 17,
+              "attempts": 20,
+              "graded_not_approved": 2,
+              "ungraded": 1
+            }
+          },
+          "excluded_graded_attempts": {
+            "baseline": {
+              "approved": 0,
+              "graded": 1
+            },
+            "candidate": {
+              "approved": 1,
+              "graded": 1
+            }
+          }
+        },
+        "promotion_decision": "HOLD",
+        "promotion_reasons": [
+          "regression",
+          "exclusion",
+          "activated_cost_reduction_missing_or_nonpositive"
+        ],
+        "regressions": 1,
+        "regressions_with_intervention_active": 0,
+        "valid_activation_pairs": 8
+      },
+      "valid": 18
+    }
+  },
+  "reasons": [
+    "haiku",
+    "sonnet"
+  ],
+  "total_pairs": 40,
+  "valid": 36
+}
