@@ -1,0 +1,11 @@
+task,job_id,arm,turn,strategy,observed_chars,status,duration_s,model,provider,prompt_tokens,completion_tokens,total_tokens,cached_tokens,reasoning_tokens,cost
+t16,t16-sonnet-baseline,sonnet-baseline,0,baseline,0,200,1.847,anthropic/claude-sonnet-5.5,Claude Platform on AWS,1230,110,1340,0,49,0.00356
+t16,t16-sonnet-baseline,sonnet-baseline,1,baseline,1760,200,0.957,anthropic/claude-sonnet-5.5,Claude Platform on AWS,2033,60,2093,0,0,0.004666
+t16,t16-sonnet-baseline,sonnet-baseline,2,baseline,4532,200,113.127,anthropic/claude-sonnet-5.5,Claude Platform on AWS,3278,12000,15278,0,12000,0.126556
+t16,t16-sonnet-candidate,sonnet-candidate,0,baseline,0,200,1.814,anthropic/claude-sonnet-5.5,Claude Platform on AWS,1230,106,1336,0,45,0.00352
+t16,t16-sonnet-candidate,sonnet-candidate,1,baseline,2140,200,113.373,anthropic/claude-sonnet-5.5,Claude Platform on AWS,2187,12000,14187,0,12000,0.124374
+t16,t16-haiku-baseline,haiku-baseline,0,baseline,0,200,1.95,anthropic/claude-haiku-5.5,Claude Platform on AWS,1230,116,1346,0,47,0.000181
+t16,t16-haiku-baseline,haiku-baseline,1,baseline,3697,200,0.938,anthropic/claude-haiku-5.5,Claude Platform on AWS,2776,81,2857,0,0,0.0003181
+t16,t16-haiku-baseline,haiku-baseline,2,baseline,4645,200,65.47,anthropic/claude-haiku-5.5,Claude Platform on AWS,3404,12000,15404,0,12000,0.0063404
+t16,t16-haiku-candidate,haiku-candidate,0,baseline,0,200,3.266,anthropic/claude-haiku-5.5,Claude Platform on AWS,1230,319,1549,0,249,0.0002825
+t16,t16-haiku-candidate,haiku-candidate,1,haiku-focus,3015,200,64.978,anthropic/claude-haiku-5.5,Claude Platform on AWS,2525,12000,14525,0,12000,0.0062525

@@ -1,0 +1,41 @@
+task,model,valid,invalid_reason,classification,nop_job,oracle_job,baseline_job,candidate_job,provider,baseline_reward,candidate_reward,activated_calls,candidate_calls,baseline_input_tokens,candidate_input_tokens,baseline_total_tokens,candidate_total_tokens,baseline_cost,candidate_cost,token_reduction_pct
+t01,anthropic/claude-sonnet-5.5,yes,,both_pass,t01-nop,t01-oracle,t01-sonnet-baseline,t01-sonnet-candidate,Claude Platform on AWS,1,1,0,3,6424,6351,7458,7343,0.023188,0.022622,1.542
+t01,anthropic/claude-haiku-5.5,yes,,both_pass,t01-nop,t01-oracle,t01-haiku-baseline,t01-haiku-candidate,Claude Platform on AWS,1,1,4,5,16046,16580,17764,18184,0.0024636,0.00246,-2.3643
+t02,anthropic/claude-sonnet-5.5,yes,,both_pass,t02-nop,t02-oracle,t02-sonnet-baseline,t02-sonnet-candidate,Claude Platform on AWS,1,1,2,4,7795,11572,9186,13199,0.0295,0.039414,-43.686
+t02,anthropic/claude-haiku-5.5,yes,,both_pass,t02-nop,t02-oracle,t02-haiku-baseline,t02-haiku-candidate,Claude Platform on AWS,1,1,10,12,82192,74928,85984,78665,0.0101152,0.0093613,8.512
+t03,anthropic/claude-sonnet-5.5,yes,,both_pass,t03-nop,t03-oracle,t03-sonnet-baseline,t03-sonnet-candidate,Claude Platform on AWS,1,1,1,3,16402,10858,18497,12640,0.053754,0.039536,31.6646
+t03,anthropic/claude-haiku-5.5,yes,,both_pass,t03-nop,t03-oracle,t03-haiku-baseline,t03-haiku-candidate,Claude Platform on AWS,1,1,9,10,69686,70648,73418,74213,0.0088346,0.0088473,-1.0828
+t04,anthropic/claude-sonnet-5.5,yes,,both_pass,t04-nop,t04-oracle,t04-sonnet-baseline,t04-sonnet-candidate,Claude Platform on AWS,1,1,0,4,12562,9348,13698,9986,0.036484,0.025076,27.0988
+t04,anthropic/claude-haiku-5.5,yes,,both_pass,t04-nop,t04-oracle,t04-haiku-baseline,t04-haiku-candidate,Claude Platform on AWS,1,1,2,4,7002,10348,8312,11606,0.0013552,0.0016638,-39.6295
+t05,anthropic/claude-sonnet-5.5,yes,,both_pass,t05-nop,t05-oracle,t05-sonnet-baseline,t05-sonnet-candidate,Claude Platform on AWS,1,1,0,4,8138,8150,8911,8801,0.024006,0.02281,1.2344
+t05,anthropic/claude-haiku-5.5,yes,,both_pass,t05-nop,t05-oracle,t05-haiku-baseline,t05-haiku-candidate,Claude Platform on AWS,1,1,2,3,8002,9569,9039,10621,0.0013187,0.0014829,-17.5019
+t06,anthropic/claude-sonnet-5.5,yes,,both_pass,t06-nop,t06-oracle,t06-sonnet-baseline,t06-sonnet-candidate,Claude Platform on AWS,1,1,1,3,8854,9343,10356,11282,0.032728,0.038076,-8.9417
+t06,anthropic/claude-haiku-5.5,yes,,both_pass,t06-nop,t06-oracle,t06-haiku-baseline,t06-haiku-candidate,Claude Platform on AWS,1,1,3,5,20445,20546,23671,23752,0.0036575,0.0036576,-0.3422
+t07,anthropic/claude-sonnet-5.5,yes,,both_pass,t07-nop,t07-oracle,t07-sonnet-baseline,t07-sonnet-candidate,Claude Platform on AWS,1,1,1,3,7392,7555,8171,8428,0.022574,0.02384,-3.1453
+t07,anthropic/claude-haiku-5.5,yes,,both_pass,t07-nop,t07-oracle,t07-haiku-baseline,t07-haiku-candidate,Claude Platform on AWS,1,1,2,3,25773,9234,27182,10157,0.0032818,0.0013849,62.6334
+t08,anthropic/claude-sonnet-5.5,yes,,both_pass,t08-nop,t08-oracle,t08-sonnet-baseline,t08-sonnet-candidate,Claude Platform on AWS,1,1,0,3,5397,5744,5796,6348,0.014784,0.017528,-9.5238
+t08,anthropic/claude-haiku-5.5,yes,,both_pass,t08-nop,t08-oracle,t08-haiku-baseline,t08-haiku-candidate,Claude Platform on AWS,1,1,4,5,14082,23744,15999,25927,0.0023667,0.0034659,-62.0539
+t09,anthropic/claude-sonnet-5.5,yes,,both_pass,t09-nop,t09-oracle,t09-sonnet-baseline,t09-sonnet-candidate,Claude Platform on AWS,1,1,3,5,14048,15533,15379,16919,0.041406,0.044926,-10.0137
+t09,anthropic/claude-haiku-5.5,yes,,both_pass,t09-nop,t09-oracle,t09-haiku-baseline,t09-haiku-candidate,Claude Platform on AWS,1,1,3,5,19184,18843,21562,20953,0.0031074,0.0029393,2.8244
+t10,anthropic/claude-sonnet-5.5,yes,,both_pass,t10-nop,t10-oracle,t10-sonnet-baseline,t10-sonnet-candidate,Claude Platform on AWS,1,1,1,3,15588,9008,17065,10541,0.045946,0.033346,38.2303
+t10,anthropic/claude-haiku-5.5,yes,,both_pass,t10-nop,t10-oracle,t10-haiku-baseline,t10-haiku-candidate,Claude Platform on AWS,1,1,4,5,23699,27707,25422,29895,0.0032314,0.0038647,-17.595
+t11,anthropic/claude-sonnet-5.5,yes,,both_pass,t11-nop,t11-oracle,t11-sonnet-baseline,t11-sonnet-candidate,Claude Platform on AWS,1,1,2,4,19689,18498,21990,20748,0.062388,0.059496,5.648
+t11,anthropic/claude-haiku-5.5,yes,,both_pass,t11-nop,t11-oracle,t11-haiku-baseline,t11-haiku-candidate,Claude Platform on AWS,1,1,10,12,100410,91404,104668,95580,0.01217,0.0112284,8.6827
+t12,anthropic/claude-sonnet-5.5,yes,,both_pass,t12-nop,t12-oracle,t12-sonnet-baseline,t12-sonnet-candidate,Claude Platform on AWS,1,1,4,6,16915,21808,18484,23431,0.04952,0.059846,-26.7637
+t12,anthropic/claude-haiku-5.5,yes,,both_pass,t12-nop,t12-oracle,t12-haiku-baseline,t12-haiku-candidate,Claude Platform on AWS,1,1,10,12,31705,75607,34397,78358,0.0045165,0.0089362,-127.8048
+t13,anthropic/claude-sonnet-5.5,yes,,both_pass,t13-nop,t13-oracle,t13-sonnet-baseline,t13-sonnet-candidate,Claude Platform on AWS,1,1,0,2,2228,2222,2738,2986,0.009556,0.012084,-9.0577
+t13,anthropic/claude-haiku-5.5,yes,,gain,t13-nop,t13-oracle,t13-haiku-baseline,t13-haiku-candidate,Claude Platform on AWS,0,1,2,4,14011,9048,18855,13110,0.0038231,0.0029358,
+t14,anthropic/claude-sonnet-5.5,yes,,both_pass,t14-nop,t14-oracle,t14-sonnet-baseline,t14-sonnet-candidate,Claude Platform on AWS,1,1,0,3,4165,4131,4725,4657,0.01393,0.013522,1.4392
+t14,anthropic/claude-haiku-5.5,yes,,both_pass,t14-nop,t14-oracle,t14-haiku-baseline,t14-haiku-candidate,Claude Platform on AWS,1,1,3,5,12521,13454,14250,15822,0.0021166,0.0025294,-11.0316
+t15,anthropic/claude-sonnet-5.5,yes,,regression,t15-nop,t15-oracle,t15-sonnet-baseline,t15-sonnet-candidate,Claude Platform on AWS,1,0,0,4,3997,5743,4423,6635,0.012254,0.020406,
+t15,anthropic/claude-haiku-5.5,yes,,both_fail,t15-nop,t15-oracle,t15-haiku-baseline,t15-haiku-candidate,Claude Platform on AWS,0,0,3,5,9012,12846,11070,15524,0.0019302,0.0026236,
+t16,anthropic/claude-sonnet-5.5,no,missing_arm:baseline;candidate,,t16-nop,t16-oracle,,,,,,,,,,,,,,
+t16,anthropic/claude-haiku-5.5,no,missing_arm:baseline;candidate,,t16-nop,t16-oracle,,,,,,,,,,,,,,
+t17,anthropic/claude-sonnet-5.5,yes,,both_pass,t17-nop,t17-oracle,t17-sonnet-baseline,t17-sonnet-candidate,Claude Platform on AWS,1,1,0,3,5418,5320,6439,6625,0.021046,0.02369,-2.8886
+t17,anthropic/claude-haiku-5.5,yes,,both_pass,t17-nop,t17-oracle,t17-haiku-baseline,t17-haiku-candidate,Claude Platform on AWS,1,1,2,4,9133,8886,11075,10886,0.0018843,0.0018886,1.7065
+t18,anthropic/claude-sonnet-5.5,yes,,both_fail,t18-nop,t18-oracle,t18-sonnet-baseline,t18-sonnet-candidate,Claude Platform on AWS,0,0,0,2,1756,1736,2361,2306,0.009562,0.009172,
+t18,anthropic/claude-haiku-5.5,yes,,both_fail,t18-nop,t18-oracle,t18-haiku-baseline,t18-haiku-candidate,Claude Platform on AWS,0,0,3,5,14405,10715,18415,14246,0.0034455,0.002837,
+t19,anthropic/claude-sonnet-5.5,no,missing_control,,,,t19-sonnet-baseline,t19-sonnet-candidate,,0,1,0,3,18689,4365,20906,5483,0.059548,0.01991,
+t19,anthropic/claude-haiku-5.5,no,missing_control,,,,t19-haiku-baseline,t19-haiku-candidate,,1,1,11,12,58084,60445,60810,63653,0.0071714,0.0076485,
+t20,anthropic/claude-sonnet-5.5,yes,,both_pass,t20-nop,t20-oracle,t20-sonnet-baseline,t20-sonnet-candidate,Claude Platform on AWS,1,1,0,2,16318,2907,19630,3910,0.065756,0.015844,80.0815
+t20,anthropic/claude-haiku-5.5,yes,,both_pass,t20-nop,t20-oracle,t20-haiku-baseline,t20-haiku-candidate,Claude Platform on AWS,1,1,7,9,89895,47723,100215,55953,0.0141495,0.0088873,44.167

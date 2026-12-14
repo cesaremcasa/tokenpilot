@@ -1,0 +1,8 @@
+e34681ea5cf1d2362e66e3c20a2078970b557ee4da7586165ebcf20d2b5af09c  terminal-bench-2/regex-log/task.toml
+86609e80f89d88a6422257fc541fd40d69c7117e8f43de3bdde0d91461463fb4  terminal-bench-2/log-summary-date-ranges/task.toml
+efc7452b508cca1ddb4312b0a258b5c935da5cc287b3fb542d9bc2572282efc6  terminal-bench-2/large-scale-text-editing/task.toml
+e9b20a4efd9b3ba56b75351aec411ca2fc5767163431f5fa3b3753498fca2ad8  terminal-bench-2/regex-chess/task.toml
+7d73cdbc87dc783deaec84bc259d89095a56e0cd1f08d0098af54813c17a7da3  terminal-bench-2/multi-source-data-merger/task.toml
+126081ca54e30ad691d4ed1c1fc2378486c0154419549de4aabc89ecc4c257ff  terminal-bench-2/polyglot-c-py/task.toml
+b9c49f406ab19f0cdc95613466e1c8d9d73880f1b4df0fd3a59cfc734504458e  terminal-bench-2/query-optimize/task.toml
+a6a559e719d64726b489a198757ceddad4780b7c87be97aa037f60ec6b375b9c  terminal-bench-2/distribution-search/task.toml

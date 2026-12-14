@@ -1,0 +1,5 @@
+task,job_id,arm,complete,reason,reward,exception_type,duration_s,calls,activated_calls,input_tokens,output_tokens,total_tokens,cached_tokens,cost,provider
+t16,t16-sonnet-baseline,sonnet-baseline,False,exception,,RuntimeError,119.167,3,0,6541,12170,18711,0,0.134782,Claude Platform on AWS
+t16,t16-sonnet-candidate,sonnet-candidate,False,exception,,RuntimeError,117.849,2,0,3417,12106,15523,0,0.127894,Claude Platform on AWS
+t16,t16-haiku-baseline,haiku-baseline,False,exception,,RuntimeError,71.512,3,0,7410,12197,19607,0,0.0068395,Claude Platform on AWS
+t16,t16-haiku-candidate,haiku-candidate,False,exception,,RuntimeError,71.13,2,1,3755,12319,16074,0,0.006535,Claude Platform on AWS

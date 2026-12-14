@@ -1,0 +1,121 @@
+task,job_id,arm,complete,reason,reward,exception_type,duration_s,calls,activated_calls,input_tokens,output_tokens,total_tokens,cached_tokens,cost,provider
+t01,t01-nop,nop,True,,0,,101.181,,,,,,,,
+t01,t01-oracle,oracle,True,,1,,16.145,,,,,,,,
+t01,t01-sonnet-baseline,sonnet-baseline,True,,1,,61.226,3,0,6424,1034,7458,0,0.023188,Claude Platform on AWS
+t01,t01-sonnet-candidate,sonnet-candidate,True,,1,,19.762,3,0,6351,992,7343,0,0.022622,Claude Platform on AWS
+t01,t01-haiku-baseline,haiku-baseline,True,,1,,18.738,5,0,16046,1718,17764,0,0.0024636,Claude Platform on AWS
+t01,t01-haiku-candidate,haiku-candidate,True,,1,,79.658,5,4,16580,1604,18184,0,0.00246,Claude Platform on AWS
+t02,t02-nop,nop,True,,0,,80.914,,,,,,,,
+t02,t02-oracle,oracle,True,,1,,14.334,,,,,,,,
+t02,t02-sonnet-baseline,sonnet-baseline,True,,1,,24.765,3,0,7795,1391,9186,0,0.0295,Claude Platform on AWS
+t02,t02-sonnet-candidate,sonnet-candidate,True,,1,,56.178,4,2,11572,1627,13199,0,0.039414,Claude Platform on AWS
+t02,t02-haiku-baseline,haiku-baseline,True,,1,,83.789,12,0,82192,3792,85984,0,0.0101152,Claude Platform on AWS
+t02,t02-haiku-candidate,haiku-candidate,True,,1,,46.959,12,10,74928,3737,78665,0,0.0093613,Claude Platform on AWS
+t03,t03-nop,nop,True,,0,,66.533,,,,,,,,
+t03,t03-oracle,oracle,True,,1,,9.851,,,,,,,,
+t03,t03-sonnet-baseline,sonnet-baseline,True,,1,,24.739,4,0,16402,2095,18497,0,0.053754,Claude Platform on AWS
+t03,t03-sonnet-candidate,sonnet-candidate,True,,1,,24.099,3,1,10858,1782,12640,0,0.039536,Claude Platform on AWS
+t03,t03-haiku-baseline,haiku-baseline,True,,1,,45.613,10,0,69686,3732,73418,0,0.0088346,Claude Platform on AWS
+t03,t03-haiku-candidate,haiku-candidate,True,,1,,39.699,10,9,70648,3565,74213,0,0.0088473,Claude Platform on AWS
+t04,t04-nop,nop,True,,0,,113.379,,,,,,,,
+t04,t04-oracle,oracle,True,,1,,16.119,,,,,,,,
+t04,t04-sonnet-baseline,sonnet-baseline,True,,1,,19.177,5,0,12562,1136,13698,0,0.036484,Claude Platform on AWS
+t04,t04-sonnet-candidate,sonnet-candidate,True,,1,,21.72,4,0,9348,638,9986,0,0.025076,Claude Platform on AWS
+t04,t04-haiku-baseline,haiku-baseline,True,,1,,22.111,3,0,7002,1310,8312,0,0.0013552,Claude Platform on AWS
+t04,t04-haiku-candidate,haiku-candidate,True,,1,,28.719,4,2,10348,1258,11606,0,0.0016638,Claude Platform on AWS
+t05,t05-nop,nop,True,,0,,101.647,,,,,,,,
+t05,t05-oracle,oracle,True,,1,,73.679,,,,,,,,
+t05,t05-sonnet-baseline,sonnet-baseline,True,,1,,84.408,4,0,8138,773,8911,0,0.024006,Claude Platform on AWS
+t05,t05-sonnet-candidate,sonnet-candidate,True,,1,,84.042,4,0,8150,651,8801,0,0.02281,Claude Platform on AWS
+t05,t05-haiku-baseline,haiku-baseline,True,,1,,58.044,3,0,8002,1037,9039,0,0.0013187,Claude Platform on AWS
+t05,t05-haiku-candidate,haiku-candidate,True,,1,,59.107,3,2,9569,1052,10621,0,0.0014829,Claude Platform on AWS
+t06,t06-nop,nop,True,,0,,114.233,,,,,,,,
+t06,t06-oracle,oracle,True,,1,,80.381,,,,,,,,
+t06,t06-sonnet-baseline,sonnet-baseline,True,,1,,61.232,3,0,8854,1502,10356,0,0.032728,Claude Platform on AWS
+t06,t06-sonnet-candidate,sonnet-candidate,True,,1,,83.646,3,1,9343,1939,11282,0,0.038076,Claude Platform on AWS
+t06,t06-haiku-baseline,haiku-baseline,True,,1,,108.921,5,0,20445,3226,23671,0,0.0036575,Claude Platform on AWS
+t06,t06-haiku-candidate,haiku-candidate,True,,1,,88.086,5,3,20546,3206,23752,0,0.0036576,Claude Platform on AWS
+t07,t07-nop,nop,True,,0,,90.279,,,,,,,,
+t07,t07-oracle,oracle,True,,1,,79.892,,,,,,,,
+t07,t07-sonnet-baseline,sonnet-baseline,True,,1,,53.268,3,0,7392,779,8171,0,0.022574,Claude Platform on AWS
+t07,t07-sonnet-candidate,sonnet-candidate,True,,1,,103.405,3,1,7555,873,8428,0,0.02384,Claude Platform on AWS
+t07,t07-haiku-baseline,haiku-baseline,True,,1,,68.618,6,0,25773,1409,27182,0,0.0032818,Claude Platform on AWS
+t07,t07-haiku-candidate,haiku-candidate,True,,1,,78.289,3,2,9234,923,10157,0,0.0013849,Claude Platform on AWS
+t08,t08-nop,nop,True,,0,,229.188,,,,,,,,
+t08,t08-oracle,oracle,True,,1,,66.048,,,,,,,,
+t08,t08-sonnet-baseline,sonnet-baseline,True,,1,,76.109,3,0,5397,399,5796,0,0.014784,Claude Platform on AWS
+t08,t08-sonnet-candidate,sonnet-candidate,True,,1,,95.874,3,0,5744,604,6348,0,0.017528,Claude Platform on AWS
+t08,t08-haiku-baseline,haiku-baseline,True,,1,,63.875,4,0,14082,1917,15999,0,0.0023667,Claude Platform on AWS
+t08,t08-haiku-candidate,haiku-candidate,True,,1,,112.19,5,4,23744,2183,25927,0,0.0034659,Claude Platform on AWS
+t09,t09-nop,nop,True,,0,,81.657,,,,,,,,
+t09,t09-oracle,oracle,True,,1,,25.309,,,,,,,,
+t09,t09-sonnet-baseline,sonnet-baseline,True,,1,,25.894,5,0,14048,1331,15379,0,0.041406,Claude Platform on AWS
+t09,t09-sonnet-candidate,sonnet-candidate,True,,1,,31.049,5,3,15533,1386,16919,0,0.044926,Claude Platform on AWS
+t09,t09-haiku-baseline,haiku-baseline,True,,1,,34.858,5,0,19184,2378,21562,0,0.0031074,Claude Platform on AWS
+t09,t09-haiku-candidate,haiku-candidate,True,,1,,31.854,5,3,18843,2110,20953,0,0.0029393,Claude Platform on AWS
+t10,t10-nop,nop,True,,0,,126.761,,,,,,,,
+t10,t10-oracle,oracle,True,,1,,15.783,,,,,,,,
+t10,t10-sonnet-baseline,sonnet-baseline,True,,1,,24.986,4,0,15588,1477,17065,0,0.045946,Claude Platform on AWS
+t10,t10-sonnet-candidate,sonnet-candidate,True,,1,,27.94,3,1,9008,1533,10541,0,0.033346,Claude Platform on AWS
+t10,t10-haiku-baseline,haiku-baseline,True,,1,,27.059,5,0,23699,1723,25422,0,0.0032314,Claude Platform on AWS
+t10,t10-haiku-candidate,haiku-candidate,True,,1,,30.79,5,4,27707,2188,29895,0,0.0038647,Claude Platform on AWS
+t11,t11-nop,nop,True,,0,,137.654,,,,,,,,
+t11,t11-oracle,oracle,True,,1,,40.948,,,,,,,,
+t11,t11-sonnet-baseline,sonnet-baseline,True,,1,,99.616,4,0,19689,2301,21990,0,0.062388,Claude Platform on AWS
+t11,t11-sonnet-candidate,sonnet-candidate,True,,1,,90.566,4,2,18498,2250,20748,0,0.059496,Claude Platform on AWS
+t11,t11-haiku-baseline,haiku-baseline,True,,1,,135.32,12,0,100410,4258,104668,0,0.01217,Claude Platform on AWS
+t11,t11-haiku-candidate,haiku-candidate,True,,1,,127.348,12,10,91404,4176,95580,0,0.0112284,Claude Platform on AWS
+t12,t12-nop,nop,True,,0,,205.606,,,,,,,,
+t12,t12-oracle,oracle,True,,1,,26.811,,,,,,,,
+t12,t12-sonnet-baseline,sonnet-baseline,True,,1,,61.323,5,0,16915,1569,18484,0,0.04952,Claude Platform on AWS
+t12,t12-sonnet-candidate,sonnet-candidate,True,,1,,67.136,6,4,21808,1623,23431,0,0.059846,Claude Platform on AWS
+t12,t12-haiku-baseline,haiku-baseline,True,,1,,118.242,7,0,31705,2692,34397,0,0.0045165,Claude Platform on AWS
+t12,t12-haiku-candidate,haiku-candidate,True,,1,,659.008,12,10,75607,2751,78358,0,0.0089362,Claude Platform on AWS
+t13,t13-nop,nop,True,,0,,24.811,,,,,,,,
+t13,t13-oracle,oracle,True,,1,,21.532,,,,,,,,
+t13,t13-sonnet-baseline,sonnet-baseline,True,,1,,35.609,2,0,2228,510,2738,0,0.009556,Claude Platform on AWS
+t13,t13-sonnet-candidate,sonnet-candidate,True,,1,,24.165,2,0,2222,764,2986,0,0.012084,Claude Platform on AWS
+t13,t13-haiku-baseline,haiku-baseline,True,,0,,40.81,4,0,14011,4844,18855,0,0.0038231,Claude Platform on AWS
+t13,t13-haiku-candidate,haiku-candidate,True,,1,,48.949,4,2,9048,4062,13110,0,0.0029358,Claude Platform on AWS
+t14,t14-nop,nop,True,,0,,10.223,,,,,,,,
+t14,t14-oracle,oracle,True,,1,,40.467,,,,,,,,
+t14,t14-sonnet-baseline,sonnet-baseline,True,,1,,16.348,3,0,4165,560,4725,0,0.01393,Claude Platform on AWS
+t14,t14-sonnet-candidate,sonnet-candidate,True,,1,,46.104,3,0,4131,526,4657,0,0.013522,Claude Platform on AWS
+t14,t14-haiku-baseline,haiku-baseline,True,,1,,52.615,5,0,12521,1729,14250,0,0.0021166,Claude Platform on AWS
+t14,t14-haiku-candidate,haiku-candidate,True,,1,,23.143,5,3,13454,2368,15822,0,0.0025294,Claude Platform on AWS
+t15,t15-nop,nop,True,,0,,15.978,,,,,,,,
+t15,t15-oracle,oracle,True,,1,,100.428,,,,,,,,
+t15,t15-sonnet-baseline,sonnet-baseline,True,,1,,94.205,3,0,3997,426,4423,0,0.012254,Claude Platform on AWS
+t15,t15-sonnet-candidate,sonnet-candidate,True,,0,,112.509,4,0,5743,892,6635,0,0.020406,Claude Platform on AWS
+t15,t15-haiku-baseline,haiku-baseline,True,,0,,130.825,4,0,9012,2058,11070,0,0.0019302,Claude Platform on AWS
+t15,t15-haiku-candidate,haiku-candidate,True,,0,,125.881,5,3,12846,2678,15524,0,0.0026236,Claude Platform on AWS
+t16,t16-nop,nop,True,,0,,14.597,,,,,,,,
+t16,t16-oracle,oracle,True,,1,,371.116,,,,,,,,
+t16,t16-sonnet-baseline,sonnet-baseline,False,exception,,RuntimeError,43.19,2,0,3213,4060,7273,0,0.047026,Claude Platform on AWS
+t16,t16-sonnet-candidate,sonnet-candidate,False,exception,,RuntimeError,54.855,2,0,3213,4060,7273,0,0.047026,Claude Platform on AWS
+t16,t16-haiku-baseline,haiku-baseline,False,exception,,RuntimeError,33.332,3,0,7150,4180,11330,0,0.002805,Claude Platform on AWS
+t16,t16-haiku-candidate,haiku-candidate,False,exception,,RuntimeError,28.825,2,1,3990,4227,8217,0,0.0025125,Claude Platform on AWS
+t17,t17-nop,nop,True,,0,,27.684,,,,,,,,
+t17,t17-oracle,oracle,True,,1,,35.252,,,,,,,,
+t17,t17-sonnet-baseline,sonnet-baseline,True,,1,,43.401,3,0,5418,1021,6439,0,0.021046,Claude Platform on AWS
+t17,t17-sonnet-candidate,sonnet-candidate,True,,1,,27.9,3,0,5320,1305,6625,0,0.02369,Claude Platform on AWS
+t17,t17-haiku-baseline,haiku-baseline,True,,1,,29.511,4,0,9133,1942,11075,0,0.0018843,Claude Platform on AWS
+t17,t17-haiku-candidate,haiku-candidate,True,,1,,74.815,4,2,8886,2000,10886,0,0.0018886,Claude Platform on AWS
+t18,t18-nop,nop,True,,0,,14.733,,,,,,,,
+t18,t18-oracle,oracle,True,,1,,16.835,,,,,,,,
+t18,t18-sonnet-baseline,sonnet-baseline,True,,0,,22.012,2,0,1756,605,2361,0,0.009562,Claude Platform on AWS
+t18,t18-sonnet-candidate,sonnet-candidate,True,,0,,27.573,2,0,1736,570,2306,0,0.009172,Claude Platform on AWS
+t18,t18-haiku-baseline,haiku-baseline,True,,0,,49.436,5,0,14405,4010,18415,0,0.0034455,Claude Platform on AWS
+t18,t18-haiku-candidate,haiku-candidate,True,,0,,39.24,5,3,10715,3531,14246,0,0.002837,Claude Platform on AWS
+t19,t19-nop,nop,False,exception,,VerifierTimeoutError,903.61,,,,,,,,
+t19,t19-oracle,oracle,False,exception,,VerifierTimeoutError,904.169,,,,,,,,
+t19,t19-sonnet-baseline,sonnet-baseline,True,,0,,1115.58,8,0,18689,2217,20906,0,0.059548,Claude Platform on AWS
+t19,t19-sonnet-candidate,sonnet-candidate,True,,1,,587.134,3,0,4365,1118,5483,0,0.01991,Claude Platform on AWS
+t19,t19-haiku-baseline,haiku-baseline,True,,1,,1019.563,12,0,58084,2726,60810,0,0.0071714,Claude Platform on AWS
+t19,t19-haiku-candidate,haiku-candidate,True,,1,,1118.854,12,11,60445,3208,63653,0,0.0076485,Claude Platform on AWS
+t20,t20-nop,nop,True,,0,,12.117,,,,,,,,
+t20,t20-oracle,oracle,True,,1,,12.407,,,,,,,,
+t20,t20-sonnet-baseline,sonnet-baseline,True,,1,,233.227,6,0,16318,3312,19630,0,0.065756,Claude Platform on AWS
+t20,t20-sonnet-candidate,sonnet-candidate,True,,1,,37.183,2,0,2907,1003,3910,0,0.015844,Claude Platform on AWS
+t20,t20-haiku-baseline,haiku-baseline,True,,1,,250.101,12,0,89895,10320,100215,0,0.0141495,Claude Platform on AWS
+t20,t20-haiku-candidate,haiku-candidate,True,,1,,150.36,9,7,47723,8230,55953,0,0.0088873,Claude Platform on AWS
