@@ -10,7 +10,7 @@
 [![npm](https://img.shields.io/npm/v/%40cesaremcasa%2Ftokenpilot.svg)](https://www.npmjs.com/package/@cesaremcasa/tokenpilot)
 [![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-[![53,028 fewer tokens across three paired runs on Requests with GPT-6.3 Astra, 21.84% below observation mode](docs/assets/requests-highlight.svg)](docs/evidence/2026-12-13/README.md)
+[![53,028 fewer tokens across three paired runs on Requests with GPT-6.3 Astra, 21.84% below observation mode](docs/assets/requests-benchmark.png)](docs/evidence/2026-12-13/README.md)
 
 **Three runs. Three wins.** On the Requests feature task, GPT-6.3 Astra used fewer tokens in every comparison with TokenPilot's v18 policy. Both sides had to implement the feature, write tests and update documentation. The test used the source build. The explicit Astra selector is pending release.
 
