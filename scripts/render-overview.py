@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Render docs/assets/provider-overview.svg and refresh the README hero. Standard library only."""
+"""Render docs/assets/provider-overview.svg and refresh the ENGINEERING.md hero. Standard library only."""
 import re, sys
 from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-README = ROOT / "README.md"
+README = ROOT / "ENGINEERING.md"
 SVG = ROOT / "docs/assets/provider-overview.svg"
 START, END = "<!-- tokenpilot-overview:start -->", "<!-- tokenpilot-overview:end -->"
 GONE = ["gpt-5.5", "gpt-6.1-terra", "gpt-6.2-sol", "gpt-6.3-astra", "kimi-k3"]
@@ -155,7 +155,7 @@ def inject(text):
 
 
 def main():
-    need(README.is_file(), "README.md not found")
+    need(README.is_file(), "ENGINEERING.md not found")
     text = README.read_text(encoding="utf-8")
     tickets, cards = parse(text)
     svg = render(tickets, cards)
