@@ -50,6 +50,8 @@ tokenpilot report --provider codex
 
 ## Explore the data
 
+A new repository pilot tested reversible retention of older tool outputs. The intervention activated, but no active pair passed on both sides. [See results and quality checks](docs/evidence/2026-12-14/retention/README.md).
+
 [**Read the engineering guide**](ENGINEERING.md) · [How measurement works](docs/MEASUREMENT.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Security](SECURITY.md)
 
 Open source under the [MIT license](LICENSE).
