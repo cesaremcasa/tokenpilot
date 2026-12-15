@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render docs/assets/native-models.svg from README.md and October evidence JSON."""
+"""Render docs/assets/native-models.svg from ENGINEERING.md and October evidence JSON."""
 import json
 import re
 import sys
@@ -7,7 +7,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
-README = ROOT / "README.md"
+README = ROOT / "ENGINEERING.md"
 EVID = ROOT / "docs" / "evidence" / "2026-10-06"
 OUT = ROOT / "docs" / "assets" / "native-models.svg"
 
@@ -162,7 +162,7 @@ def main():
     notes = [
         "Totals are input plus output tokens and include cached input. Positive = fewer tokens; rust bars (negative) = more tokens.",
         "Results are task-specific observations, not universal estimates, and are never pooled across tasks. No dollar claims.",
-        "Sources: README.md native table; docs/evidence/2026-10-06/openai-reductions.json and grok-reductions.json. Percentages re-verified from counts.",
+        "Sources: ENGINEERING.md native table; docs/evidence/2026-10-06/openai-reductions.json and grok-reductions.json. Percentages re-verified from counts.",
     ]
     for n in notes:
         body.append('<text x="24" y="%d" class="ft">%s</text>' % (y + 6, escape(n)))

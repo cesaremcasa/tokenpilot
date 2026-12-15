@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="623" viewBox="0 0 960 623" role="img" aria-labelledby="t d">
+<title id="t">Signed token reduction, baseline vs candidate, agentic task</title>
+<desc id="d">Horizontal bar chart of token reduction per model. Haiku 5.5 AB dedup: +29.28%, 3 pairs, passes baseline 3 candidate 3. Haiku 5.5 AA control: −0.77%, 3 pairs, passes baseline 3 candidate 3. Gemini 4 Neon AB dedup: +21.66%, 3 pairs, passes baseline 3 candidate 3. Gemini 4 Neon AA control: +1.34%, 3 pairs, passes baseline 3 candidate 3. Kimi K3.1 Pro AB dedup: +25.58%, 3 pairs, passes baseline 3 candidate 3. Kimi K3.1 Pro AA control: −0.14%, 3 pairs, passes baseline 3 candidate 3. MiniMax M4 AB dedup: +23.85%, 3 pairs, passes baseline 3 candidate 2. MiniMax M4 AA control: −1.29%, 3 pairs, passes baseline 1 candidate 3.</desc>
+<rect width="960" height="623" fill="#ffffff"/>
+<text x="24" y="38" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#111827">Token reduction in a three-file coding task</text>
+<text x="24" y="60" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#4b5563">Signed % = (baseline − candidate) / baseline. Positive means the candidate used fewer tokens.</text>
+<rect x="24" y="76" width="12" height="12" rx="2" fill="#4f46e5"/><text x="42" y="87" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#374151">AB dedup, saves</text>
+<rect x="165" y="76" width="12" height="12" rx="2" fill="#ea580c"/><text x="183" y="87" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#374151">AB dedup, more tokens</text>
+<rect x="345.6" y="76" width="12" height="12" rx="2" fill="#9ca3af"/><text x="363.6" y="87" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#374151">AA control (same on both sides)</text>
+<line x1="348.0" y1="125" x2="348.0" y2="533" stroke="#e5e7eb" stroke-width="1"/>
+<text x="348.0" y="551" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#6b7280" text-anchor="middle">-10%</text>
+<line x1="469.0" y1="125" x2="469.0" y2="533" stroke="#e5e7eb" stroke-width="1"/>
+<text x="469.0" y="551" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#6b7280" text-anchor="middle">0%</text>
+<line x1="590.0" y1="125" x2="590.0" y2="533" stroke="#e5e7eb" stroke-width="1"/>
+<text x="590.0" y="551" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#6b7280" text-anchor="middle">10%</text>
+<line x1="711.0" y1="125" x2="711.0" y2="533" stroke="#e5e7eb" stroke-width="1"/>
+<text x="711.0" y="551" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#6b7280" text-anchor="middle">20%</text>
+<line x1="832.0" y1="125" x2="832.0" y2="533" stroke="#e5e7eb" stroke-width="1"/>
+<text x="832.0" y="551" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#6b7280" text-anchor="middle">30%</text>
+<text x="24" y="155" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">Haiku 5.5 · AB dedup</text>
+<text x="24" y="172" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#6b7280">n=3 pairs · pass base 3 / cand 3</text>
+<rect x="469.0" y="147" width="354.3" height="22" rx="3" fill="#4f46e5"/>
+<text x="829.3" y="163" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#111827" text-anchor="start">+29.28%</text>
+<text x="24" y="205" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#6b7280">Haiku 5.5 · AA control</text>
+<text x="24" y="222" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#6b7280">n=3 pairs · pass base 3 / cand 3</text>
+<rect x="459.7" y="197" width="9.3" height="22" rx="3" fill="#9ca3af"/>
+<text x="453.7" y="213" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#6b7280" text-anchor="end">−0.77%</text>
+<text x="24" y="255" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">Gemini 4 Neon · AB dedup</text>
+<text x="24" y="272" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#6b7280">n=3 pairs · pass base 3 / cand 3</text>
+<rect x="469.0" y="247" width="262.1" height="22" rx="3" fill="#4f46e5"/>
+<text x="737.1" y="263" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#111827" text-anchor="start">+21.66%</text>
+<text x="24" y="305" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#6b7280">Gemini 4 Neon · AA control</text>
+<text x="24" y="322" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#6b7280">n=3 pairs · pass base 3 / cand 3</text>
+<rect x="469.0" y="297" width="16.2" height="22" rx="3" fill="#9ca3af"/>
+<text x="491.2" y="313" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#6b7280" text-anchor="start">+1.34%</text>
+<text x="24" y="355" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">Kimi K3.1 Pro · AB dedup</text>
+<text x="24" y="372" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#6b7280">n=3 pairs · pass base 3 / cand 3</text>
+<rect x="469.0" y="347" width="309.5" height="22" rx="3" fill="#4f46e5"/>
+<text x="784.5" y="363" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#111827" text-anchor="start">+25.58%</text>
+<text x="24" y="405" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#6b7280">Kimi K3.1 Pro · AA control</text>
+<text x="24" y="422" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#6b7280">n=3 pairs · pass base 3 / cand 3</text>
+<rect x="467.3" y="397" width="1.7" height="22" rx="3" fill="#9ca3af"/>
+<text x="461.3" y="413" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#6b7280" text-anchor="end">−0.14%</text>
+<text x="24" y="455" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">MiniMax M4 · AB dedup</text>
+<text x="24" y="472" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#6b7280">n=3 pairs · pass base 3 / cand 2</text>
+<rect x="469.0" y="447" width="288.6" height="22" rx="3" fill="#4f46e5"/>
+<text x="763.6" y="463" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#111827" text-anchor="start">+23.85%</text>
+<text x="24" y="505" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#6b7280">MiniMax M4 · AA control</text>
+<text x="24" y="522" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#6b7280">n=3 pairs · pass base 1 / cand 3</text>
+<rect x="453.4" y="497" width="15.6" height="22" rx="3" fill="#9ca3af"/>
+<text x="447.4" y="513" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#6b7280" text-anchor="end">−1.29%</text>
+<line x1="469.0" y1="125" x2="469.0" y2="533" stroke="#111827" stroke-width="1.5"/>
+<text x="469.0" y="119" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#111827" text-anchor="middle">0 (no change)</text>
+<text x="590.0" y="571" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#374151" text-anchor="middle">Token reduction (%)</text>
+<text x="24" y="607" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#4b5563">One JS fixture. Totals include failures. Compare pass counts before interpreting token savings.</text>
+</svg>

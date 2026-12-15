@@ -70,7 +70,7 @@ def reduction_text(pairs):
     return f"{before:,} → {after:,} ({usage_reductions(pairs)[0]:.2f}%)"
 
 
-def update_table(key, lines, path=DOCS.parent / "README.md"):
+def update_table(key, lines, path=DOCS.parent / "ENGINEERING.md"):
     text = path.read_text(encoding="utf-8")
     start, end = f"<!-- {key} -->", f"<!-- /{key} -->"
     if text.count(start) != 1 or text.count(end) != 1:
