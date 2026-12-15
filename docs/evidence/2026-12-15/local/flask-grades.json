@@ -1,0 +1,124 @@
+{
+  "all_runs_completed": true,
+  "overall": "NOT_PASS",
+  "results": [
+    {
+      "agent_log_sha256": "9b1a4fa1541b914edde95937c5ff9a2732938cb0adc0fa15625ec8621b44f4ae",
+      "agent_log_status": "max_turns",
+      "arm": "baseline",
+      "category": "failure",
+      "exit_code": 1,
+      "grader_files": {
+        "test_hidden.py": {
+          "sha256": "ab2cdba0aa26cd59da82761156207baaa156ad91fda50ab0442b0b84a0f52c65",
+          "source": "flaskhidden.py"
+        },
+        "verify_flask.py": {
+          "sha256": "ba48d77f6b072c074e8c5141ee2e9866208fb4870ce69a34b15223e9613bcc37",
+          "source": "flaskverify.py"
+        }
+      },
+      "output_sha256": "f62def58d42188a8ae9d149bea1330747701adaa420feccd509b012b86294217",
+      "profile_found": true,
+      "pytest_failed": 0,
+      "pytest_passed": 0,
+      "pytest_summary_lines": 0,
+      "reason": "scope_mismatch",
+      "round": 1,
+      "run": "flask-1-baseline",
+      "status": "FAIL",
+      "stderr_bytes": 695,
+      "stdout_bytes": 0,
+      "task": "flask",
+      "workdir_found": true
+    },
+    {
+      "agent_log_sha256": "552401e4cefd71309298c5e8d4b8c688a47b2695ebc582e12016be846cd904e0",
+      "agent_log_status": "finished",
+      "arm": "candidate",
+      "category": "pass",
+      "exit_code": 0,
+      "grader_files": {
+        "test_hidden.py": {
+          "sha256": "ab2cdba0aa26cd59da82761156207baaa156ad91fda50ab0442b0b84a0f52c65",
+          "source": "flaskhidden.py"
+        },
+        "verify_flask.py": {
+          "sha256": "ba48d77f6b072c074e8c5141ee2e9866208fb4870ce69a34b15223e9613bcc37",
+          "source": "flaskverify.py"
+        }
+      },
+      "output_sha256": "6d7a9534942141b8bae26c3c3f3f2db8106c962556deb1781c3aa70464d861b8",
+      "profile_found": true,
+      "pytest_failed": 0,
+      "pytest_passed": 62,
+      "pytest_summary_lines": 3,
+      "round": 1,
+      "run": "flask-1-candidate",
+      "status": "PASS",
+      "stderr_bytes": 560,
+      "stdout_bytes": 59,
+      "task": "flask",
+      "workdir_found": true
+    },
+    {
+      "agent_log_sha256": "1b5445a487d8af5a2f82139079ff13be398046e74a5a899865be091179e3807e",
+      "agent_log_status": "finished",
+      "arm": "baseline",
+      "category": "pass",
+      "exit_code": 0,
+      "grader_files": {
+        "test_hidden.py": {
+          "sha256": "ab2cdba0aa26cd59da82761156207baaa156ad91fda50ab0442b0b84a0f52c65",
+          "source": "flaskhidden.py"
+        },
+        "verify_flask.py": {
+          "sha256": "ba48d77f6b072c074e8c5141ee2e9866208fb4870ce69a34b15223e9613bcc37",
+          "source": "flaskverify.py"
+        }
+      },
+      "output_sha256": "8bc4e61501b3f16791c351575fa1b0f046fcd102be2a2368a6d6fc30e7bbe8de",
+      "profile_found": true,
+      "pytest_failed": 0,
+      "pytest_passed": 61,
+      "pytest_summary_lines": 3,
+      "round": 2,
+      "run": "flask-2-baseline",
+      "status": "PASS",
+      "stderr_bytes": 560,
+      "stdout_bytes": 59,
+      "task": "flask",
+      "workdir_found": true
+    },
+    {
+      "agent_log_sha256": "e8c825047c7f68ebfaa86246f45d2a44e51dd29f522b90cc7ffb1fd289d4349c",
+      "agent_log_status": "no_tool_call",
+      "arm": "candidate",
+      "category": "pass",
+      "exit_code": 0,
+      "grader_files": {
+        "test_hidden.py": {
+          "sha256": "ab2cdba0aa26cd59da82761156207baaa156ad91fda50ab0442b0b84a0f52c65",
+          "source": "flaskhidden.py"
+        },
+        "verify_flask.py": {
+          "sha256": "ba48d77f6b072c074e8c5141ee2e9866208fb4870ce69a34b15223e9613bcc37",
+          "source": "flaskverify.py"
+        }
+      },
+      "output_sha256": "3f9b5fb1ef0886345e3b371e89700df8ba7b09af1c8da9f37ea7dab0698083ec",
+      "profile_found": true,
+      "pytest_failed": 0,
+      "pytest_passed": 61,
+      "pytest_summary_lines": 3,
+      "round": 2,
+      "run": "flask-2-candidate",
+      "status": "PASS",
+      "stderr_bytes": 560,
+      "stdout_bytes": 59,
+      "task": "flask",
+      "workdir_found": true
+    }
+  ],
+  "task": "flask"
+}

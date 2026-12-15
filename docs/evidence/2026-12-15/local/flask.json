@@ -1,0 +1,512 @@
+{
+  "ok": true,
+  "model": "anthropic/claude-haiku-5.5",
+  "pairs": {
+    "flask-1": {
+      "baseline": {
+        "tokens": {
+          "input": 99618,
+          "output": 9156,
+          "total": 108774
+        },
+        "cost_usd": 0.0145398,
+        "passed": false,
+        "grade": {
+          "status": "FAIL",
+          "exit_code": 1
+        },
+        "run_status": "max_turns",
+        "api_calls": 12,
+        "calls": [
+          {
+            "turn": 0,
+            "input": 2363,
+            "output": 106,
+            "total": 2469,
+            "cost_usd": 0.0002893,
+            "cache_read": 0,
+            "provider": "Anthropic",
+            "model": "anthropic/claude-haiku-5.5"
+          },
+          {
+            "turn": 1,
+            "input": 4361,
+            "output": 111,
+            "total": 4472,
+            "cost_usd": 0.0004916,
+            "cache_read": 0,
+            "provider": "Anthropic",
+            "model": "anthropic/claude-haiku-5.5"
+          },
+          {
+            "turn": 2,
+            "input": 4814,
+            "output": 107,
+            "total": 4921,
+            "cost_usd": 0.0005349,
+            "cache_read": 0,
+            "provider": "Anthropic",
+            "model": "anthropic/claude-haiku-5.5"
+          },
+          {
+            "turn": 3,
+            "input": 5820,
+            "output": 3000,
+            "total": 8820,
+            "cost_usd": 0.002082,
+            "cache_read": 0,
+            "provider": "Anthropic",
+            "model": "anthropic/claude-haiku-5.5"
+          },
+          {
+            "turn": 4,
+            "input": 6061,
+            "output": 961,
+            "total": 7022,
+            "cost_usd": 0.0010866,
+            "cache_read": 0,
+            "provider": "Anthropic",
+            "model": "anthropic/claude-haiku-5.5"
+          },
+          {
+            "turn": 5,
+            "input": 7072,
+            "output": 2196,
+            "total": 9268,
+            "cost_usd": 0.0018052,
+            "cache_read": 0,
+            "provider": "Anthropic",
+            "model": "anthropic/claude-haiku-5.5"
+          },
+          {
+            "turn": 6,
+            "input": 9608,
+            "output": 372,
+            "total": 9980,
+            "cost_usd": 0.0011468,
+            "cache_read": 0,
+            "provider": "Anthropic",
+            "model": "anthropic/claude-haiku-5.5"
+          },
+          {
+            "turn": 7,
+            "input": 10726,
+            "output": 443,
+            "total": 11169,
+            "cost_usd": 0.0012941,
+            "cache_read": 0,
+            "provider": "Anthropic",
+            "model": "anthropic/claude-haiku-5.5"
+          },
+          {
+            "turn": 8,
+            "input": 11275,
+            "output": 451,
+            "total": 11726,
+            "cost_usd": 0.001353,
+            "cache_read": 0,
+            "provider": "Anthropic",
+            "model": "anthropic/claude-haiku-5.5"
+          },
+          {
+            "turn": 9,
+            "input": 11847,
+            "output": 506,
+            "total": 12353,
+            "cost_usd": 0.0014377,
+            "cache_read": 0,
+            "provider": "Anthropic",
+            "model": "anthropic/claude-haiku-5.5"
+          },
+          {
+            "turn": 10,
+            "input": 12533,
+            "output": 520,
+            "total": 13053,
+            "cost_usd": 0.0015133,
+            "cache_read": 0,
+            "provider": "Anthropic",
+            "model": "anthropic/claude-haiku-5.5"
+          },
+          {
+            "turn": 11,
+            "input": 13138,
+            "output": 383,
+            "total": 13521,
+            "cost_usd": 0.0015053,
+            "cache_read": 0,
+            "provider": "Anthropic",
+            "model": "anthropic/claude-haiku-5.5"
+          }
+        ]
+      },
+      "candidate": {
+        "tokens": {
+          "input": 37197,
+          "output": 4448,
+          "total": 41645
+        },
+        "cost_usd": 0.0059437000000000005,
+        "passed": true,
+        "grade": {
+          "status": "PASS",
+          "exit_code": 0
+        },
+        "run_status": "finished",
+        "api_calls": 6,
+        "calls": [
+          {
+            "turn": 0,
+            "input": 2427,
+            "output": 106,
+            "total": 2533,
+            "cost_usd": 0.0002957,
+            "cache_read": 0,
+            "provider": "Anthropic",
+            "model": "anthropic/claude-haiku-5.5"
+          },
+          {
+            "turn": 1,
+            "input": 4424,
+            "output": 116,
+            "total": 4540,
+            "cost_usd": 0.0005004,
+            "cache_read": 0,
+            "provider": "Anthropic",
+            "model": "anthropic/claude-haiku-5.5"
+          },
+          {
+            "turn": 2,
+            "input": 6090,
+            "output": 86,
+            "total": 6176,
+            "cost_usd": 0.000652,
+            "cache_read": 0,
+            "provider": "Anthropic",
+            "model": "anthropic/claude-haiku-5.5"
+          },
+          {
+            "turn": 3,
+            "input": 6308,
+            "output": 1229,
+            "total": 7537,
+            "cost_usd": 0.0012453,
+            "cache_read": 0,
+            "provider": "Anthropic",
+            "model": "anthropic/claude-haiku-5.5"
+          },
+          {
+            "turn": 4,
+            "input": 7584,
+            "output": 2653,
+            "total": 10237,
+            "cost_usd": 0.0020849,
+            "cache_read": 0,
+            "provider": "Anthropic",
+            "model": "anthropic/claude-haiku-5.5"
+          },
+          {
+            "turn": 5,
+            "input": 10364,
+            "output": 258,
+            "total": 10622,
+            "cost_usd": 0.0011654,
+            "cache_read": 0,
+            "provider": "Anthropic",
+            "model": "anthropic/claude-haiku-5.5"
+          }
+        ]
+      },
+      "delta_candidate_minus_baseline": {
+        "input": -62421,
+        "output": -4708,
+        "total": -67129,
+        "cost_usd": -0.008596099999999999
+      },
+      "both_pass": false
+    },
+    "flask-2": {
+      "baseline": {
+        "tokens": {
+          "input": 77083,
+          "output": 5070,
+          "total": 82153
+        },
+        "cost_usd": 0.0102433,
+        "passed": true,
+        "grade": {
+          "status": "PASS",
+          "exit_code": 0
+        },
+        "run_status": "finished",
+        "api_calls": 12,
+        "calls": [
+          {
+            "turn": 0,
+            "input": 2363,
+            "output": 148,
+            "total": 2511,
+            "cost_usd": 0.0003103,
+            "cache_read": 0,
+            "provider": "Anthropic",
+            "model": "anthropic/claude-haiku-5.5"
+          },
+          {
+            "turn": 1,
+            "input": 2569,
+            "output": 82,
+            "total": 2651,
+            "cost_usd": 0.0002979,
+            "cache_read": 0,
+            "provider": "Anthropic",
+            "model": "anthropic/claude-haiku-5.5"
+          },
+          {
+            "turn": 2,
+            "input": 2657,
+            "output": 108,
+            "total": 2765,
+            "cost_usd": 0.0003197,
+            "cache_read": 0,
+            "provider": "Anthropic",
+            "model": "anthropic/claude-haiku-5.5"
+          },
+          {
+            "turn": 3,
+            "input": 2771,
+            "output": 111,
+            "total": 2882,
+            "cost_usd": 0.0003326,
+            "cache_read": 0,
+            "provider": "Anthropic",
+            "model": "anthropic/claude-haiku-5.5"
+          },
+          {
+            "turn": 4,
+            "input": 3857,
+            "output": 99,
+            "total": 3956,
+            "cost_usd": 0.0004352,
+            "cache_read": 0,
+            "provider": "Anthropic",
+            "model": "anthropic/claude-haiku-5.5"
+          },
+          {
+            "turn": 5,
+            "input": 5837,
+            "output": 91,
+            "total": 5928,
+            "cost_usd": 0.0006292,
+            "cache_read": 0,
+            "provider": "Anthropic",
+            "model": "anthropic/claude-haiku-5.5"
+          },
+          {
+            "turn": 6,
+            "input": 6457,
+            "output": 113,
+            "total": 6570,
+            "cost_usd": 0.0007022,
+            "cache_read": 0,
+            "provider": "Anthropic",
+            "model": "anthropic/claude-haiku-5.5"
+          },
+          {
+            "turn": 7,
+            "input": 7231,
+            "output": 1411,
+            "total": 8642,
+            "cost_usd": 0.0014286,
+            "cache_read": 0,
+            "provider": "Anthropic",
+            "model": "anthropic/claude-haiku-5.5"
+          },
+          {
+            "turn": 8,
+            "input": 8692,
+            "output": 2004,
+            "total": 10696,
+            "cost_usd": 0.0018712,
+            "cache_read": 0,
+            "provider": "Anthropic",
+            "model": "anthropic/claude-haiku-5.5"
+          },
+          {
+            "turn": 9,
+            "input": 10723,
+            "output": 611,
+            "total": 11334,
+            "cost_usd": 0.0013778,
+            "cache_read": 0,
+            "provider": "Anthropic",
+            "model": "anthropic/claude-haiku-5.5"
+          },
+          {
+            "turn": 10,
+            "input": 11641,
+            "output": 230,
+            "total": 11871,
+            "cost_usd": 0.0012791,
+            "cache_read": 0,
+            "provider": "Anthropic",
+            "model": "anthropic/claude-haiku-5.5"
+          },
+          {
+            "turn": 11,
+            "input": 12285,
+            "output": 62,
+            "total": 12347,
+            "cost_usd": 0.0012595,
+            "cache_read": 0,
+            "provider": "Anthropic",
+            "model": "anthropic/claude-haiku-5.5"
+          }
+        ]
+      },
+      "candidate": {
+        "tokens": {
+          "input": 48057,
+          "output": 5235,
+          "total": 53292
+        },
+        "cost_usd": 0.0074232,
+        "passed": true,
+        "grade": {
+          "status": "PASS",
+          "exit_code": 0
+        },
+        "run_status": "no_tool_call",
+        "api_calls": 7,
+        "calls": [
+          {
+            "turn": 0,
+            "input": 2427,
+            "output": 106,
+            "total": 2533,
+            "cost_usd": 0.0002957,
+            "cache_read": 0,
+            "provider": "Anthropic",
+            "model": "anthropic/claude-haiku-5.5"
+          },
+          {
+            "turn": 1,
+            "input": 4424,
+            "output": 122,
+            "total": 4546,
+            "cost_usd": 0.0005034,
+            "cache_read": 0,
+            "provider": "Anthropic",
+            "model": "anthropic/claude-haiku-5.5"
+          },
+          {
+            "turn": 2,
+            "input": 5102,
+            "output": 107,
+            "total": 5209,
+            "cost_usd": 0.0005637,
+            "cache_read": 0,
+            "provider": "Anthropic",
+            "model": "anthropic/claude-haiku-5.5"
+          },
+          {
+            "turn": 3,
+            "input": 6155,
+            "output": 1898,
+            "total": 8053,
+            "cost_usd": 0.0015645,
+            "cache_read": 0,
+            "provider": "Anthropic",
+            "model": "anthropic/claude-haiku-5.5"
+          },
+          {
+            "turn": 4,
+            "input": 8129,
+            "output": 2115,
+            "total": 10244,
+            "cost_usd": 0.0018704,
+            "cache_read": 0,
+            "provider": "Anthropic",
+            "model": "anthropic/claude-haiku-5.5"
+          },
+          {
+            "turn": 5,
+            "input": 10571,
+            "output": 218,
+            "total": 10789,
+            "cost_usd": 0.0011661,
+            "cache_read": 0,
+            "provider": "Anthropic",
+            "model": "anthropic/claude-haiku-5.5"
+          },
+          {
+            "turn": 6,
+            "input": 11249,
+            "output": 669,
+            "total": 11918,
+            "cost_usd": 0.0014594,
+            "cache_read": 0,
+            "provider": "Anthropic",
+            "model": "anthropic/claude-haiku-5.5"
+          }
+        ]
+      },
+      "delta_candidate_minus_baseline": {
+        "input": -29026,
+        "output": 165,
+        "total": -28861,
+        "cost_usd": -0.0028201000000000007
+      },
+      "both_pass": true
+    }
+  },
+  "totals_all_pairs": {
+    "baseline": {
+      "input": 176701,
+      "output": 14226,
+      "total": 190927,
+      "cost_usd": 0.024783100000000002
+    },
+    "candidate": {
+      "input": 85254,
+      "output": 9683,
+      "total": 94937,
+      "cost_usd": 0.013366900000000001
+    },
+    "delta_candidate_minus_baseline": {
+      "input": -91447,
+      "output": -4543,
+      "total": -95990,
+      "cost_usd": -0.011416200000000001
+    },
+    "baseline_passed": 1,
+    "candidate_passed": 2
+  },
+  "totals_both_pass_only": {
+    "pair_count": 1,
+    "baseline": {
+      "input": 77083,
+      "output": 5070,
+      "total": 82153,
+      "cost_usd": 0.0102433
+    },
+    "candidate": {
+      "input": 48057,
+      "output": 5235,
+      "total": 53292,
+      "cost_usd": 0.0074232
+    },
+    "delta_candidate_minus_baseline": {
+      "input": -29026,
+      "output": 165,
+      "total": -28861,
+      "cost_usd": -0.0028201000000000007
+    }
+  },
+  "noop_control": {
+    "source": "caller-provided from run; not recomputed or validated here",
+    "errors": 22,
+    "cause": "missing methods",
+    "is_oracle": false,
+    "note": "Control only shows the no-op patch fails with 22 errors from missing methods; it is not a correctness oracle."
+  }
+}

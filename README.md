@@ -50,6 +50,8 @@ tokenpilot report --provider codex
 
 ## Explore the data
 
+In local tests without Modal, four pairs passed on both sides and used 5.74% fewer tokens in aggregate. Two other pairs had a failed solution. [See the complete results](docs/evidence/2026-12-15/local/README.md).
+
 A focused inspection pilot on four repository tasks recorded one quality-preserving Haiku pair with 56.37% fewer tokens. Five pairs were excluded and two failed on both sides. [See the complete results](docs/evidence/2026-12-14/focused-inspection/README.md).
 
 A new repository pilot tested reversible retention of older tool outputs. The intervention activated, but no active pair passed on both sides. [See results and quality checks](docs/evidence/2026-12-14/retention/README.md).
