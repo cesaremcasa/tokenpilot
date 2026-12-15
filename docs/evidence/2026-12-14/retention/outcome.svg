@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="350" viewBox="0 0 1100 350" role="img" aria-labelledby="title desc">
+  <title id="title">Gemini 4 Neon Ansible comparison: baseline passed, candidate failed</title>
+  <desc id="desc">Single completed active intervention comparison. Baseline passed and candidate failed. Candidate used 6,201 more tokens and $0.006012 less, with 7 observations compacted.</desc>
+  <rect x="0" y="0" width="1100" height="350" fill="#ffffff"/>
+  <text x="550" y="44" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#1f2937">Gemini 4 Neon Ansible comparison</text>
+  <text x="550" y="74" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#374151">Active intervention · 7 observations compacted</text>
+  <text x="550" y="100" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#374151">+6,201 tokens · -$0.006012</text>
+  <rect x="180" y="130" width="340" height="120" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="350" y="200" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#15803d">PASS</text>
+  <rect x="580" y="130" width="340" height="120" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="750" y="200" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#b91c1c">FAIL</text>
+  <text x="350" y="284" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#1f2937">Baseline PASS</text>
+  <text x="750" y="284" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#1f2937">Candidate FAIL</text>
+  <line x1="120" y1="306" x2="980" y2="306" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="550" y="332" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#6b7280">Single pair · no quality-preserving saving demonstrated</text>
+</svg>
