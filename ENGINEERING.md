@@ -13,9 +13,9 @@
 
 ## Where the experiments run
 
-The installed CLI operates locally. Research scripts make separate API calls. The [JavaScript pilot](docs/evidence/2026-12-14/context/) retains the first copy of a file, replaces unchanged copies with references and sends changes in full. The [repository pilot](docs/evidence/2026-12-14/transfer/) checks whether exact repeats also occur when an agent chooses its own shell commands in a disposable sandbox.
+The installed CLI operates locally. Research scripts make separate API calls. The [JavaScript pilot](docs/evidence/2026-12-14/context/) retains the first copy of a file, replaces unchanged copies with references and sends changes in full. The [repository pilot](docs/evidence/2026-12-14/transfer/) checks whether exact repeats also occur when an agent chooses its own shell commands in a disposable sandbox. A [local benchmark](docs/evidence/2026-12-15/local/README.md) repeats focused inspection on disposable copies of Click, Requests and Flask without Modal.
 
-[New study · Adaptive guidance on 20 tasks](#adaptive-guidance-on-20-tasks) · [Task results and controls](docs/evidence/2026-12-14/README.md)
+[New study · Adaptive guidance on 20 tasks](#adaptive-guidance-on-20-tasks) · [Local repositories](#local-copies-of-click-requests-and-flask) · [Task results and controls](docs/evidence/2026-12-14/README.md)
 
 **How stable are the savings?** Removing one task at a time can turn the observed token savings into an increase for both models. [See the sensitivity chart and cost per solved task](#cost-per-solved-task) · [Next experiments](docs/RESEARCH_PLAN.md)
 
@@ -190,6 +190,24 @@ Sonnet solved one fewer task, so its lower cost per pass does not meet the quali
 ![Omitting any one activated double pass puts Sonnet between −4.49% and +6.84% reduction and Haiku between −6.74% and +10.46%](docs/evidence/2026-12-14/sensitivity.svg)
 
 These ranges measure the influence of individual tasks. They are not confidence intervals. [Calculations and limitations](docs/evidence/2026-12-14/README.md#cost-and-sensitivity)
+
+#### Repository pilots on Modal
+
+**Focused inspection.** One pair per model on four SWE-Bench Pro tasks. The Open Library Haiku pair passed on both sides and used 51,778 → 22,591 tokens (56.37% fewer) and $0.0064066 → $0.0032371 (49.47% less). Five pairs were excluded and both qutebrowser pairs failed. [Evidence](docs/evidence/2026-12-14/focused-inspection/README.md)
+
+**Reversible retention.** Older tool output can be replaced by a reference and restored. No pair with the intervention active passed on both sides. [Evidence](docs/evidence/2026-12-14/retention/README.md)
+
+**Repeated output lines.** Three pairs passed on both sides. The Open Library Gemini pair was excluded. The study records no measured token reduction attributable to the intervention. [Evidence](docs/evidence/2026-12-14/line-reuse/README.md)
+
+#### Local copies of Click, Requests and Flask
+
+Claude Haiku 5.5, through OpenRouter with Anthropic selected, edited disposable local copies of Click, Requests and Flask. Each task has two pairs. The candidate was told to find relevant files, avoid repeated reads, preserve requirements and run tests. Neither arm uses the experimental output-removal policy. No oracle was run. The runs did not use Modal.
+
+Four pairs passed on both sides: 324,341 → 305,720 tokens (**5.74%** fewer) and $0.0409837 → $0.0405940 (**0.95%** less). That pool includes Flask round 2 (82,153 → 53,292 tokens and $0.0102433 → $0.0074232). The three Click and Requests pairs that passed on both sides used 242,188 → 252,428 tokens (**4.23%** more) and $0.0307404 → $0.0331708 (**7.91%** more). The pooled reductions depend on Flask round 2. Click round 1 and Flask round 1 each failed one arm and stay out of the pool. The published Click round 1 candidate grade is FAIL with `failure_kind` `test_failure_or_scope` and one pytest failure. The published Flask round 1 baseline grade is FAIL with reason `scope_mismatch`.
+
+The chart's horizontal axis is a signed percentage, (baseline − candidate) / baseline, from −40% to +70%. Positive means the candidate used fewer tokens.
+
+[Tasks, grades and per-call usage](docs/evidence/2026-12-15/local/README.md)
 
 #### Earlier fixed-guidance pilots
 

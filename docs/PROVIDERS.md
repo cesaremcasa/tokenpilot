@@ -34,6 +34,8 @@ On December 14 the [context reuse pilot](evidence/2026-12-14/context/) recorded 
 | `moonshotai/kimi-k3.1-pro` | Wafer |
 | `minimax/minimax-m4` | Minimax |
 
+Focused inspection and retention used Haiku through Anthropic and Gemini through Google on OpenRouter. The local repository benchmark used Haiku through Anthropic. Repeated lines used Haiku 5.5 and Gemini 4 Neon. [Focused inspection](evidence/2026-12-14/focused-inspection/README.md) · [Retention](evidence/2026-12-14/retention/README.md) · [Repeated lines](evidence/2026-12-14/line-reuse/README.md) · [Local benchmark](evidence/2026-12-15/local/README.md)
+
 The OpenRouter study scripts call the hosted API with a separately supplied key. Native installations and their session reports use the provider paths described above. The December 12, 2026 study attempted the following 18 route IDs. Successful routes completed six matched prompt-shortening pairs and six matched batch queues each. Each queue contained a permutation of the same three fictional maintenance tickets. [OpenRouter study evidence](evidence/2026-12-12/README.md)
 
 | OpenRouter model ID | Prompt-shortening tokens, original → compact | Queue tokens, separate calls → one batch |
