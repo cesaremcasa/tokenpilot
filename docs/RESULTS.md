@@ -1,6 +1,6 @@
 # First research snapshot — August 15, 2026
 
-For recent native Codex comparisons, see [Click and Requests](evidence/2026-12-13/README.md). For newer API experiments, see the [ticket study](evidence/2026-12-12/README.md) and [coding benchmarks](evidence/2026-12-12/coding/README.md).
+For recent native Codex comparisons, see [Click and Requests](evidence/2026-12-13/README.md). For the December 12 API experiments, see the [ticket study](evidence/2026-12-12/README.md) and [coding benchmarks](evidence/2026-12-12/coding/README.md). December 14–15 OpenRouter pilots are summarized in the [engineering guide](../ENGINEERING.md).
 
 This document is a **historical snapshot**. It is not live TokenPilot output. A `/tokenpilot` or `tokenpilot report` on any machine must print that machine's current scoreboard, never this table.
 

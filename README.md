@@ -50,7 +50,7 @@ tokenpilot report --provider codex
 
 ## Explore the data
 
-In local tests without Modal, four pairs passed on both sides and used 5.74% fewer tokens in aggregate. Two other pairs had a failed solution. [See the complete results](docs/evidence/2026-12-15/local/README.md).
+In local tests without Modal, four pairs passed on both sides and used 324,341 → 305,720 tokens (5.74% fewer). That 5.74% depends on Flask round 2. Click and Requests alone, on the three pairs that passed on both sides, used 242,188 → 252,428 tokens (4.23% more). Two other pairs had a failed solution. [See the complete results](docs/evidence/2026-12-15/local/README.md).
 
 A focused inspection pilot on four repository tasks recorded one quality-preserving Haiku pair with 56.37% fewer tokens. Five pairs were excluded and two failed on both sides. [See the complete results](docs/evidence/2026-12-14/focused-inspection/README.md).
 

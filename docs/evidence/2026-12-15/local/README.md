@@ -4,6 +4,8 @@ We repeated the focused-inspection experiment on macOS with disposable local cop
 
 ![Six local benchmark comparisons and quality outcomes](results.svg)
 
+The horizontal axis is a signed percentage, (baseline − candidate) / baseline, drawn from −40% to +70%. Positive means the candidate used fewer tokens. Negative values mean the candidate used more tokens.
+
 | Task | Pair | Baseline → candidate | Tokens before → after | API USD before → after |
 |---|---:|---|---:|---:|
 | Click | 1 | pass → fail | 64,234 → 40,103 | 0.0086494 → 0.0065711 |
@@ -13,7 +15,7 @@ We repeated the focused-inspection experiment on macOS with disposable local cop
 | Flask | 1 | fail → pass | 108,774 → 41,645 | 0.0145398 → 0.0059437 |
 | Flask | 2 | pass → pass | 82,153 → 53,292 | 0.0102433 → 0.0074232 |
 
-Among the four pairs where both solutions passed, total input plus output tokens were 324,341 → 305,720, a **5.74% reduction**. Reported inference costs were $0.0409837 → $0.0405940, a **0.95% reduction**. This pooled result is sensitive to the particular tasks and usage volumes. The two pairs with a failed solution remain visible and are excluded from that pooled result. The Click round 1 candidate failed an independent help-command test. The Flask round 1 baseline omitted required documentation.
+Among the four pairs where both solutions passed, total input plus output tokens were 324,341 → 305,720, a **5.74% reduction**. Reported inference costs were $0.0409837 → $0.0405940, a **0.95% reduction**. Both pooled figures include Flask round 2 (82,153 → 53,292 tokens, $0.0102433 → $0.0074232). The three Click and Requests pairs that passed on both sides used 242,188 → 252,428 tokens, **4.23% more**, and $0.0307404 → $0.0331708, **7.91% more** ([`aggregate_both_pass_only`](click-requests.json)). The pooled reductions depend on Flask round 2. The two pairs with a failed solution remain visible and are excluded from that pooled result. The published Click round 1 candidate grade is FAIL, with `failure_kind` `test_failure_or_scope` and one pytest failure. The published Flask round 1 baseline grade is FAIL with reason `scope_mismatch`.
 
 ## Tasks and quality checks
 
@@ -23,7 +25,7 @@ Among the four pairs where both solutions passed, total input plus output tokens
 
 Each verifier runs independently after the agent has finished, checks the authorized file scope, runs hidden acceptance tests, agent-written tests and selected regression tests. The original Click failed all 18 acceptance cases. Original Requests failed 5 and passed 9. Original Flask produced 22 errors because the required methods were absent. These no-op controls are not oracle controls. No oracle was run. Flask's independent tests were authored for this experiment and are published here after the run.
 
-A preflight generated Python cache files inside the Click copies. The first grading incorrectly treated these as out-of-scope changes. We excluded that specific generated cache directory and reran the independent graders. An initial Flask grade labeled a missing required documentation file as infrastructure error. We inspected the verifier output, corrected the classification and reran all Flask graders. Final grade records are linked below. Results were not changed by the agents after hidden tests were introduced.
+A preflight generated Python cache files inside the Click copies. The first grading incorrectly treated these as out-of-scope changes. We excluded that specific generated cache directory and reran the independent graders. We inspected the Flask verifier output, corrected the initial classification and reran all Flask graders. Final grade records are linked below. Results were not changed by the agents after hidden tests were introduced.
 
 ## Measurement and boundaries
 
