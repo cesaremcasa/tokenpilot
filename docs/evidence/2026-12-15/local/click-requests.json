@@ -1,0 +1,932 @@
+{
+  "aggregate_all_included_pairs": {
+    "cache_read_tokens": {
+      "baseline": 0,
+      "candidate": 0,
+      "pct_change": null
+    },
+    "cost": {
+      "baseline": 0.0393898,
+      "candidate": 0.0397419,
+      "pct_change": 0.8938862345073955
+    },
+    "input_tokens": {
+      "baseline": 284553,
+      "candidate": 266309,
+      "pct_change": -6.411459376636339
+    },
+    "output_tokens": {
+      "baseline": 21869,
+      "candidate": 26222,
+      "pct_change": 19.904888197905713
+    },
+    "pairs": 4,
+    "total_tokens": {
+      "baseline": 306422,
+      "candidate": 292531,
+      "pct_change": -4.533290690616209
+    }
+  },
+  "aggregate_both_pass_only": {
+    "cache_read_tokens": {
+      "baseline": 0,
+      "candidate": 0,
+      "pct_change": null
+    },
+    "cost": {
+      "baseline": 0.0307404,
+      "candidate": 0.0331708,
+      "pct_change": 7.906208117005631
+    },
+    "input_tokens": {
+      "baseline": 225884,
+      "candidate": 232608,
+      "pct_change": 2.9767491278709426
+    },
+    "output_tokens": {
+      "baseline": 16304,
+      "candidate": 19820,
+      "pct_change": 21.565260058881254
+    },
+    "pairs": 3,
+    "total_tokens": {
+      "baseline": 242188,
+      "candidate": 252428,
+      "pct_change": 4.228120303235503
+    }
+  },
+  "both_pass_pair_count": 3,
+  "excluded_tasks": [
+    "flask"
+  ],
+  "failures": [],
+  "model": "anthropic/claude-haiku-5.5",
+  "no_op_controls": {
+    "counts": {
+      "click": {
+        "failed": 18
+      },
+      "requests": {
+        "failed": 5,
+        "passed": 9
+      }
+    },
+    "oracle": "absent: no oracle data available; controls are known counts only",
+    "source": "independently run no-op control counts in this experiment (not computed by this module)"
+  },
+  "notes": [
+    "Costs are summed only from valid logged usage events; none invented.",
+    "Cache tokens reported only where present in every event."
+  ],
+  "pairs": [
+    {
+      "baseline": {
+        "api_event_count": 8,
+        "cache_read_tokens": 0,
+        "cost": 0.0086494,
+        "input_tokens": 58669,
+        "log_status": "no_tool_call",
+        "output_tokens": 5565,
+        "total_tokens": 64234,
+        "usage_events_sha256": "aae30d1bf47398e59cac79f5dd39123fa595476b7824a427a8881cab647dd09a"
+      },
+      "baseline_usage_events": [
+        {
+          "cache_read": 0,
+          "cost": 0.0001407,
+          "input": 762,
+          "output": 129,
+          "total": 891
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0003943,
+          "input": 2818,
+          "output": 225,
+          "total": 3043
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0006821,
+          "input": 4716,
+          "output": 421,
+          "total": 5137
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0016148,
+          "input": 6898,
+          "output": 1850,
+          "total": 8748
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0017565,
+          "input": 8905,
+          "output": 1732,
+          "total": 10637
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0012569,
+          "input": 10964,
+          "output": 321,
+          "total": 11285
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0013252,
+          "input": 11627,
+          "output": 325,
+          "total": 11952
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0014789,
+          "input": 11979,
+          "output": 562,
+          "total": 12541
+        }
+      ],
+      "both_pass": false,
+      "candidate": {
+        "api_event_count": 6,
+        "cache_read_tokens": 0,
+        "cost": 0.0065711,
+        "input_tokens": 33701,
+        "log_status": "finished",
+        "output_tokens": 6402,
+        "total_tokens": 40103,
+        "usage_events_sha256": "77276f6b09cf52f15cbcb0cae9f29dba32bb7dae185dfa57ee66f937863f69e7"
+      },
+      "candidate_usage_events": [
+        {
+          "cache_read": 0,
+          "cost": 0.0001596,
+          "input": 826,
+          "output": 154,
+          "total": 980
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.000447,
+          "input": 2960,
+          "output": 302,
+          "total": 3262
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0019949,
+          "input": 4949,
+          "output": 3000,
+          "total": 7949
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0017428,
+          "input": 6623,
+          "output": 2161,
+          "total": 8784
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0012162,
+          "input": 8792,
+          "output": 674,
+          "total": 9466
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0010106,
+          "input": 9551,
+          "output": 111,
+          "total": 9662
+        }
+      ],
+      "included": true,
+      "independent_grade": {
+        "baseline": "PASS",
+        "candidate": "FAIL"
+      },
+      "pair": "click round 1",
+      "pct_change": {
+        "cache_read_tokens": {
+          "baseline": 0,
+          "candidate": 0,
+          "pct_change": null
+        },
+        "cost": {
+          "baseline": 0.0086494,
+          "candidate": 0.0065711,
+          "pct_change": -24.02825629523435
+        },
+        "input_tokens": {
+          "baseline": 58669,
+          "candidate": 33701,
+          "pct_change": -42.55739828529547
+        },
+        "output_tokens": {
+          "baseline": 5565,
+          "candidate": 6402,
+          "pct_change": 15.04043126684636
+        },
+        "total_tokens": {
+          "baseline": 64234,
+          "candidate": 40103,
+          "pct_change": -37.56733194258493
+        }
+      }
+    },
+    {
+      "baseline": {
+        "api_event_count": 7,
+        "cache_read_tokens": 0,
+        "cost": 0.0064856,
+        "input_tokens": 42481,
+        "log_status": "finished",
+        "output_tokens": 4475,
+        "total_tokens": 46956,
+        "usage_events_sha256": "b304ad197d79fc89a66748a1042c818289a64c69974dec03f122649385c11e28"
+      },
+      "baseline_usage_events": [
+        {
+          "cache_read": 0,
+          "cost": 0.0001627,
+          "input": 762,
+          "output": 173,
+          "total": 935
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.000372,
+          "input": 2720,
+          "output": 200,
+          "total": 2920
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0009633,
+          "input": 4778,
+          "output": 971,
+          "total": 5749
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.001348,
+          "input": 6840,
+          "output": 1328,
+          "total": 8168
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0009781,
+          "input": 8251,
+          "output": 306,
+          "total": 8557
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0015907,
+          "input": 8817,
+          "output": 1418,
+          "total": 10235
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0010708,
+          "input": 10313,
+          "output": 79,
+          "total": 10392
+        }
+      ],
+      "both_pass": true,
+      "candidate": {
+        "api_event_count": 7,
+        "cache_read_tokens": 0,
+        "cost": 0.006528699999999999,
+        "input_tokens": 39867,
+        "log_status": "no_tool_call",
+        "output_tokens": 5084,
+        "total_tokens": 44951,
+        "usage_events_sha256": "a37b8de712151e46ef29f38f8916871eed778648c157784bb0dd3bffc8d02cc3"
+      },
+      "candidate_usage_events": [
+        {
+          "cache_read": 0,
+          "cost": 0.0001736,
+          "input": 826,
+          "output": 182,
+          "total": 1008
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0003028,
+          "input": 2018,
+          "output": 202,
+          "total": 2220
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0006282,
+          "input": 3937,
+          "output": 469,
+          "total": 4406
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0015638,
+          "input": 5643,
+          "output": 1999,
+          "total": 7642
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.001554,
+          "input": 7845,
+          "output": 1539,
+          "total": 9384
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0010712,
+          "input": 9567,
+          "output": 229,
+          "total": 9796
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0012351,
+          "input": 10031,
+          "output": 464,
+          "total": 10495
+        }
+      ],
+      "included": true,
+      "independent_grade": {
+        "baseline": "PASS",
+        "candidate": "PASS"
+      },
+      "pair": "click round 2",
+      "pct_change": {
+        "cache_read_tokens": {
+          "baseline": 0,
+          "candidate": 0,
+          "pct_change": null
+        },
+        "cost": {
+          "baseline": 0.0064856,
+          "candidate": 0.006528699999999999,
+          "pct_change": 0.6645491550511755
+        },
+        "input_tokens": {
+          "baseline": 42481,
+          "candidate": 39867,
+          "pct_change": -6.153339139850757
+        },
+        "output_tokens": {
+          "baseline": 4475,
+          "candidate": 5084,
+          "pct_change": 13.608938547486032
+        },
+        "total_tokens": {
+          "baseline": 46956,
+          "candidate": 44951,
+          "pct_change": -4.2699548513502
+        }
+      }
+    },
+    {
+      "baseline": {
+        "api_event_count": 11,
+        "cache_read_tokens": 0,
+        "cost": 0.011034500000000001,
+        "input_tokens": 78875,
+        "log_status": "no_tool_call",
+        "output_tokens": 6294,
+        "total_tokens": 85169,
+        "usage_events_sha256": "e089fc2e896b4ac0f8973e280a4ce7b98f103545eba4d16a0e214f07dc48d0dc"
+      },
+      "baseline_usage_events": [
+        {
+          "cache_read": 0,
+          "cost": 0.0001527,
+          "input": 737,
+          "output": 158,
+          "total": 895
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0002222,
+          "input": 1482,
+          "output": 148,
+          "total": 1630
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0008436,
+          "input": 3346,
+          "output": 1018,
+          "total": 4364
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0011149,
+          "input": 5179,
+          "output": 1194,
+          "total": 6373
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0014698,
+          "input": 6608,
+          "output": 1618,
+          "total": 8226
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0008933,
+          "input": 8458,
+          "output": 95,
+          "total": 8553
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0011992,
+          "input": 9142,
+          "output": 570,
+          "total": 9712
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0011818,
+          "input": 10098,
+          "output": 344,
+          "total": 10442
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0012477,
+          "input": 10922,
+          "output": 311,
+          "total": 11233
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0012336,
+          "input": 11321,
+          "output": 203,
+          "total": 11524
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0014757,
+          "input": 11582,
+          "output": 635,
+          "total": 12217
+        }
+      ],
+      "both_pass": true,
+      "candidate": {
+        "api_event_count": 12,
+        "cache_read_tokens": 0,
+        "cost": 0.0138367,
+        "input_tokens": 103062,
+        "log_status": "max_turns",
+        "output_tokens": 7061,
+        "total_tokens": 110123,
+        "usage_events_sha256": "35e2b34b5364482a9f097fd8a789ef1feac0d04580416f9335b24eda48c8022e"
+      },
+      "candidate_usage_events": [
+        {
+          "cache_read": 0,
+          "cost": 0.0001731,
+          "input": 801,
+          "output": 186,
+          "total": 987
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0002849,
+          "input": 1804,
+          "output": 209,
+          "total": 2013
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0004774,
+          "input": 3649,
+          "output": 225,
+          "total": 3874
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0012718,
+          "input": 5593,
+          "output": 1425,
+          "total": 7018
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0009622,
+          "input": 8212,
+          "output": 282,
+          "total": 8494
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0016462,
+          "input": 8947,
+          "output": 1503,
+          "total": 10450
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0011796,
+          "input": 10496,
+          "output": 260,
+          "total": 10756
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0013596,
+          "input": 11071,
+          "output": 505,
+          "total": 11576
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0014669,
+          "input": 11759,
+          "output": 582,
+          "total": 12341
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0019815,
+          "input": 12410,
+          "output": 1481,
+          "total": 13891
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0015234,
+          "input": 13919,
+          "output": 263,
+          "total": 14182
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0015101,
+          "input": 14401,
+          "output": 140,
+          "total": 14541
+        }
+      ],
+      "included": true,
+      "independent_grade": {
+        "baseline": "PASS",
+        "candidate": "PASS"
+      },
+      "pair": "requests round 1",
+      "pct_change": {
+        "cache_read_tokens": {
+          "baseline": 0,
+          "candidate": 0,
+          "pct_change": null
+        },
+        "cost": {
+          "baseline": 0.011034500000000001,
+          "candidate": 0.0138367,
+          "pct_change": 25.394897820472153
+        },
+        "input_tokens": {
+          "baseline": 78875,
+          "candidate": 103062,
+          "pct_change": 30.66497622820919
+        },
+        "output_tokens": {
+          "baseline": 6294,
+          "candidate": 7061,
+          "pct_change": 12.186209088020338
+        },
+        "total_tokens": {
+          "baseline": 85169,
+          "candidate": 110123,
+          "pct_change": 29.29939297162113
+        }
+      }
+    },
+    {
+      "baseline": {
+        "api_event_count": 11,
+        "cache_read_tokens": 0,
+        "cost": 0.0132203,
+        "input_tokens": 104528,
+        "log_status": "finished",
+        "output_tokens": 5535,
+        "total_tokens": 110063,
+        "usage_events_sha256": "0357bcad1b8fc6b2cf90ec7092d5a103eb48d0a7c426620931abe5f80df19eb2"
+      },
+      "baseline_usage_events": [
+        {
+          "cache_read": 0,
+          "cost": 0.0001422,
+          "input": 737,
+          "output": 137,
+          "total": 874
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0003368,
+          "input": 2723,
+          "output": 129,
+          "total": 2852
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0005419,
+          "input": 4489,
+          "output": 186,
+          "total": 4675
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0007252,
+          "input": 6362,
+          "output": 178,
+          "total": 6540
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0012987,
+          "input": 8357,
+          "output": 926,
+          "total": 9283
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0014806,
+          "input": 10966,
+          "output": 768,
+          "total": 11734
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0020316,
+          "input": 11871,
+          "output": 1689,
+          "total": 13560
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0015732,
+          "input": 13587,
+          "output": 429,
+          "total": 14016
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0017637,
+          "input": 14137,
+          "output": 700,
+          "total": 14837
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0016649,
+          "input": 15169,
+          "output": 296,
+          "total": 15465
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0016615,
+          "input": 16130,
+          "output": 97,
+          "total": 16227
+        }
+      ],
+      "both_pass": true,
+      "candidate": {
+        "api_event_count": 12,
+        "cache_read_tokens": 0,
+        "cost": 0.0128054,
+        "input_tokens": 89679,
+        "log_status": "max_turns",
+        "output_tokens": 7675,
+        "total_tokens": 97354,
+        "usage_events_sha256": "7c7889b0fb327c7ca1d415d8bc28afdb4f7d95e36428a43817d46fd7473f998e"
+      },
+      "candidate_usage_events": [
+        {
+          "cache_read": 0,
+          "cost": 0.0002066,
+          "input": 801,
+          "output": 253,
+          "total": 1054
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0001657,
+          "input": 1117,
+          "output": 108,
+          "total": 1225
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0002388,
+          "input": 1403,
+          "output": 197,
+          "total": 1600
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0003456,
+          "input": 2511,
+          "output": 189,
+          "total": 2700
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0009468,
+          "input": 4438,
+          "output": 1006,
+          "total": 5444
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0008459,
+          "input": 7159,
+          "output": 260,
+          "total": 7419
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0014988,
+          "input": 7918,
+          "output": 1414,
+          "total": 9332
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0021383,
+          "input": 9703,
+          "output": 2336,
+          "total": 12039
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0017199,
+          "input": 12374,
+          "output": 965,
+          "total": 13339
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0015639,
+          "input": 13554,
+          "output": 417,
+          "total": 13971
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.0014791,
+          "input": 13991,
+          "output": 160,
+          "total": 14151
+        },
+        {
+          "cache_read": 0,
+          "cost": 0.001656,
+          "input": 14710,
+          "output": 370,
+          "total": 15080
+        }
+      ],
+      "included": true,
+      "independent_grade": {
+        "baseline": "PASS",
+        "candidate": "PASS"
+      },
+      "pair": "requests round 2",
+      "pct_change": {
+        "cache_read_tokens": {
+          "baseline": 0,
+          "candidate": 0,
+          "pct_change": null
+        },
+        "cost": {
+          "baseline": 0.0132203,
+          "candidate": 0.0128054,
+          "pct_change": -3.138355407971082
+        },
+        "input_tokens": {
+          "baseline": 104528,
+          "candidate": 89679,
+          "pct_change": -14.20576304913516
+        },
+        "output_tokens": {
+          "baseline": 5535,
+          "candidate": 7675,
+          "pct_change": 38.66305329719964
+        },
+        "total_tokens": {
+          "baseline": 110063,
+          "candidate": 97354,
+          "pct_change": -11.547023068606162
+        }
+      }
+    }
+  ],
+  "runs": [
+    {
+      "agent_log_status": "no_tool_call",
+      "errors": [],
+      "exit_code": 0,
+      "grade": "PASS",
+      "grade_output_sha256": "fdc2a0886ffceba21a24372a30f80a4efc9170b7a9f1d8d511393ebcc2104e6e",
+      "pytest_failed": 0,
+      "pytest_passed": 765,
+      "run": "click round 1 baseline",
+      "valid": true
+    },
+    {
+      "agent_log_status": "finished",
+      "errors": [],
+      "exit_code": 1,
+      "grade": "FAIL",
+      "grade_output_sha256": "b054f990abb374672449467b0fbc9528fc5517dccccdbde10db14484869b602b",
+      "pytest_failed": 1,
+      "pytest_passed": 0,
+      "run": "click round 1 candidate",
+      "valid": true
+    },
+    {
+      "agent_log_status": "finished",
+      "errors": [],
+      "exit_code": 0,
+      "grade": "PASS",
+      "grade_output_sha256": "aeebcba07ba8c258fa277dc57b93bcc2b56a4029ccb1ea18a4c1a3a93a08f1c7",
+      "pytest_failed": 0,
+      "pytest_passed": 770,
+      "run": "click round 2 baseline",
+      "valid": true
+    },
+    {
+      "agent_log_status": "no_tool_call",
+      "errors": [],
+      "exit_code": 0,
+      "grade": "PASS",
+      "grade_output_sha256": "1d8bcbcd1fa0d03331dd5a36b7552aa76ffbeb23de125f3cd37c65017b590a5f",
+      "pytest_failed": 0,
+      "pytest_passed": 767,
+      "run": "click round 2 candidate",
+      "valid": true
+    },
+    {
+      "agent_log_status": "no_tool_call",
+      "errors": [],
+      "exit_code": 0,
+      "grade": "PASS",
+      "grade_output_sha256": "2b34a79e6fe31ec05d3cbed1675582d9100b18c2a08b6dfe805e00d7d40885ce",
+      "pytest_failed": 0,
+      "pytest_passed": 254,
+      "run": "requests round 1 baseline",
+      "valid": true
+    },
+    {
+      "agent_log_status": "max_turns",
+      "errors": [],
+      "exit_code": 0,
+      "grade": "PASS",
+      "grade_output_sha256": "6d8169c3a9ebd9532f042110756eba180ccf33034c47141f0a30b9a9bf0ccdcd",
+      "pytest_failed": 0,
+      "pytest_passed": 253,
+      "run": "requests round 1 candidate",
+      "valid": true
+    },
+    {
+      "agent_log_status": "finished",
+      "errors": [],
+      "exit_code": 0,
+      "grade": "PASS",
+      "grade_output_sha256": "6d090eba91cd0162a50c82dd2158202fbcbaf53dd3a5b34272ef8db91c0366b5",
+      "pytest_failed": 0,
+      "pytest_passed": 254,
+      "run": "requests round 2 baseline",
+      "valid": true
+    },
+    {
+      "agent_log_status": "max_turns",
+      "errors": [],
+      "exit_code": 0,
+      "grade": "PASS",
+      "grade_output_sha256": "c2e556c8af8cf3e4fe686a1daad8c9681a5464c4d9cedb8bf64adb086bbbf668",
+      "pytest_failed": 0,
+      "pytest_passed": 253,
+      "run": "requests round 2 candidate",
+      "valid": true
+    }
+  ],
+  "status": "OK"
+}
