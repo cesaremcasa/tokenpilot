@@ -4,6 +4,8 @@ All notable changes to TokenPilot are recorded here. Version numbers follow sema
 
 ## Unreleased
 
+- Preserve explicit Codex configuration and custom provider overrides, and reject inconsistent recorded actions and test outcomes in the offline adaptive selector.
+
 - Document the December 15 local focused-inspection benchmark on Click, Requests and Flask. Four pairs passed on both sides (324,341 → 305,720 tokens, 5.74% fewer; $0.0409837 → $0.0405940, 0.95% less). Those pooled reductions depend on Flask round 2. The three Click and Requests pairs that passed on both sides used 242,188 → 252,428 tokens (4.23% more) and $0.0307404 → $0.0331708 (7.91% more). [Local study](docs/evidence/2026-12-15/local/README.md)
 - Document December 14 repository pilots for focused inspection, reversible retention of tool output, and repeated output lines. [Focused inspection](docs/evidence/2026-12-14/focused-inspection/README.md) · [Retention](docs/evidence/2026-12-14/retention/README.md) · [Repeated lines](docs/evidence/2026-12-14/line-reuse/README.md)
 - Document the 20-task adaptive-guidance study, its cost and sensitivity checks, four Harbor pilots, and context reuse across four OpenRouter models. [Adaptive study](docs/evidence/2026-12-14/README.md) · [Harbor pilots](docs/evidence/2026-12-13/harbor/README.md) · [Context reuse](docs/evidence/2026-12-14/context/)

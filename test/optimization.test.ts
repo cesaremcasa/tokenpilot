@@ -40,6 +40,12 @@ describe("version-gated balanced optimization", () => {
     for (const args of [
       ["exec", "--config", "model=\"gpt-5.5\""],
       ["exec", "--config", "model_provider=custom", "--model", "gpt-5.5"],
+      ["exec", "--config", " model_provider = custom", "--model", "gpt-5.5"],
+      ["exec", "--config", '"model_provider"="custom"', "--model", "gpt-5.5"],
+      ["exec", "--config", 'model_providers . custom.wire_api = "responses"', "--model", "gpt-5.5"],
+      ["exec", "--config", 'model_providers={custom={name="Test",base_url="http://127.0.0.1",wire_api="responses"}}', "--model", "gpt-5.5"],
+      ["exec", "--config=model_providers.openai.wire_api = chat", "--model", "gpt-5.5"],
+      ["exec", "--config", "malformed", "--model", "gpt-5.5"],
       ["exec", "--model", "gpt-5.5", "--config", "model_providers.openai.wire_api=chat"],
       ["exec", "--profile", "fast"],
       ["exec", "--oss", "--model", "gpt-5.5"],
@@ -207,6 +213,20 @@ describe("version-gated balanced optimization", () => {
     expect(merged).toMatchObject({ applied: false, conflicts: ["config:developer_instructions", "config:model_verbosity"] });
     expect(merged.args).toEqual(["--config=developer_instructions=--no-memory", "-c", "model_verbosity=high", "task --no-subagents"]);
     expect(mergeTreatmentArguments("grok", ["--effort=high"], ["--reasoning-effort", "low"])).toMatchObject({ applied: false, conflicts: ["effort"] });
+  });
+
+  it("preserves explicit Codex config overrides with whitespace around the key", () => {
+    const explicit = ["exec", "-c", ' model_reasoning_effort = "high"', "task"];
+    const merged = mergeTreatmentArguments("codex", explicit, ["--config", 'model_reasoning_effort="low"']);
+    expect(merged).toMatchObject({ applied: false, conflicts: ["config:model_reasoning_effort"], args: explicit });
+  });
+
+  it("preserves arguments when a Codex configuration key has ambiguous dotted or quoted syntax", () => {
+    for (const override of ['"model_reasoning_effort"="high"', "skills . max_context_tokens=4000"]) {
+      const explicit = ["exec", "--config", override, "task"];
+      expect(mergeTreatmentArguments("codex", explicit, ["--config", 'model_reasoning_effort="low"']))
+        .toMatchObject({ applied: false, args: explicit, reason: "ambiguous Codex config argument" });
+    }
   });
 
   it("fails open for conflicting Claude value overrides", () => {

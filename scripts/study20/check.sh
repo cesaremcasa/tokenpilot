@@ -32,6 +32,10 @@ plot="$root/scripts/study20/plot.py"
 cmp "$tmp/export20/outcomes.svg" "$ev/outcomes.svg"
 cmp "$tmp/export20/quality.svg" "$ev/quality.svg"
 
+python3 scripts/study20/dot_matrix.py "$tmp/summary.json" "$tmp/export20"
+cmp "$tmp/export20/dot-matrix-approvals.svg" "$ev/dot-matrix-approvals.svg"
+cmp "$tmp/export20/dot-matrix-pairs.svg" "$ev/dot-matrix-pairs.svg"
+
 # Negative test: calls.csv with a row removed must be rejected
 neg="$tmp/negative"
 mkdir -p "$neg"

@@ -11,7 +11,7 @@ codex --version # or claude --version, grok --version, or kimi --version
 
 ## Install from npm
 
-Install the published 0.5.7 package from npm:
+Install the published 0.5.7 package from npm. Source-build policies and research documented on the main branch may be newer than this release.
 
 ```sh
 npm install -g @cesaremcasa/tokenpilot@0.5.7
@@ -58,7 +58,7 @@ tokenpilot doctor
 tokenpilot report --provider codex # substitute your provider
 ```
 
-`doctor` reports installation readiness separately from measurement availability. `Measurement: limited` can mean the provider is installed but does not expose a supported correlated usage source. A provider you do not use may be unavailable without affecting the providers you installed.
+`doctor` reports installation readiness separately from measurement availability. The overall `Measurement: limited` status also appears when any installed provider has limited measurement capability. For example, Kimi can be limited while Codex is active. Check your provider’s individual row. An unavailable provider is excluded from the overall measurement capability check.
 
 To update an npm installation, run `npm install -g @cesaremcasa/tokenpilot@0.5.7` and then `tokenpilot install`. The installer refreshes TokenPilot-owned launchers and runtime files and preserves local measurements.
 

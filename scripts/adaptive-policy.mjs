@@ -35,7 +35,17 @@ function side(s, model) {
     if (k.total <= 0) return { err: "non-positive tokens" };
     const units = Math.round(k.cost * 1e9);
     if (!Number.isSafeInteger(units)) return { err: "unsafe cost" };
-    if (k.action === "write-test") writes++;
+    if (!["read", "write-test", "invalid"].includes(k.action)) return { err: "unknown action" };
+    if (k.action === "write-test") {
+      if (!ni(k.passed) || k.passed > s.checks ||
+          !Array.isArray(k.failedIndices) || k.failedIndices.length !== s.checks - k.passed ||
+          k.failedIndices.some((index) => !ni(index) || index >= s.checks) ||
+          new Set(k.failedIndices).size !== k.failedIndices.length) {
+        return { err: "inconsistent write-test outcome" };
+      }
+      if (k.passed === s.checks && i !== c.length - 1) return { err: "calls after passing write-test" };
+      writes++;
+    }
     tokens += k.total;
     if (!Number.isSafeInteger(tokens)) return { err: "unsafe token sum" };
     cost += units;

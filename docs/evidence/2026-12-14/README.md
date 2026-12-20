@@ -18,6 +18,12 @@ The typical activated pair used more tokens despite the lower total. Eight doubl
 
 The primary [394 model calls](calls.csv) consumed 1,781,787 tokens and USD 1.4480252 in reported inference charges, including ungraded attempts. Both SQL controls exceeded the verifier's 900-second limit, so both SQL comparisons are excluded. Regex Chess accounts for the other two excluded pairs. The separate diagnostic below does not replace those primary attempts.
 
+![Task verification by model and arm](dot-matrix-approvals.svg)
+
+![Paired outcomes by model](dot-matrix-pairs.svg)
+
+Each grid contains 100 dots, with five dots per attempted task or pair. Pass counts use the 18 valid comparisons per model. Excluded pairs remain visible. The figures reproduce the counts in [summary.json](summary.json).
+
 ![Outcomes by model](quality.svg)
 
 ![Change in total tokens by task and model](outcomes.svg)

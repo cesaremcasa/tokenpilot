@@ -1,0 +1,252 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="438" viewBox="0 0 1040 438" role="img" aria-labelledby="title description">
+<title id="title">What changed with adaptive guidance?</title>
+<desc id="description">Haiku 5.5 Both passed: 15. Haiku 5.5 Adaptive only: 1. Haiku 5.5 Baseline only: 0. Haiku 5.5 Neither passed: 2. Haiku 5.5 Excluded pair: 2. Sonnet 5.5 Both passed: 16. Sonnet 5.5 Adaptive only: 0. Sonnet 5.5 Baseline only: 1. Sonnet 5.5 Neither passed: 1. Sonnet 5.5 Excluded pair: 2. Five dots represent one pair.</desc>
+<defs>
+<linearGradient id="blue" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#93c5fd"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+<linearGradient id="green" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#86efac"/><stop offset="1" stop-color="#087846"/></linearGradient>
+<linearGradient id="purple" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#c4b5fd"/><stop offset="1" stop-color="#6d28d9"/></linearGradient>
+<linearGradient id="failed" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#94a3b8"/><stop offset="1" stop-color="#64748b"/></linearGradient>
+<linearGradient id="excluded" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#e4e9f0"/><stop offset="1" stop-color="#e4e9f0"/></linearGradient>
+</defs>
+<rect width="1040" height="438" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="36" y="43" font-size="32" font-weight="700" fill="#172033">What changed with adaptive guidance?</text>
+<text x="36" y="74" font-size="19" font-weight="400" fill="#475569">40 attempted task-model pairs · 36 valid · 1 gain · 1 regression</text>
+<text x="36" y="119" font-size="23" font-weight="700" fill="#172033">Haiku 5.5</text>
+<text x="36" y="154" font-size="18" font-weight="400" fill="#475569">18 valid pairs</text>
+<circle cx="43" cy="178" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="61" cy="178" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="79" cy="178" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="97" cy="178" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="115" cy="178" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="133" cy="178" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="151" cy="178" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="169" cy="178" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="187" cy="178" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="205" cy="178" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="43" cy="196" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="61" cy="196" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="79" cy="196" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="97" cy="196" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="115" cy="196" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="133" cy="196" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="151" cy="196" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="169" cy="196" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="187" cy="196" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="205" cy="196" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="43" cy="214" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="61" cy="214" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="79" cy="214" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="97" cy="214" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="115" cy="214" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="133" cy="214" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="151" cy="214" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="169" cy="214" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="187" cy="214" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="205" cy="214" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="43" cy="232" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="61" cy="232" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="79" cy="232" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="97" cy="232" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="115" cy="232" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="133" cy="232" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="151" cy="232" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="169" cy="232" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="187" cy="232" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="205" cy="232" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="43" cy="250" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="61" cy="250" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="79" cy="250" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="97" cy="250" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="115" cy="250" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="133" cy="250" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="151" cy="250" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="169" cy="250" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="187" cy="250" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="205" cy="250" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="43" cy="268" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="61" cy="268" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="79" cy="268" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="97" cy="268" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="115" cy="268" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="133" cy="268" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="151" cy="268" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="169" cy="268" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="187" cy="268" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="205" cy="268" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="43" cy="286" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="61" cy="286" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="79" cy="286" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="97" cy="286" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="115" cy="286" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="133" cy="286" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="151" cy="286" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="169" cy="286" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="187" cy="286" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="205" cy="286" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="43" cy="304" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="61" cy="304" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="79" cy="304" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="97" cy="304" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="115" cy="304" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="133" cy="304" r="6.2" fill="url(#blue)" data-category="blue"/>
+<circle cx="151" cy="304" r="6.2" fill="url(#blue)" data-category="blue"/>
+<circle cx="169" cy="304" r="6.2" fill="url(#blue)" data-category="blue"/>
+<circle cx="187" cy="304" r="6.2" fill="url(#blue)" data-category="blue"/>
+<circle cx="205" cy="304" r="6.2" fill="url(#blue)" data-category="blue"/>
+<circle cx="43" cy="322" r="6.2" fill="url(#failed)" data-category="failed"/>
+<circle cx="61" cy="322" r="6.2" fill="url(#failed)" data-category="failed"/>
+<circle cx="79" cy="322" r="6.2" fill="url(#failed)" data-category="failed"/>
+<circle cx="97" cy="322" r="6.2" fill="url(#failed)" data-category="failed"/>
+<circle cx="115" cy="322" r="6.2" fill="url(#failed)" data-category="failed"/>
+<circle cx="133" cy="322" r="6.2" fill="url(#failed)" data-category="failed"/>
+<circle cx="151" cy="322" r="6.2" fill="url(#failed)" data-category="failed"/>
+<circle cx="169" cy="322" r="6.2" fill="url(#failed)" data-category="failed"/>
+<circle cx="187" cy="322" r="6.2" fill="url(#failed)" data-category="failed"/>
+<circle cx="205" cy="322" r="6.2" fill="url(#failed)" data-category="failed"/>
+<circle cx="43" cy="340" r="6.2" fill="url(#excluded)" data-category="excluded"/>
+<circle cx="61" cy="340" r="6.2" fill="url(#excluded)" data-category="excluded"/>
+<circle cx="79" cy="340" r="6.2" fill="url(#excluded)" data-category="excluded"/>
+<circle cx="97" cy="340" r="6.2" fill="url(#excluded)" data-category="excluded"/>
+<circle cx="115" cy="340" r="6.2" fill="url(#excluded)" data-category="excluded"/>
+<circle cx="133" cy="340" r="6.2" fill="url(#excluded)" data-category="excluded"/>
+<circle cx="151" cy="340" r="6.2" fill="url(#excluded)" data-category="excluded"/>
+<circle cx="169" cy="340" r="6.2" fill="url(#excluded)" data-category="excluded"/>
+<circle cx="187" cy="340" r="6.2" fill="url(#excluded)" data-category="excluded"/>
+<circle cx="205" cy="340" r="6.2" fill="url(#excluded)" data-category="excluded"/>
+<rect x="241" y="173" width="14" height="14" rx="7" fill="url(#green)"/>
+<text x="263" y="185" font-size="15" font-weight="400" fill="#475569">Both passed</text>
+<text x="436" y="185" font-size="19" font-weight="700" fill="#172033">15</text>
+<rect x="241" y="209" width="14" height="14" rx="7" fill="url(#blue)"/>
+<text x="263" y="221" font-size="15" font-weight="400" fill="#475569">Adaptive only</text>
+<text x="436" y="221" font-size="19" font-weight="700" fill="#172033">1</text>
+<rect x="241" y="245" width="14" height="14" rx="7" fill="url(#purple)"/>
+<text x="263" y="257" font-size="15" font-weight="400" fill="#475569">Baseline only</text>
+<text x="436" y="257" font-size="19" font-weight="700" fill="#172033">0</text>
+<rect x="241" y="281" width="14" height="14" rx="7" fill="url(#failed)"/>
+<text x="263" y="293" font-size="15" font-weight="400" fill="#475569">Neither passed</text>
+<text x="436" y="293" font-size="19" font-weight="700" fill="#172033">2</text>
+<rect x="241" y="317" width="14" height="14" rx="7" fill="url(#excluded)"/>
+<text x="263" y="329" font-size="15" font-weight="400" fill="#475569">Excluded pair</text>
+<text x="436" y="329" font-size="19" font-weight="700" fill="#172033">2</text>
+<text x="546" y="119" font-size="23" font-weight="700" fill="#172033">Sonnet 5.5</text>
+<text x="546" y="154" font-size="18" font-weight="400" fill="#475569">18 valid pairs</text>
+<circle cx="553" cy="178" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="571" cy="178" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="589" cy="178" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="607" cy="178" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="625" cy="178" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="643" cy="178" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="661" cy="178" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="679" cy="178" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="697" cy="178" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="715" cy="178" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="553" cy="196" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="571" cy="196" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="589" cy="196" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="607" cy="196" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="625" cy="196" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="643" cy="196" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="661" cy="196" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="679" cy="196" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="697" cy="196" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="715" cy="196" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="553" cy="214" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="571" cy="214" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="589" cy="214" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="607" cy="214" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="625" cy="214" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="643" cy="214" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="661" cy="214" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="679" cy="214" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="697" cy="214" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="715" cy="214" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="553" cy="232" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="571" cy="232" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="589" cy="232" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="607" cy="232" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="625" cy="232" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="643" cy="232" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="661" cy="232" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="679" cy="232" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="697" cy="232" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="715" cy="232" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="553" cy="250" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="571" cy="250" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="589" cy="250" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="607" cy="250" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="625" cy="250" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="643" cy="250" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="661" cy="250" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="679" cy="250" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="697" cy="250" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="715" cy="250" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="553" cy="268" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="571" cy="268" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="589" cy="268" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="607" cy="268" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="625" cy="268" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="643" cy="268" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="661" cy="268" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="679" cy="268" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="697" cy="268" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="715" cy="268" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="553" cy="286" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="571" cy="286" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="589" cy="286" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="607" cy="286" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="625" cy="286" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="643" cy="286" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="661" cy="286" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="679" cy="286" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="697" cy="286" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="715" cy="286" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="553" cy="304" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="571" cy="304" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="589" cy="304" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="607" cy="304" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="625" cy="304" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="643" cy="304" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="661" cy="304" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="679" cy="304" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="697" cy="304" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="715" cy="304" r="6.2" fill="url(#green)" data-category="green"/>
+<circle cx="553" cy="322" r="6.2" fill="url(#purple)" data-category="purple"/>
+<circle cx="571" cy="322" r="6.2" fill="url(#purple)" data-category="purple"/>
+<circle cx="589" cy="322" r="6.2" fill="url(#purple)" data-category="purple"/>
+<circle cx="607" cy="322" r="6.2" fill="url(#purple)" data-category="purple"/>
+<circle cx="625" cy="322" r="6.2" fill="url(#purple)" data-category="purple"/>
+<circle cx="643" cy="322" r="6.2" fill="url(#failed)" data-category="failed"/>
+<circle cx="661" cy="322" r="6.2" fill="url(#failed)" data-category="failed"/>
+<circle cx="679" cy="322" r="6.2" fill="url(#failed)" data-category="failed"/>
+<circle cx="697" cy="322" r="6.2" fill="url(#failed)" data-category="failed"/>
+<circle cx="715" cy="322" r="6.2" fill="url(#failed)" data-category="failed"/>
+<circle cx="553" cy="340" r="6.2" fill="url(#excluded)" data-category="excluded"/>
+<circle cx="571" cy="340" r="6.2" fill="url(#excluded)" data-category="excluded"/>
+<circle cx="589" cy="340" r="6.2" fill="url(#excluded)" data-category="excluded"/>
+<circle cx="607" cy="340" r="6.2" fill="url(#excluded)" data-category="excluded"/>
+<circle cx="625" cy="340" r="6.2" fill="url(#excluded)" data-category="excluded"/>
+<circle cx="643" cy="340" r="6.2" fill="url(#excluded)" data-category="excluded"/>
+<circle cx="661" cy="340" r="6.2" fill="url(#excluded)" data-category="excluded"/>
+<circle cx="679" cy="340" r="6.2" fill="url(#excluded)" data-category="excluded"/>
+<circle cx="697" cy="340" r="6.2" fill="url(#excluded)" data-category="excluded"/>
+<circle cx="715" cy="340" r="6.2" fill="url(#excluded)" data-category="excluded"/>
+<rect x="751" y="173" width="14" height="14" rx="7" fill="url(#green)"/>
+<text x="773" y="185" font-size="15" font-weight="400" fill="#475569">Both passed</text>
+<text x="946" y="185" font-size="19" font-weight="700" fill="#172033">16</text>
+<rect x="751" y="209" width="14" height="14" rx="7" fill="url(#blue)"/>
+<text x="773" y="221" font-size="15" font-weight="400" fill="#475569">Adaptive only</text>
+<text x="946" y="221" font-size="19" font-weight="700" fill="#172033">0</text>
+<rect x="751" y="245" width="14" height="14" rx="7" fill="url(#purple)"/>
+<text x="773" y="257" font-size="15" font-weight="400" fill="#475569">Baseline only</text>
+<text x="946" y="257" font-size="19" font-weight="700" fill="#172033">1</text>
+<rect x="751" y="281" width="14" height="14" rx="7" fill="url(#failed)"/>
+<text x="773" y="293" font-size="15" font-weight="400" fill="#475569">Neither passed</text>
+<text x="946" y="293" font-size="19" font-weight="700" fill="#172033">1</text>
+<rect x="751" y="317" width="14" height="14" rx="7" fill="url(#excluded)"/>
+<text x="773" y="329" font-size="15" font-weight="400" fill="#475569">Excluded pair</text>
+<text x="946" y="329" font-size="19" font-weight="700" fill="#172033">2</text>
+<text x="36" y="380" font-size="16" font-weight="400" fill="#475569">Each 100-dot grid represents 20 attempted pairs; 5 dots = 1 pair.</text>
+<text x="36" y="410" font-size="16" font-weight="400" fill="#475569">One observation per arm. Both policies remain experimental.</text>
+</g>
+</svg>
