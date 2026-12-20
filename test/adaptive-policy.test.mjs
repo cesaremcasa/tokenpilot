@@ -50,6 +50,22 @@ describe("adaptive policy", () => {
     expectBaseline((a) => { a.candidate.calls.at(-1).failedIndices = [1]; });
   });
 
+  it("rejects missing or unknown recorded actions", () => {
+    expectBaseline((a) => { delete a.baseline.calls[0].action; });
+    expectBaseline((a) => { a.baseline.calls[0].action = "unknown"; });
+  });
+
+  it("rejects inconsistent intermediate test outcomes and calls after passing tests", () => {
+    expectBaseline((a) => {
+      Object.assign(a.baseline.calls[0], { action: "write-test", passed: 34, failedIndices: [1, 1] });
+      a.baseline.tests++;
+    });
+    expectBaseline((a) => {
+      Object.assign(a.baseline.calls[0], { action: "write-test", passed: 36, failedIndices: [] });
+      a.baseline.tests++;
+    });
+  });
+
   it("rejects invalid cached", () => {
     expectBaseline((a) => { a.candidate.calls[0].cached = a.candidate.calls[0].input + 1; });
   });

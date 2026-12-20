@@ -27,6 +27,10 @@ The first two rows measure native Codex input and output, including cached token
 
 **Your workload decides the payoff.** A separate Codex dashboard task used 3.11% more tokens. Model pricing, caching and retries can change the bill. [See every result, including regressions](ENGINEERING.md).
 
+[![Matched task verification for Haiku and Sonnet in the 20-task adaptive guidance study](docs/evidence/2026-12-14/dot-matrix-approvals.svg)](docs/evidence/2026-12-14/README.md)
+
+Each grid represents the 20 attempted tasks for one model and arm, including two excluded pairs. Each arm passed 32 of 36 valid comparisons, and 31 pairs passed in both arms. The guidance policies remain experimental. [See the paired outcomes and complete evidence](docs/evidence/2026-12-14/README.md).
+
 ## Get started
 
 You'll need macOS or Linux, Bash or Zsh, npm, Node.js 22.13+ on the 22.x line or 23.4+, and an authenticated coding CLI.
@@ -36,6 +40,8 @@ npm install -g @cesaremcasa/tokenpilot@0.5.7
 tokenpilot install
 tokenpilot doctor
 ```
+
+The command installs the published 0.5.7 release. The main branch also documents source-build policies and experimental research that may be newer than that release. Check the individual provider status in `doctor` if its overall measurement status is limited.
 
 Open a new terminal. Start your usual coding session, then check its usage.
 
@@ -50,7 +56,7 @@ tokenpilot report --provider codex
 
 ## Explore the data
 
-In local tests without Modal, four pairs passed on both sides and used 324,341 → 305,720 tokens (5.74% fewer). That 5.74% depends on Flask round 2. Click and Requests alone, on the three pairs that passed on both sides, used 242,188 → 252,428 tokens (4.23% more). Two other pairs had a failed solution. [See the complete results](docs/evidence/2026-12-15/local/README.md).
+In local tests without Modal across Click, Requests and Flask, four pairs passed on both sides and used 324,341 → 305,720 tokens (5.74% fewer). That 5.74% depends on Flask round 2. Click and Requests alone, on the three pairs that passed on both sides, used 242,188 → 252,428 tokens (4.23% more). Two other pairs had a failed solution. [See the complete results](docs/evidence/2026-12-15/local/README.md).
 
 A focused inspection pilot on four repository tasks recorded one quality-preserving Haiku pair with 56.37% fewer tokens. Five pairs were excluded and two failed on both sides. [See the complete results](docs/evidence/2026-12-14/focused-inspection/README.md).
 

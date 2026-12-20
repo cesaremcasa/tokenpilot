@@ -173,15 +173,9 @@ export function codexModelFromArgs(args: readonly string[]): string | undefined 
     if (match.inlineValue === undefined) {
       const value = args[index + 1];
       if (value === undefined || value === "--") return undefined;
-      if (match.schema.key === "config") {
-        const key = value.slice(0, value.indexOf("="));
-        if (key === "model_provider" || key.startsWith("model_providers.")) return undefined;
-      }
+      if (match.schema.key === "config" && !codexConfigAllowsNativeModel(value)) return undefined;
       index += 1;
-    } else if (match.schema.key === "config") {
-      const key = match.inlineValue.slice(0, match.inlineValue.indexOf("="));
-      if (key === "model_provider" || key.startsWith("model_providers.")) return undefined;
-    }
+    } else if (match.schema.key === "config" && !codexConfigAllowsNativeModel(match.inlineValue)) return undefined;
   }
 
   return selectedModel;
@@ -247,12 +241,24 @@ function parseTreatmentArguments(args: string[], schemas: TreatmentArgumentSchem
   return parsed;
 }
 
-function argumentIdentity(argument: ParsedTreatmentArgument): string | undefined {
-  if (argument.schema.key !== "config") return argument.schema.key;
-  const value = argument.value ?? "";
+function codexConfigKey(value: string): string | undefined {
   const separator = value.indexOf("=");
   if (separator <= 0) return undefined;
-  return `${argument.schema.key}:${value.slice(0, separator)}`;
+  const key = value.slice(0, separator).trim();
+  // Match only unambiguous bare dotted paths. Leave interpretation of other
+  // key syntax to the native CLI without injecting treatment settings.
+  return /^[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*$/.test(key) ? key : undefined;
+}
+
+function codexConfigAllowsNativeModel(value: string): boolean {
+  const key = codexConfigKey(value);
+  return key !== undefined && key !== "model_provider" && key !== "model_providers" && !key.startsWith("model_providers.");
+}
+
+function argumentIdentity(argument: ParsedTreatmentArgument): string | undefined {
+  if (argument.schema.key !== "config") return argument.schema.key;
+  const key = codexConfigKey(argument.value ?? "");
+  return key ? `${argument.schema.key}:${key}` : undefined;
 }
 
 /**

@@ -1,6 +1,6 @@
 # Adaptive context selection • 13 December 2026
 
-Run `node scripts/adaptive-policy.mjs` from the repository root to reproduce the [frozen recommendations](decisions.md) offline. The [selector](../../../../scripts/adaptive-policy.mjs) uses only the [original two ledger rounds](../cross/RESULTS.md). It keeps task, model and requested route separate, checks the actual provider is consistent and requires all 36 checks in each arm, both orders, fewer tokens, lower reported cost and no extra calls in **each** round. It rounds per-call USD to nanodollars for comparison. Missing evidence defaults to baseline. These recommendations do not change the installed CLI.
+Run `node scripts/adaptive-policy.mjs` from the repository root to reproduce the [frozen recommendations](decisions.md) offline. The [selector](../../../../scripts/adaptive-policy.mjs) uses only the [original two ledger rounds](../cross/RESULTS.md). It keeps task, model and requested route separate, checks the actual provider is consistent and requires all 36 checks in each arm, both orders, fewer tokens, lower reported cost and no extra calls in **each** round. It rounds per-call USD to nanodollars for comparison. Missing evidence or inconsistent recorded actions and test outcomes default to baseline. These recommendations remain offline research and do not change the installed CLI.
 
 ## Fresh follow-up on the seven selected routes
 
