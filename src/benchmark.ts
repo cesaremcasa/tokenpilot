@@ -50,16 +50,17 @@ export function benchmarkArmOrder(pairIndex: number): BenchmarkArm[] {
   return pairIndex % 2 === 0 ? ["balanced", "observe"] : ["observe", "balanced"];
 }
 
+const VERIFIED_BENCHMARK_SOURCE = "codex-exec-json-usage-v1";
+
 function completeTotal(run: BenchmarkRunResult): number | undefined {
+  if (run.source !== VERIFIED_BENCHMARK_SOURCE) return undefined;
   const total = run.reportedTotal;
   if (total === undefined || !Number.isSafeInteger(total) || total < 0
     || run.reportedTotalIncludesCachedInput !== true) return undefined;
-  if (run.source === "codex-exec-json-usage-v1") {
-    const parts = [run.inputNew, run.inputCached, run.output];
-    if (!parts.every((part) => part !== undefined && Number.isSafeInteger(part) && part >= 0)) return undefined;
-    const sum = (parts as number[]).reduce((acc, part) => acc + part, 0);
-    if (!Number.isSafeInteger(sum) || sum !== total) return undefined;
-  }
+  const parts = [run.inputNew, run.inputCached, run.output];
+  if (!parts.every((part) => part !== undefined && Number.isSafeInteger(part) && part >= 0)) return undefined;
+  const sum = (parts as number[]).reduce((acc, part) => acc + part, 0);
+  if (!Number.isSafeInteger(sum) || sum !== total) return undefined;
   return total;
 }
 
