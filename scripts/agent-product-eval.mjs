@@ -51,8 +51,18 @@ function atomicWrite(path, state) {
     renameSync(tmp, path);
     chmodSync(path, 0o600);
   } catch (e) {
-    if (fd !== undefined) { try { closeSync(fd); } catch {} }
-    try { unlinkSync(tmp); } catch {}
+    if (fd !== undefined) {
+      try {
+        closeSync(fd);
+      } catch {
+        // Best-effort cleanup; preserve original error.
+      }
+    }
+    try {
+      unlinkSync(tmp);
+    } catch {
+      // Best-effort cleanup; preserve original error.
+    }
     throw e;
   }
 }
