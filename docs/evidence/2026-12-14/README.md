@@ -16,7 +16,7 @@ This experiment asks whether short, model-specific instructions can reduce repea
 
 The typical activated pair used more tokens despite the lower total. Eight double passes stayed on the baseline prompt throughout, including Sonnet's 80.08% drop on the distribution task. Those eight pairs alone account for 18,739 of the 33,065 fewer tokens. A follow-up should repeat both arms on independent tasks before tuning the thresholds.
 
-The primary [394 model calls](calls.csv) consumed 1,781,787 tokens and USD 1.4480252 in reported inference charges, including ungraded attempts. Both SQL controls exceeded the verifier's 900-second limit, so both SQL comparisons are excluded. Regex Chess accounts for the other two excluded pairs. The separate diagnostic below does not replace those primary attempts.
+The primary [394 model calls](calls.csv) consumed 1,781,787 tokens and USD 1.4480252 in reported inference charges, including ungraded attempts. Both SQL controls exceeded the verifier's 900-second limit, so both SQL comparisons are excluded. Regex Chess accounts for the other two excluded pairs. The separate diagnostic below does not replace those primary attempts. The study20 script requested low reasoning effort in both arms; these tests cannot establish general reasoning quality.
 
 ![Task verification by model and arm](dot-matrix-approvals.svg)
 

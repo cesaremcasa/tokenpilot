@@ -12,7 +12,7 @@ We assigned one pair per model to four SWE-Bench Pro tasks from Ansible, Open Li
 | qutebrowser | Gemini | fail → fail | 92,752 → 75,035 | $0.1316082 → $0.1243602 |
 | qutebrowser | Haiku | fail → fail | 53,554 → 81,589 | $0.0067026 → $0.0096033 |
 
-The Open Library pair used 56.37% fewer input plus output tokens and cost 49.47% less with both solutions passing. This is one paired observation and does not establish expected savings across tasks. Both qutebrowser pairs failed, so their token differences are not evidence of savings at preserved quality.
+The Open Library pair used 56.37% fewer input plus output tokens and cost 49.47% less with both solutions passing. This is one paired observation and does not establish expected savings across tasks. Both qutebrowser pairs failed, so their token differences are not evidence of savings at preserved quality. The focused-inspection script requested low reasoning effort in both arms; these tests cannot establish general reasoning quality.
 
 Five assigned pairs are excluded. Ansible's controls and agents encountered verifier collection or Modal errors, Open Library Gemini encountered Modal errors, and all Navidrome jobs exceeded the Modal workspace spend limit. A separate retry of 14 jobs also failed because the workspace had exceeded its spend limit. They are not replacements for the original assignments. Known OpenRouter inference cost for the original attempt, including incomplete runs, was $0.72310025. Modal costs are separate. A failed request can have unreported cost.
 
