@@ -2,6 +2,8 @@
 
 These are real API calls using an experimental source-build agent step, **not the installed TokenPilot CLI**. The experiment did not demonstrate token savings. The step sends an instruction to the provider; this alone does not establish that the provider followed it.
 
+Both arms requested `reasoning.effort = low` and a maximum of 1,800 output tokens. The archived records do not retain reasoning-token counts; these tests do not establish that reasoning or general output quality was preserved.
+
 Each A/B result sums two matched pairs on one small code-generation task. All final A/B outputs passed 27/27 task cases. The cases are derived from the project's implementation and are not an independent oracle or proof of general quality equivalence.
 
 | Model | Policy | Baseline tokens | Candidate tokens | Token change | Baseline → candidate cost |
