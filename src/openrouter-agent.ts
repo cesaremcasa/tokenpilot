@@ -5,6 +5,11 @@ const MAX_TOKENS_LIMIT = 4096;
 const REQUEST_TIMEOUT_MS = 120_000;
 const MAX_REQUEST_BYTES = 200_000;
 
+import {
+  optimizeToolReadHistory,
+  type ChatMessage,
+} from "./openrouter-context-dedupe.js";
+
 export const BALANCED_CODING_PROFILE = "balanced-coding-v2" as const;
 
 export const BALANCED_CODING_INSTRUCTION =
@@ -49,6 +54,7 @@ export interface OpenRouterAgentStepOptions {
   temperature?: number;
   reasoning?: Record<string, unknown>;
   mode: AgentMode;
+  contextDedupe?: boolean;
   onVerifiedUsage?: (usage: { prompt: number; output: number; total: number; cost: number; cached?: number }) => void;
 }
 
@@ -57,6 +63,12 @@ export interface OpenRouterAgentMessageResult {
   content: string | null;
   tool_calls?: unknown[];
   [field: string]: unknown;
+}
+
+export interface OpenRouterAgentContextDedupeReceipt {
+  applied: number;
+  bytesSaved: number;
+  profile?: string;
 }
 
 export interface OpenRouterAgentStepReceipt {
@@ -70,6 +82,7 @@ export interface OpenRouterAgentStepReceipt {
   total: number;
   cost: number;
   cached?: number;
+  contextDedupe: OpenRouterAgentContextDedupeReceipt;
 }
 
 export interface OpenRouterAgentStepResult {
@@ -162,6 +175,20 @@ async function postChat(body: Record<string, unknown>, key: string): Promise<unk
   }
 }
 
+function toChatMessages(
+  messages: readonly OpenRouterAgentMessage[],
+): ChatMessage[] | null {
+  // Structural compatibility check: every message must be a plain object.
+  // We copy into a fresh array of ChatMessage-shaped records without coercion.
+  const out: ChatMessage[] = [];
+  for (const message of messages) {
+    const r = record(message);
+    if (!r) return null;
+    out.push(r as ChatMessage);
+  }
+  return out;
+}
+
 export async function openRouterAgentStep(
   options: OpenRouterAgentStepOptions,
 ): Promise<OpenRouterAgentStepResult> {
@@ -180,6 +207,7 @@ export async function openRouterAgentStep(
     temperature,
     reasoning,
     mode,
+    contextDedupe,
     onVerifiedUsage,
   } = options;
 
@@ -203,6 +231,7 @@ export async function openRouterAgentStep(
     !tokenCount(maxTokens) || maxTokens <= 0 || maxTokens > MAX_TOKENS_LIMIT ||
     !nonnegativeNumber(maxInputUsdPerMillion) || !nonnegativeNumber(maxOutputUsdPerMillion) ||
     !isMode(mode) ||
+    (contextDedupe !== undefined && typeof contextDedupe !== "boolean") ||
     !Array.isArray(messages) || messages.length === 0 ||
     !messages.every((message) => record(message) !== undefined) ||
     (tools !== undefined && (!Array.isArray(tools) || !tools.every((tool) => record(tool) !== undefined))) ||
@@ -227,9 +256,35 @@ export async function openRouterAgentStep(
   }
 
   const balanced = mode === "balanced";
-  const outboundMessages: unknown[] = balanced
+  const baseOutbound: unknown[] = balanced
     ? [{ role: "system", content: BALANCED_CODING_INSTRUCTION }, ...messages]
     : [...messages];
+
+  // Opt-in context dedupe: applied immediately before request serialization.
+  // Default false. Fail open if messages structure is not compatible.
+  let outboundMessages: unknown[] = baseOutbound;
+  let dedupeApplied = 0;
+  let dedupeBytesSaved = 0;
+  let dedupeProfile: string | undefined;
+
+  if (contextDedupe === true) {
+    const compatible = toChatMessages(messages);
+    if (compatible !== null) {
+      const optimized = optimizeToolReadHistory(compatible, true);
+      if (optimized.changes.length > 0) {
+        dedupeApplied = optimized.changes.length;
+        dedupeBytesSaved = optimized.changes.reduce(
+          (sum, change) => sum + change.bytesSaved,
+          0,
+        );
+        dedupeProfile = optimized.changes[0].profile;
+        const optimizedMessages = optimized.messages as unknown[];
+        outboundMessages = balanced
+          ? [{ role: "system", content: BALANCED_CODING_INSTRUCTION }, ...optimizedMessages]
+          : [...optimizedMessages];
+      }
+    }
+  }
 
   const body: Record<string, unknown> = {
     model,
@@ -392,19 +447,26 @@ export async function openRouterAgentStep(
     ...(hasToolCalls ? { tool_calls: [...(toolCalls as unknown[])] } : {}),
   };
 
+  const receipt: OpenRouterAgentStepReceipt = {
+    mode,
+    ...(balanced ? { profile: BALANCED_CODING_PROFILE } : {}),
+    instructionSent: balanced,
+    model,
+    provider: response.provider,
+    prompt: prompt as number,
+    output: output as number,
+    total: total as number,
+    cost: cost as number,
+    ...(cached == null ? {} : { cached: cached as number }),
+    contextDedupe: {
+      applied: dedupeApplied,
+      bytesSaved: dedupeBytesSaved,
+      ...(dedupeApplied > 0 && dedupeProfile !== undefined ? { profile: dedupeProfile } : {}),
+    },
+  };
+
   return {
     message,
-    receipt: {
-      mode,
-      ...(balanced ? { profile: BALANCED_CODING_PROFILE } : {}),
-      instructionSent: balanced,
-      model,
-      provider: response.provider,
-      prompt: prompt as number,
-      output: output as number,
-      total: total as number,
-      cost: cost as number,
-      ...(cached == null ? {} : { cached: cached as number }),
-    },
+    receipt,
   };
 }
