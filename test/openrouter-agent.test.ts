@@ -249,3 +249,82 @@ describe("openRouterAgentStep", () => {
     ).rejects.toThrow("did not return a successful agent step");
   });
 });
+describe("openRouterAgentStep reasoningTokens", () => {
+  beforeEach(() => {
+    vi.stubGlobal("fetch", vi.fn());
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  const reasoningUsage = (reasoning: unknown) =>
+    okResponse({
+      usage: usage({ completion_tokens_details: { reasoning_tokens: reasoning } }),
+    });
+
+  it("includes reasoningTokens in callback and receipt when provider returns it", async () => {
+    vi.mocked(fetch).mockResolvedValue(jsonResponse(reasoningUsage(5)));
+    const onVerifiedUsage = vi.fn();
+    const res = await openRouterAgentStep(baseOptions({ onVerifiedUsage }));
+    expect(onVerifiedUsage).toHaveBeenCalledTimes(1);
+    expect(onVerifiedUsage).toHaveBeenCalledWith(
+      expect.objectContaining({ output: 20, reasoningTokens: 5 }),
+    );
+    expect(res.receipt.reasoningTokens).toBe(5);
+  });
+
+  it("accepts reasoningTokens equal to output tokens", async () => {
+    vi.mocked(fetch).mockResolvedValue(jsonResponse(reasoningUsage(20)));
+    const onVerifiedUsage = vi.fn();
+    const res = await openRouterAgentStep(baseOptions({ onVerifiedUsage }));
+    expect(onVerifiedUsage).toHaveBeenCalledWith(
+      expect.objectContaining({ reasoningTokens: 20 }),
+    );
+    expect(res.receipt.reasoningTokens).toBe(20);
+  });
+
+  it("omits reasoningTokens entirely when absent (no synthesized zero)", async () => {
+    vi.mocked(fetch).mockResolvedValue(jsonResponse(okResponse()));
+    const onVerifiedUsage = vi.fn();
+    const res = await openRouterAgentStep(baseOptions({ onVerifiedUsage }));
+    expect(onVerifiedUsage).toHaveBeenCalledTimes(1);
+    const arg = onVerifiedUsage.mock.calls[0][0];
+    expect(arg).not.toHaveProperty("reasoningTokens");
+    expect(res.receipt).not.toHaveProperty("reasoningTokens");
+  });
+
+  it("keeps cached behavior unchanged alongside reasoningTokens", async () => {
+    vi.mocked(fetch).mockResolvedValue(
+      jsonResponse(
+        okResponse({
+          usage: usage({
+            prompt_tokens_details: { cached_tokens: 40 },
+            completion_tokens_details: { reasoning_tokens: 3 },
+          }),
+        }),
+      ),
+    );
+    const onVerifiedUsage = vi.fn();
+    const res = await openRouterAgentStep(baseOptions({ onVerifiedUsage }));
+    expect(onVerifiedUsage).toHaveBeenCalledWith(
+      expect.objectContaining({ cached: 40, reasoningTokens: 3 }),
+    );
+    expect(res.receipt.cached).toBe(40);
+    expect(res.receipt.reasoningTokens).toBe(3);
+  });
+
+  it.each([
+    ["greater than output", 999],
+    ["negative", -1],
+    ["non-integer", 1.5],
+  ])("rejects reasoning_tokens %s as invalid usage", async (_label, value) => {
+    vi.mocked(fetch).mockResolvedValue(jsonResponse(reasoningUsage(value)));
+    const onVerifiedUsage = vi.fn();
+    await expect(openRouterAgentStep(baseOptions({ onVerifiedUsage }))).rejects.toThrow(
+      "invalid usage",
+    );
+    expect(onVerifiedUsage).not.toHaveBeenCalled();
+  });
+});

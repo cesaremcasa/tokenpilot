@@ -55,7 +55,7 @@ export interface OpenRouterAgentStepOptions {
   reasoning?: Record<string, unknown>;
   mode: AgentMode;
   contextDedupe?: boolean;
-  onVerifiedUsage?: (usage: { prompt: number; output: number; total: number; cost: number; cached?: number }) => void;
+  onVerifiedUsage?: (usage: { prompt: number; output: number; total: number; cost: number; cached?: number; reasoningTokens?: number }) => void;
 }
 
 export interface OpenRouterAgentMessageResult {
@@ -82,6 +82,7 @@ export interface OpenRouterAgentStepReceipt {
   total: number;
   cost: number;
   cached?: number;
+  reasoningTokens?: number;
   contextDedupe: OpenRouterAgentContextDedupeReceipt;
 }
 
@@ -339,6 +340,7 @@ export async function openRouterAgentStep(
       total: total as number,
       cost: cost as number,
       ...(cached == null ? {} : { cached: cached as number }),
+      ...(reasoningTokens === undefined ? {} : { reasoningTokens: reasoningTokens as number }),
     });
   }
 
@@ -458,6 +460,7 @@ export async function openRouterAgentStep(
     total: total as number,
     cost: cost as number,
     ...(cached == null ? {} : { cached: cached as number }),
+    ...(reasoningTokens === undefined ? {} : { reasoningTokens: reasoningTokens as number }),
     contextDedupe: {
       applied: dedupeApplied,
       bytesSaved: dedupeBytesSaved,
