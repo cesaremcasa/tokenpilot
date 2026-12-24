@@ -842,6 +842,83 @@ describe("dedupeAttestedReads", () => {
     expect(messages).toEqual(originalMessages);
   });
 
+  it("fails open with zero events on A,A then mixed batch [same identity B, unknown]", () => {
+    const contentA = makeContent(1024, "a");
+    const contentB = makeContent(1024, "b");
+    const { messages, attestations } = buildFixture([
+      {
+        id: "call_1",
+        snapshotId: "snap_1",
+        path: "/file.txt",
+        range: { start: 0, end: 1024 },
+        content: contentA,
+      },
+      {
+        id: "call_2",
+        snapshotId: "snap_1",
+        path: "/file.txt",
+        range: { start: 0, end: 1024 },
+        content: contentA,
+      },
+    ]);
+
+    const batchReadSpec: ReadSpec = {
+      id: "call_batch_read",
+      snapshotId: "snap_1",
+      path: "/file.txt",
+      range: { start: 0, end: 1024 },
+      content: contentB,
+    };
+    const unknownCall: ToolCall = {
+      id: "call_unknown",
+      type: "function",
+      function: {
+        name: "unknown_tool",
+        arguments: JSON.stringify({ foo: "bar" }),
+      },
+    };
+    const batchAssistant: ChatMessage = {
+      role: "assistant",
+      content: null,
+      tool_calls: [makeReadCall(batchReadSpec), unknownCall],
+    };
+    const batchReadReply: ChatMessage = {
+      role: "tool",
+      tool_call_id: "call_batch_read",
+      name: "read_snapshot_file",
+      content: contentB,
+    };
+    const batchUnknownReply: ChatMessage = {
+      role: "tool",
+      tool_call_id: "call_unknown",
+      name: "unknown_tool",
+      content: "unknown result",
+    };
+
+    const newMessages: ChatMessage[] = [
+      messages[0],
+      messages[1],
+      messages[2],
+      messages[3],
+      batchAssistant,
+      batchReadReply,
+      batchUnknownReply,
+    ];
+    const newAttestations: Attestation[] = [
+      ...attestations,
+      makeAttestation(batchReadSpec),
+    ];
+
+    const originalMessages = deepClone(newMessages);
+    const originalAttestations = deepClone(newAttestations);
+    const result = dedupeAttestedReads(newMessages, newAttestations, true);
+
+    expect(result.events).toHaveLength(0);
+    expect(result.messages).toEqual(originalMessages);
+    expect(newMessages).toEqual(originalMessages);
+    expect(newAttestations).toEqual(originalAttestations);
+  });
+
   it("fails open with zero events on A,B,B contradiction across an unknown tool barrier", () => {
     const contentA = makeContent(1024, "a");
     const contentB = makeContent(1024, "b");

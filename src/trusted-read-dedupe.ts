@@ -121,6 +121,7 @@ function validateTranscript(messages: ChatMessage[]): boolean {
     const m = messages[i];
     if (m.role === "assistant" && Array.isArray(m.tool_calls) && m.tool_calls.length > 0) {
       const calls = m.tool_calls;
+      if (calls.length > 1) return false;
       if (calls.length > 8) return false;
       const callIds: string[] = [];
       for (const c of calls) {
@@ -263,14 +264,6 @@ export function dedupeAttestedReads(
       while (j < out.length && out[j].role === "tool") {
         replies.push(out[j]);
         j++;
-      }
-
-      // Conservative barrier: any multi-call assistant batch may execute in
-      // parallel, so clear cache and skip all transformations for the batch.
-      if (calls.length > 1) {
-        cache.clear();
-        i = j;
-        continue;
       }
 
       for (let k = 0; k < calls.length; k++) {
