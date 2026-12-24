@@ -246,6 +246,13 @@ export function dedupeAttestedReads(
   }
   const cache = new Map<string, CacheEntry>();
 
+  // Observed verified content per identity key, tracked independently of the
+  // optimization cache and never cleared across unknown tool barriers. If the
+  // same snapshot/path/range ever yields two different verified contents, the
+  // transcript is contradictory and we fail open with the original messages.
+  const observed = new Map<string, string>();
+  let contradiction = false;
+
   let i = 0;
   while (i < out.length) {
     const m = out[i];
@@ -317,6 +324,15 @@ export function dedupeAttestedReads(
         }
 
         const cacheKey = JSON.stringify([att.snapshotId, att.path, rangeKey]);
+
+        const priorContent = observed.get(cacheKey);
+        if (priorContent === undefined) {
+          observed.set(cacheKey, content);
+        } else if (priorContent !== content) {
+          contradiction = true;
+          break;
+        }
+
         const existing = cache.get(cacheKey);
 
         if (existing && existing.content === content) {
@@ -341,10 +357,16 @@ export function dedupeAttestedReads(
         }
       }
 
+      if (contradiction) break;
+
       i = j;
     } else {
       i++;
     }
+  }
+
+  if (contradiction) {
+    return failOpen(messages);
   }
 
   return { messages: out, events };

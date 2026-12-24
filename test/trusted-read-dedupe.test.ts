@@ -770,3 +770,142 @@ describe("dedupeAttestedReads", () => {
     expect(secondTool?.content).toBe(content);
     expect(result.events).toHaveLength(0);
   });
+
+
+  it("fails open with zero events on A,B,B contradiction for same identity", () => {
+    const contentA = makeContent(1024, "a");
+    const contentB = makeContent(1024, "b");
+    const { messages, attestations } = buildFixture([
+      {
+        id: "call_1",
+        snapshotId: "snap_1",
+        path: "/file.txt",
+        range: { start: 0, end: 1024 },
+        content: contentA,
+      },
+      {
+        id: "call_2",
+        snapshotId: "snap_1",
+        path: "/file.txt",
+        range: { start: 0, end: 1024 },
+        content: contentB,
+      },
+      {
+        id: "call_3",
+        snapshotId: "snap_1",
+        path: "/file.txt",
+        range: { start: 0, end: 1024 },
+        content: contentB,
+      },
+    ]);
+
+    const originalMessages = deepClone(messages);
+    const result = dedupeAttestedReads(messages, attestations, true);
+
+    expect(result.events).toHaveLength(0);
+    expect(result.messages).toEqual(originalMessages);
+    expect(messages).toEqual(originalMessages);
+  });
+
+  it("fails open with zero events on A,A,B contradiction even after tentative dedupe", () => {
+    const contentA = makeContent(1024, "a");
+    const contentB = makeContent(1024, "b");
+    const { messages, attestations } = buildFixture([
+      {
+        id: "call_1",
+        snapshotId: "snap_1",
+        path: "/file.txt",
+        range: { start: 0, end: 1024 },
+        content: contentA,
+      },
+      {
+        id: "call_2",
+        snapshotId: "snap_1",
+        path: "/file.txt",
+        range: { start: 0, end: 1024 },
+        content: contentA,
+      },
+      {
+        id: "call_3",
+        snapshotId: "snap_1",
+        path: "/file.txt",
+        range: { start: 0, end: 1024 },
+        content: contentB,
+      },
+    ]);
+
+    const originalMessages = deepClone(messages);
+    const result = dedupeAttestedReads(messages, attestations, true);
+
+    expect(result.events).toHaveLength(0);
+    expect(result.messages).toEqual(originalMessages);
+    expect(messages).toEqual(originalMessages);
+  });
+
+  it("fails open with zero events on A,B,B contradiction across an unknown tool barrier", () => {
+    const contentA = makeContent(1024, "a");
+    const contentB = makeContent(1024, "b");
+    const { messages, attestations } = buildFixture([
+      {
+        id: "call_1",
+        snapshotId: "snap_1",
+        path: "/file.txt",
+        range: { start: 0, end: 1024 },
+        content: contentA,
+      },
+      {
+        id: "call_2",
+        snapshotId: "snap_1",
+        path: "/file.txt",
+        range: { start: 0, end: 1024 },
+        content: contentB,
+      },
+      {
+        id: "call_3",
+        snapshotId: "snap_1",
+        path: "/file.txt",
+        range: { start: 0, end: 1024 },
+        content: contentB,
+      },
+    ]);
+
+    const barrierCall: ToolCall = {
+      id: "call_barrier",
+      type: "function",
+      function: {
+        name: "some_other_tool",
+        arguments: JSON.stringify({ foo: "bar" }),
+      },
+    };
+    const barrierAssistant: ChatMessage = {
+      role: "assistant",
+      content: null,
+      tool_calls: [barrierCall],
+    };
+    const barrierReply: ChatMessage = {
+      role: "tool",
+      tool_call_id: "call_barrier",
+      name: "some_other_tool",
+      content: "barrier result",
+    };
+
+    // messages: [assistant(call_1), tool(call_1), assistant(call_2), tool(call_2), assistant(call_3), tool(call_3)]
+    // Insert barrier between tool(call_1) and assistant(call_2)
+    const newMessages: ChatMessage[] = [
+      messages[0],
+      messages[1],
+      barrierAssistant,
+      barrierReply,
+      messages[2],
+      messages[3],
+      messages[4],
+      messages[5],
+    ];
+
+    const originalMessages = deepClone(newMessages);
+    const result = dedupeAttestedReads(newMessages, attestations, true);
+
+    expect(result.events).toHaveLength(0);
+    expect(result.messages).toEqual(originalMessages);
+    expect(newMessages).toEqual(originalMessages);
+  });
