@@ -1,0 +1,76 @@
+{
+  "schema": "dedupe-replay-eval/v1",
+  "label": "Experimental A/A and A/B replay with synthetic tool history; NOT a real tool-using agent.",
+  "model": "anthropic/claude-sonnet-5.6",
+  "study": "ab",
+  "round": 2,
+  "task": "isSupportedNodeVersion",
+  "ineligible": true,
+  "hashes": {
+    "buildHash": "e63f66d3d1832e2ffc1c16ec2463c3c262f91a3ff80334e887a3df7478d093ab",
+    "dedupeHash": "18bfb6bdf92fc3b929374a2a7b30f2607ba000aa266d497535cec566da8bcf56",
+    "verifierHash": "c9451c9ad1de46bf78eea9544cd49f10ac3945c800aeccf092957e5e62da4340",
+    "taskFileHash": "dd16bfb032e88fcb0635f1723a50878f553743714c33749ee615105aca8579a7",
+    "taskCasesHash": "e8dfe55bf4f248a82e0310275877e04500c80d9ca834e5a07297e8a9f68e4bd9",
+    "taskSpecHash": "0570364948712e1cdc9284fec2ad71721d40454facfd12025ab3009fd75a7441",
+    "promptHash": "507aa6f774e43fbbcb3c0c143ca6343fcbfb9aacacb0e341abb3ba2043f3a81b",
+    "fixtureHash": "f8bc0dbae452ea8b011dd6bfcf29fb51d77719e39f659cd88b14ff853664891f",
+    "historyHash": "b7fcd14091e37aa2ce47aec530167f072101774cddbf59b6ecf28bff74361d4f"
+  },
+  "startedAt": "2026-12-24T06:24:45.735Z",
+  "records": [
+    {
+      "arm": "candidate",
+      "contextDedupe": true,
+      "status": "intervention_mismatch",
+      "costUnknown": false,
+      "syntheticHistory": true,
+      "syntheticHistoryNote": "Assistant tool calls are synthetic and created locally; this is a replay with synthetic tool history, not a real tool-using agent.",
+      "usage": {
+        "prompt": 2524,
+        "output": 221,
+        "total": 2745,
+        "cost": 0.007258,
+        "cached": 0
+      },
+      "receipt": {
+        "mode": "observe",
+        "instructionSent": false,
+        "model": "anthropic/claude-sonnet-5.6",
+        "provider": "Anthropic",
+        "prompt": 2524,
+        "output": 221,
+        "total": 2745,
+        "cost": 0.007258,
+        "cached": 0,
+        "contextDedupe": {
+          "applied": 0,
+          "bytesSaved": 0
+        }
+      },
+      "returnedModel": "anthropic/claude-sonnet-5.6",
+      "returnedProvider": "Anthropic"
+    }
+  ],
+  "arms": [
+    {
+      "arm": "candidate",
+      "contextDedupe": true,
+      "status": "intervention_mismatch"
+    }
+  ],
+  "updatedAt": "2026-12-24T06:24:48.197Z",
+  "totals": {
+    "calls": 1,
+    "verifiedCalls": 1,
+    "costUnknownCalls": 0,
+    "inputTokens": 2524,
+    "outputTokens": 221,
+    "totalTokens": 2745,
+    "cachedTokens": 0,
+    "costUsd": 0.007258,
+    "verifiedCostLowerBoundUsd": 0.007258,
+    "totalCostUsd": 0.007258
+  },
+  "finishedAt": "2026-12-24T06:24:48.197Z"
+}
