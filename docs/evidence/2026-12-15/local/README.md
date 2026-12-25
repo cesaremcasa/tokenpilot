@@ -29,7 +29,7 @@ A preflight generated Python cache files inside the Click copies. The first grad
 
 ## Measurement and boundaries
 
-Each request records OpenRouter usage, including input, output and cost. Cached input is included in input. All six runs used the selected Anthropic provider, and no cached input was reported. A task has at most 12 model turns. Real cost can vary with provider routing, cached input and task behavior. Two pairs per task are not sufficient to establish general performance. These are real codebases of modest size, not a representative sample of large repositories.
+The runner requested reasoning effort low in both arms. This applies to the recorded OpenRouter local study, and its checks cannot prove general reasoning quality. Each request records OpenRouter usage, including input, output and cost. Cached input is included in input. All six runs used the selected Anthropic provider, and no cached input was reported. A task has at most 12 model turns. Real cost can vary with provider routing, cached input and task behavior. Two pairs per task are not sufficient to establish general performance. These are real codebases of modest size, not a representative sample of large repositories.
 
 The agents ran in isolated disposable directories using macOS sandbox-exec. Preflight checked blocked networking and denied reading or writing sentinel files outside the checkout. The denylist-based macOS profile and the local test environment are not equivalent to a hardened virtual machine. The shell received a restricted environment and no OpenRouter key. Raw prompts, responses, source patches and credentials are not included in the published evidence. API response time is not task wall time.
 
