@@ -129,7 +129,7 @@ function tokenPressure(session: SessionSummary): number | undefined {
 }
 
 function hasCompleteCategories(session: SessionSummary): boolean {
-  return session.categoryMetricsComplete !== false;
+  return session.categoryMetricsComplete === true;
 }
 
 function categoryTotal(session: SessionSummary): number | undefined {
@@ -243,6 +243,14 @@ function cacheShift(baseline: SessionSummary[], treatment: SessionSummary[], bas
  * complete category total is used, which keeps every provider eligible for a
  * matched 3+3 validation without estimating unavailable counters.
  */
+function hasStrictComparableIdentity(): boolean {
+  // SessionSummary does not yet record exact task identity, model, CLI version,
+  // reasoning configuration, or independent quality pairing. Until schema
+  // evidence exists for all of these, no A/B reduction, percentage, or cost
+  // may be inferred from these sessions.
+  return false;
+}
+
 export function treatmentComparisons(summaries: SessionSummary[]): TreatmentComparison[] {
   const treatments = new Map<string, SessionSummary[]>();
   for (const session of summaries) {
@@ -276,6 +284,11 @@ export function treatmentComparisons(summaries: SessionSummary[]): TreatmentComp
     const baselineTotalsWithSource = baseline.map(completeTotal);
     if (baselineTotalsWithSource.some((total) => total === undefined)) {
       return [stateComparison(provider, taskKind, optimizationProfile, "limited", "provider total missing or unverified; category total unavailable", baseline, treatment)];
+    }
+    if (!hasStrictComparableIdentity()) {
+      const treatmentSources = new Set(treatmentTotalsWithSource.map((total) => total!.source));
+      const treatmentSource = treatmentSources.size === 1 ? [...treatmentSources][0] : "none";
+      return [stateComparison(provider, taskKind, optimizationProfile, "incomparable", "exact task, model, CLI version and reasoning configuration are not recorded", baseline, treatment, treatmentSource)];
     }
     const sources = new Set([...baselineTotalsWithSource, ...treatmentTotalsWithSource].map((total) => total!.source));
     if (sources.size !== 1) {
@@ -350,9 +363,9 @@ export function treatmentComparisons(summaries: SessionSummary[]): TreatmentComp
       // Token comparisons remain visible as observed cache-aware measurements.
       // Formal quality evidence gates financial/economy claims, not the raw
       // percentage the provider skill exists to report.
-      baselineExpectedTreatmentTokens,
+      baselineExpectedTreatmentTokens: emitsEconomy ? baselineExpectedTreatmentTokens : undefined,
       treatmentRecordedTokens,
-      estimatedTokensAvoided: isCacheShift ? undefined : estimatedTokensAvoided,
+      estimatedTokensAvoided: emitsEconomy ? estimatedTokensAvoided : undefined,
       tokenReductionPercent: isCacheShift ? undefined : tokenReductionPercent,
       tokenPressureDeltaPercent: isCacheShift || baselineMedianTokenPressure === undefined || treatmentMedianTokenPressure === undefined
         ? undefined
@@ -561,17 +574,15 @@ export function reportComparisonSummaryMarkdown(report: Report): string {
 }
 
 function cachePercent(session: SessionSummary): number | undefined {
-  if (session.provider === "kimi") return undefined;
+  // Only codex-exec-json-usage-v1 with provider codex may report a cache percentage.
+  if (session.provider !== "codex" || session.usageSource !== "codex-exec-json-usage-v1") return undefined;
   const valid = (value: number | undefined): value is number => value !== undefined && Number.isSafeInteger(value) && value >= 0;
   if (session.usageSourceCount !== 1 || !session.cacheReadComplete || !valid(session.inputCached)) return undefined;
-  const nativeCodexInput = session.provider === "codex" && (
-    session.usageSource === "codex-otlp-metrics-v2" || session.usageSource === "codex-exec-json-usage-v1"
-  );
   let input: number | undefined;
-  if (session.inputNewComplete && valid(session.inputNew) && (nativeCodexInput || (session.cacheCreatedComplete && valid(session.cacheCreated)))) {
-    input = session.inputNew + session.inputCached + (nativeCodexInput ? 0 : session.cacheCreated!);
+  if (session.inputNewComplete && valid(session.inputNew)) {
+    input = session.inputNew + session.inputCached;
   }
-  if ((session.provider === "codex" || session.provider === "grok") && session.reportedInputComplete && session.reportedTotalIncludesCachedInput
+  if (session.reportedInputComplete && session.reportedTotalIncludesCachedInput
     && valid(session.reportedTotal) && valid(session.output)) {
     const verifiedInput = session.reportedTotal - session.output;
     if (input !== undefined && input !== verifiedInput) return undefined;

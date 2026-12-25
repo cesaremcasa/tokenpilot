@@ -140,7 +140,9 @@ describe("Codex non-interactive token total", () => {
     expect(receiver.args).toContain("otel.log_user_prompt=false");
     const response = await fetch(receiver.endpoint, { method: "POST", headers: { ...receiver.headers, "content-type": "application/json" }, body: JSON.stringify(payload) });
     expect(response.status).toBe(200);
-    expect(database.aggregateSince(new Date(Date.now() - 60_000).toISOString())[0]).toMatchObject({ provider: "codex", inputNew: 60, inputCached: 40, cacheCreated: 5, output: 15, reasoning: 10, reportedTotal: 125 });
+    expect(database.aggregateSince(new Date(Date.now() - 60_000).toISOString())[0]).toMatchObject({ provider: "codex", inputNew: null, inputCached: null, output: null, reasoning: null, reportedTotal: null });
+    const summary = database.sessionSummariesSince(new Date(Date.now() - 60_000).toISOString())[0];
+    expect(summary).toMatchObject({ inputNew: 60, inputCached: 40, cacheCreated: 5, output: 15, reasoning: 10, reportedTotal: 125, categoryMetricsComplete: false, reportedTotalIncludesCachedInput: false });
     const rejected = await fetch(receiver.endpoint, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
     expect(rejected.status).toBe(404);
     await receiver.close();
@@ -149,3 +151,248 @@ describe("Codex non-interactive token total", () => {
     cleanup(paths);
   });
 });
+
+
+  it("does not report input categories when cached input is absent from OTLP", () => {
+    const partial = structuredClone(payload);
+    partial.resourceMetrics[0].scopeMetrics[0].metrics[0].histogram.dataPoints = partial.resourceMetrics[0].scopeMetrics[0].metrics[0].histogram.dataPoints.filter((point) => point.attributes[0].value.stringValue !== "cached_input");
+    const parsed = parseCodexOtlpMetrics(partial);
+    expect(parsed).toBeDefined();
+    expect(parsed?.inputNew).toBeUndefined();
+    expect(parsed?.inputCached).toBeUndefined();
+  });
+
+  it("keeps partial OTLP payloads incomplete through the local receiver", async () => {
+    const paths = temporaryPaths();
+    const database = new TelemetryDatabase(paths);
+    const now = new Date().toISOString();
+    database.createRun({ id: "codex-partial-run", provider: "codex", mode: "observe", startedAt: now, endedAt: now, collectionState: "pending", taskKind: "unknown", outcome: "unknown" });
+    const receiver = await startCodexMetricsReceiver(database, "codex-partial-run");
+    try {
+      const first = structuredClone(payload);
+      first.resourceMetrics[0].scopeMetrics[0].metrics[0].histogram.dataPoints = first.resourceMetrics[0].scopeMetrics[0].metrics[0].histogram.dataPoints.filter((point) => ["input", "output"].includes(point.attributes[0].value.stringValue));
+      const second = structuredClone(payload);
+      second.resourceMetrics[0].scopeMetrics[0].metrics[0].histogram.dataPoints = second.resourceMetrics[0].scopeMetrics[0].metrics[0].histogram.dataPoints.filter((point) => ["cached_input", "cache_write_input"].includes(point.attributes[0].value.stringValue));
+      for (const body of [first, second]) {
+        const response = await fetch(receiver.endpoint, { method: "POST", headers: { ...receiver.headers, "content-type": "application/json" }, body: JSON.stringify(body) });
+        expect(response.status).toBe(200);
+      }
+      const summary = database.sessionSummariesSince(new Date(Date.now() - 60_000).toISOString())[0];
+      expect(summary.categoryMetricsComplete).toBe(false);
+      expect(summary.inputNewComplete).toBe(false);
+      expect(summary.cacheReadComplete).toBe(false);
+      expect(summary.cacheCreatedComplete).toBe(false);
+      expect(summary.reportedTotal).toBeUndefined();
+      expect(summary.reportedTotalIncludesCachedInput).toBe(false);
+      expect(summary.pricingCompatible).toBe(false);
+    } finally {
+      await receiver.close();
+      database.close();
+      cleanup(paths);
+    }
+  });
+
+  it("keeps a single OTLP payload unverified because codex-otlp-metrics-v1 historically omitted exports", async () => {
+    const paths = temporaryPaths();
+    const database = new TelemetryDatabase(paths);
+    const now = new Date().toISOString();
+    database.createRun({ id: "codex-complete-run", provider: "codex", mode: "observe", startedAt: now, endedAt: now, collectionState: "pending", taskKind: "unknown", outcome: "unknown" });
+    const receiver = await startCodexMetricsReceiver(database, "codex-complete-run");
+    try {
+      const response = await fetch(receiver.endpoint, { method: "POST", headers: { ...receiver.headers, "content-type": "application/json" }, body: JSON.stringify(payload) });
+      expect(response.status).toBe(200);
+      const summary = database.sessionSummariesSince(new Date(Date.now() - 60_000).toISOString())[0];
+      expect(summary.categoryMetricsComplete).toBe(false);
+      expect(summary.reportedTotal).toBe(125);
+      expect(summary.reportedTotalIncludesCachedInput).toBe(false);
+    } finally {
+      await receiver.close();
+      database.close();
+      cleanup(paths);
+    }
+  });
+
+  it("does not mark a reported total cache-inclusive when another row lacks a total", () => {
+    const paths = temporaryPaths();
+    const database = new TelemetryDatabase(paths);
+    const now = new Date().toISOString();
+    database.createRun({ id: "codex-mixed-run", provider: "codex", mode: "observe", startedAt: now, endedAt: now, collectionState: "pending", taskKind: "unknown", outcome: "unknown" });
+    database.addUsage({ runId: "codex-mixed-run", observedAt: now, source: "codex-otlp-metrics-v1", inputNew: 60, inputCached: 40, cacheCreated: 5, output: 15, reportedTotal: 125, reportedTotalIncludesCachedInput: true });
+    database.addUsage({ runId: "codex-mixed-run", observedAt: now, source: "codex-otlp-metrics-v1", output: 5 });
+    const summary = database.sessionSummariesSince(new Date(Date.now() - 60_000).toISOString())[0];
+    expect(summary.reportedTotalIncludesCachedInput).toBe(false);
+    database.close();
+    cleanup(paths);
+  });
+
+  it("does not mark category metrics complete across multiple usage sources", () => {
+    const paths = temporaryPaths();
+    const database = new TelemetryDatabase(paths);
+    const now = new Date().toISOString();
+    database.createRun({ id: "codex-multi-source-run", provider: "codex", mode: "observe", startedAt: now, endedAt: now, collectionState: "pending", taskKind: "unknown", outcome: "unknown" });
+    database.addUsage({ runId: "codex-multi-source-run", observedAt: now, source: "codex-otlp-metrics-v1", inputNew: 60, inputCached: 40, cacheCreated: 5, output: 15, reportedTotal: 125, reportedTotalIncludesCachedInput: true });
+    database.addUsage({ runId: "codex-multi-source-run", observedAt: now, source: "codex-exec-json-usage-v1", inputNew: 10, inputCached: 5, cacheCreated: 1, output: 2, reportedTotal: 17, reportedTotalIncludesCachedInput: true });
+    const summary = database.sessionSummariesSince(new Date(Date.now() - 60_000).toISOString())[0];
+    expect(summary.categoryMetricsComplete).toBe(false);
+    expect(summary.reportedTotalIncludesCachedInput).toBe(false);
+    database.close();
+    cleanup(paths);
+  });
+
+
+  it("keeps cumulative OTLP exports incomplete across full, input-only, and full sequences", async () => {
+    const paths = temporaryPaths();
+    const database = new TelemetryDatabase(paths);
+    const now = new Date().toISOString();
+    database.createRun({ id: "codex-cumulative-run", provider: "codex", mode: "observe", startedAt: now, endedAt: now, collectionState: "pending", taskKind: "unknown", outcome: "unknown" });
+    const receiver = await startCodexMetricsReceiver(database, "codex-cumulative-run");
+    try {
+      const cumulative = (points: Array<[string, number]>) => {
+        const body = structuredClone(payload);
+        const histogram = body.resourceMetrics[0].scopeMetrics[0].metrics[0].histogram;
+        histogram.aggregationTemporality = 2;
+        histogram.dataPoints = points.map(([type, sum]) => ({
+          attributes: [{ key: "token_type", value: { stringValue: type } }],
+          sum
+        }));
+        return body;
+      };
+      const send = async (body: unknown) => {
+        const response = await fetch(receiver.endpoint, { method: "POST", headers: { ...receiver.headers, "content-type": "application/json" }, body: JSON.stringify(body) });
+        expect(response.status).toBe(200);
+      };
+      await send(cumulative([["input", 100], ["cached_input", 40], ["output", 15], ["cache_write_input", 0]]));
+      await send(cumulative([["input", 150]]));
+      await send(cumulative([["input", 200], ["cached_input", 80], ["output", 30], ["cache_write_input", 0]]));
+      const summary = database.sessionSummariesSince(new Date(Date.now() - 60_000).toISOString())[0];
+      expect(summary.categoryMetricsComplete).toBe(false);
+      expect(summary.reportedTotal).toBeUndefined();
+      expect(summary.reportedTotalIncludesCachedInput).toBe(false);
+      expect(summary.pricingCompatible).toBe(false);
+    } finally {
+      await receiver.close();
+      database.close();
+      cleanup(paths);
+    }
+  });
+
+  it("marks partial cached-only, invalid cache>input, and malformed authenticated OTLP payloads incomplete", async () => {
+    const paths = temporaryPaths();
+    const database = new TelemetryDatabase(paths);
+    const now = new Date().toISOString();
+    database.createRun({ id: "codex-incomplete-run", provider: "codex", mode: "observe", startedAt: now, endedAt: now, collectionState: "pending", taskKind: "unknown", outcome: "unknown" });
+    const receiver = await startCodexMetricsReceiver(database, "codex-incomplete-run");
+    try {
+      const cachedOnly = structuredClone(payload);
+      cachedOnly.resourceMetrics[0].scopeMetrics[0].metrics[0].histogram.dataPoints = cachedOnly.resourceMetrics[0].scopeMetrics[0].metrics[0].histogram.dataPoints.filter((point) => point.attributes[0].value.stringValue === "cached_input");
+      const invalidCache = structuredClone(payload);
+      invalidCache.resourceMetrics[0].scopeMetrics[0].metrics[0].histogram.dataPoints = invalidCache.resourceMetrics[0].scopeMetrics[0].metrics[0].histogram.dataPoints.filter((point) => ["input", "cached_input"].includes(point.attributes[0].value.stringValue));
+      for (const point of invalidCache.resourceMetrics[0].scopeMetrics[0].metrics[0].histogram.dataPoints) {
+        if (point.attributes[0].value.stringValue === "input") point.sum = 10;
+        if (point.attributes[0].value.stringValue === "cached_input") point.sum = 40;
+      }
+      const send = async (body: string) => {
+        const response = await fetch(receiver.endpoint, { method: "POST", headers: { ...receiver.headers, "content-type": "application/json" }, body });
+        return response.status;
+      };
+      expect(await send(JSON.stringify(cachedOnly))).toBe(200);
+      expect(await send(JSON.stringify(invalidCache))).toBe(200);
+      expect(await send("{")).toBe(400);
+      const summary = database.sessionSummariesSince(new Date(Date.now() - 60_000).toISOString())[0];
+      expect(summary.categoryMetricsComplete).toBe(false);
+      expect(summary.reportedTotal).toBeUndefined();
+      expect(summary.reportedTotalIncludesCachedInput).toBe(false);
+      expect(summary.pricingCompatible).toBe(false);
+    } finally {
+      await receiver.close();
+      database.close();
+      cleanup(paths);
+    }
+  });
+
+  it("does not report usage when only an incomplete marker is stored", () => {
+    const paths = temporaryPaths();
+    const database = new TelemetryDatabase(paths);
+    const now = new Date().toISOString();
+    database.createRun({ id: "codex-marker-only-run", provider: "codex", mode: "observe", startedAt: now, endedAt: now, collectionState: "pending", taskKind: "unknown", outcome: "unknown" });
+    database.addUsage({ runId: "codex-marker-only-run", observedAt: now, source: "codex-otlp-metrics-v1" });
+    const summary = database.sessionSummariesSince(new Date(Date.now() - 60_000).toISOString())[0];
+    expect(database.hasUsage("codex-marker-only-run")).toBe(false);
+    expect(summary.categoryMetricsComplete).toBe(false);
+    expect(summary.reportedTotal).toBeUndefined();
+    const coverage = database.measurementCoverageSince(new Date(Date.now() - 60_000).toISOString());
+    expect(coverage).toHaveLength(1);
+    expect(coverage[0]).toMatchObject({ provider: "codex", measuredSessions: 0, unavailableSessions: 1 });
+    const auditable = database.auditableSessionsSince(new Date(Date.now() - 60_000).toISOString());
+    expect(auditable).toHaveLength(1);
+    expect(auditable[0].measurement).toBe("unavailable");
+    database.close();
+    cleanup(paths);
+  });
+
+
+  it("rejects a payload mixing delta and cumulative metrics with overlapping token types", async () => {
+    const paths = temporaryPaths();
+    const database = new TelemetryDatabase(paths);
+    const now = new Date().toISOString();
+    database.createRun({ id: "codex-mixed-temporality-run", provider: "codex", mode: "observe", startedAt: now, endedAt: now, collectionState: "pending", taskKind: "unknown", outcome: "unknown" });
+    const receiver = await startCodexMetricsReceiver(database, "codex-mixed-temporality-run");
+    try {
+      const delta = structuredClone(payload);
+      const cumulative = structuredClone(payload);
+      cumulative.resourceMetrics[0].scopeMetrics[0].metrics[0].histogram.aggregationTemporality = 2;
+      const mixed = structuredClone(payload);
+      mixed.resourceMetrics[0].scopeMetrics[0].metrics = [
+        delta.resourceMetrics[0].scopeMetrics[0].metrics[0],
+        cumulative.resourceMetrics[0].scopeMetrics[0].metrics[0]
+      ];
+      const response = await fetch(receiver.endpoint, { method: "POST", headers: { ...receiver.headers, "content-type": "application/json" }, body: JSON.stringify(mixed) });
+      expect(response.status).toBe(200);
+      const summary = database.sessionSummariesSince(new Date(Date.now() - 60_000).toISOString())[0];
+      expect(summary.categoryMetricsComplete).toBe(false);
+      expect(summary.reportedTotal).toBeUndefined();
+      expect(summary.reportedTotalIncludesCachedInput).toBe(false);
+      expect(summary.pricingCompatible).toBe(false);
+      // No double count: the overlapping input/cached/output/cachewrite values
+      // must not be summed into a reported total.
+      expect(summary.inputNew).toBeUndefined();
+      expect(summary.inputCached).toBeUndefined();
+      expect(summary.cacheCreated).toBeUndefined();
+      expect(summary.output).toBeUndefined();
+    } finally {
+      await receiver.close();
+      database.close();
+      cleanup(paths);
+    }
+  });
+
+  it("rejects any mixture of delta and cumulative temporalities even when token types are disjoint", async () => {
+    const paths = temporaryPaths();
+    const database = new TelemetryDatabase(paths);
+    const now = new Date().toISOString();
+    database.createRun({ id: "codex-disjoint-temporality-run", provider: "codex", mode: "observe", startedAt: now, endedAt: now, collectionState: "pending", taskKind: "unknown", outcome: "unknown" });
+    const receiver = await startCodexMetricsReceiver(database, "codex-disjoint-temporality-run");
+    try {
+      const delta = structuredClone(payload);
+      delta.resourceMetrics[0].scopeMetrics[0].metrics[0].histogram.dataPoints = delta.resourceMetrics[0].scopeMetrics[0].metrics[0].histogram.dataPoints.filter((point) => ["input", "output"].includes(point.attributes[0].value.stringValue));
+      const cumulative = structuredClone(payload);
+      cumulative.resourceMetrics[0].scopeMetrics[0].metrics[0].histogram.aggregationTemporality = 2;
+      cumulative.resourceMetrics[0].scopeMetrics[0].metrics[0].histogram.dataPoints = cumulative.resourceMetrics[0].scopeMetrics[0].metrics[0].histogram.dataPoints.filter((point) => ["cached_input", "cache_write_input"].includes(point.attributes[0].value.stringValue));
+      const mixed = structuredClone(payload);
+      mixed.resourceMetrics[0].scopeMetrics[0].metrics = [
+        delta.resourceMetrics[0].scopeMetrics[0].metrics[0],
+        cumulative.resourceMetrics[0].scopeMetrics[0].metrics[0]
+      ];
+      const response = await fetch(receiver.endpoint, { method: "POST", headers: { ...receiver.headers, "content-type": "application/json" }, body: JSON.stringify(mixed) });
+      expect(response.status).toBe(200);
+      const summary = database.sessionSummariesSince(new Date(Date.now() - 60_000).toISOString())[0];
+      expect(summary.categoryMetricsComplete).toBe(false);
+      expect(summary.reportedTotal).toBeUndefined();
+      expect(summary.reportedTotalIncludesCachedInput).toBe(false);
+      expect(summary.pricingCompatible).toBe(false);
+    } finally {
+      await receiver.close();
+      database.close();
+      cleanup(paths);
+    }
+  });

@@ -7,7 +7,7 @@ import { assertSafeStateFile, ensurePrivateDirectory, type TokenPilotPaths } fro
 
 export const DEFAULT_CONFIG: TokenPilotConfig = {
   version: 2,
-  defaultMode: "reduce",
+  defaultMode: "observe",
   pricingProfiles: [],
   activePricing: {}
 };
