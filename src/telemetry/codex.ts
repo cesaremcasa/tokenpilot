@@ -424,7 +424,8 @@ export class CodexExecJsonUsageParser {
     if (cached === undefined) {
       this.cachedInputComplete = false;
     } else if (cached === null || cached > input) {
-      this.cachedInputComplete = false;
+      this.inputTotalsComplete = false;
+      return;
     } else {
       if (this.completedTurns > 1 && cached < this.cachedInput) {
         this.inputTotalsComplete = false;
