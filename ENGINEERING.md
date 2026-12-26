@@ -257,7 +257,7 @@ Batch three functions | 3/8 | 31.14% | 34.75%
 Reuse repeated file reads | 2/8 | 32.02% | 14.55%
 Lower reasoning effort | 3/8 | 3.83% | 6.53%
 
-These percentages cover only matched pairs. Only Claude Haiku 5.5 and Sonnet 5.5 qualified in the first series. The [coding report](docs/evidence/2026-12-12/coding/README.md) separates the DeepSeek and Qwen follow-up, unverified usage, failures and [per-model measurements](docs/evidence/2026-12-12/coding/AUDIT.md). These small samples do not establish equivalent quality on other projects.
+These percentages cover only matched pairs. Only Claude Haiku 5.5 and Sonnet 5.5 qualified in the first series. The selected double-pass subset and strategy changed reasoning. The DeepSeek/Qwen follow-up requested none for both arms in the first four strategies, and low versus none for the effort strategy. The [coding report](docs/evidence/2026-12-12/coding/README.md) separates the DeepSeek and Qwen follow-up, unverified usage, failures and [per-model measurements](docs/evidence/2026-12-12/coding/AUDIT.md). These small samples do not establish equivalent quality on other projects.
 
 ![Coding strategies, tokens and cost reductions for eligible pairs](docs/assets/coding-strategies.svg)
 

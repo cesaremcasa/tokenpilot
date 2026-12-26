@@ -21,6 +21,6 @@ We repeated both models and both tasks with an ASCII transport wrapper in both a
 | Open Library | Haiku | fail → fail | 7 | −24,820 | −$0.0028144 |
 | Open Library | Gemini | fail → fail | 5 | −13,848 | +$0.02420265 |
 
-Changes are candidate minus baseline and include input and output. These are single pairs, with no independent repetition or confidence interval. No row combines an active treatment with passes on both sides. The Open Library Gemini used fewer tokens but cost more. The intervention remains disabled in the installed CLI.
+Changes are candidate minus baseline and include input and output. These are single pairs, with no independent repetition or confidence interval. No row combines an active treatment with passes on both sides. The Open Library Gemini used fewer tokens but cost more. The retention script requested low reasoning effort in both arms; these tests cannot establish general reasoning quality. The intervention remains disabled in the installed CLI.
 
 [Original calls and exclusions](original.json) · [Wrapped calls and exclusions](wrapped.json) · [Original runner](../../../../scripts/transfer/retention_agent.py) · [Wrapped runner](../../../../scripts/transfer/utf_retention.py)

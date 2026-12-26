@@ -1,6 +1,6 @@
 # Real measured results — October 6, 2026
 
-Real Codex 0.160.1 runs compared the same maintenance task with and without TokenPilot. Both arms passed focused tests, typecheck, build, independent behavior checks and file-scope checks. These percentages measure total input plus output, including cached input and remote compaction; they are not cache-hit percentages.
+Real Codex 0.160.1 runs compared the same maintenance task with and without TokenPilot. Both arms passed focused tests, typecheck, build, independent behavior checks and file-scope checks. These percentages measure total input plus output, including cached input and remote compaction; they are not cache-hit percentages. The treatment requested low reasoning; effective baseline reasoning is unverified. There is one pair per model, and prompt revisions differ across runs.
 
 | Model | Measured reduction | Reached 42% |
 | --- | ---: | :---: |

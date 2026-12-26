@@ -21,6 +21,8 @@ Requests 2.32.5 | 3 | 64,457 | 62,951 | 2.34% | 8,393 → 7,783 | 9 → 6
 
 Token totals include cached input. The reduction is 100 × (observe − balanced) / observe using sums within a task. We also report new input plus output separately to show how much cache volume affects the result. Neither metric is a price. The sessions used native OpenAI Codex 0.177.3 with GPT-6.3 Astra. No OpenRouter charges or dollar savings are attributed to them.
 
+**Methodology disclosure:** the candidate (codex-balanced-v18) requested low reasoning effort. The baseline's effective reasoning effort is not established by the evidence, so the two arms should not be read as using the same reasoning setting. These results do not show that savings came from deduplication.
+
 ## Tasks and quality
 
 We also ran the independent tests against untouched checkouts. All 18 failed on unmodified Click. On unmodified Requests, five failed and nine passed. Some cases intentionally protect existing behavior.
