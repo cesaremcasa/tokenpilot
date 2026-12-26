@@ -265,10 +265,11 @@ export class TelemetryDatabase {
   }
 
   aggregateSince(since: string): AggregateRow[] {
-    // Temporary completeness hold: reported totals stay NULL unless every session is verified
-    // complete (codex-exec-json-usage-v1 + provider codex).
+    // Completeness hold: source labels alone cannot establish that every session
+    // sample was captured, so aggregate numeric fields stay NULL for now. Counts
+    // and raw rows remain visible.
     const reportedTotal = this.hasReportedTotalColumn
-      ? "CASE WHEN r.provider = 'codex' AND SUM(CASE WHEN u.has_reported_total = 1 AND u.has_verified_source = 1 THEN 1 ELSE 0 END) = COUNT(*) THEN SUM(u.reported_total) END"
+      ? "NULL"
       : "NULL";
     return this.db.prepare(`
       WITH usage AS (
@@ -281,9 +282,9 @@ export class TelemetryDatabase {
           MIN(CASE WHEN output IS NOT NULL THEN 1 ELSE 0 END) AS has_output,
           MIN(CASE WHEN reasoning IS NOT NULL THEN 1 ELSE 0 END) AS has_reasoning,
           MIN(CASE WHEN model_calls IS NOT NULL THEN 1 ELSE 0 END) AS has_model_calls,
-          -- Temporary completeness hold: only codex-exec-json-usage-v1 with provider codex is verified complete.
-          -- Other adapters remain unverified until durable completeness proof is established.
-          CASE WHEN COUNT(DISTINCT source) = 1 AND MIN(source) = 'codex-exec-json-usage-v1' THEN 1 ELSE 0 END AS has_verified_source${this.hasReportedTotalColumn ? ", MIN(CASE WHEN reported_total IS NOT NULL THEN 1 ELSE 0 END) AS has_reported_total, SUM(reported_total) AS reported_total" : ""}
+          -- Completeness hold: every adapter and source is unverified until durable
+          -- completeness proof is established.
+          0 AS has_verified_source${this.hasReportedTotalColumn ? ", MIN(CASE WHEN reported_total IS NOT NULL THEN 1 ELSE 0 END) AS has_reported_total, SUM(reported_total) AS reported_total" : ""}
         FROM usage_records GROUP BY run_id
       ), events AS (
         SELECT run_id,
@@ -297,14 +298,14 @@ export class TelemetryDatabase {
         SUM(CASE WHEN r.outcome = 'rework' THEN 1 ELSE 0 END) AS rework,
         SUM(CASE WHEN r.outcome = 'abandoned' THEN 1 ELSE 0 END) AS abandoned,
         SUM(CASE WHEN r.ended_at IS NULL THEN 0 ELSE MAX(0, strftime('%s', r.ended_at) - strftime('%s', r.started_at)) END) AS durationSeconds,
-        -- Temporary completeness hold: aggregate numeric fields stay NULL unless every session is
-        -- verified complete (codex-exec-json-usage-v1 + provider codex). Counts remain visible.
-        CASE WHEN r.provider = 'codex' AND SUM(CASE WHEN u.has_input_new = 1 AND u.has_verified_source = 1 THEN 1 ELSE 0 END) = COUNT(*) THEN SUM(u.input_new) END AS inputNew,
-        CASE WHEN r.provider = 'codex' AND SUM(CASE WHEN u.has_input_cached = 1 AND u.has_verified_source = 1 THEN 1 ELSE 0 END) = COUNT(*) THEN SUM(u.input_cached) END AS inputCached,
-        CASE WHEN r.provider = 'codex' AND SUM(CASE WHEN u.has_cache_created = 1 AND u.has_verified_source = 1 THEN 1 ELSE 0 END) = COUNT(*) THEN SUM(u.cache_created) END AS cacheCreated,
-        CASE WHEN r.provider = 'codex' AND SUM(CASE WHEN u.has_output = 1 AND u.has_verified_source = 1 THEN 1 ELSE 0 END) = COUNT(*) THEN SUM(u.output) END AS output,
-        CASE WHEN r.provider = 'codex' AND SUM(CASE WHEN u.has_reasoning = 1 AND u.has_verified_source = 1 THEN 1 ELSE 0 END) = COUNT(*) THEN SUM(u.reasoning) END AS reasoning,
-        CASE WHEN r.provider = 'codex' AND SUM(CASE WHEN u.has_model_calls = 1 AND u.has_verified_source = 1 THEN 1 ELSE 0 END) = COUNT(*) THEN SUM(u.model_calls) END AS modelCalls,
+        -- Completeness hold: aggregate numeric fields stay NULL for now because no
+        -- source label can establish session-wide capture. Counts remain visible.
+        NULL AS inputNew,
+        NULL AS inputCached,
+        NULL AS cacheCreated,
+        NULL AS output,
+        NULL AS reasoning,
+        NULL AS modelCalls,
         ${reportedTotal} AS reportedTotal,
         SUM(COALESCE(e.compactions, 0)) AS compactions, SUM(COALESCE(e.retries, 0)) AS retries
       FROM runs r LEFT JOIN usage u ON u.run_id = r.id LEFT JOIN events e ON e.run_id = r.id
@@ -369,13 +370,12 @@ export class TelemetryDatabase {
     }>;
     return rows.map((row) => {
       const measured = row.hasAnyCategory === 1 || row.hasAnyTotal === 1;
-      // Temporary completeness hold: only codex-exec-json-usage-v1 with provider codex is
-      // treated as verified complete. Other adapters remain unverified until durable
-      // completeness proof is established; their category/total claims stay suppressed.
-      const verifiedComplete = row.provider === "codex" && row.usageSource === "codex-exec-json-usage-v1" && row.sourceCount === 1;
-      const categoryComplete = verifiedComplete && row.hasInputNew === 1 && row.hasInputCached === 1 && row.hasCacheCreated === 1 && row.hasOutput === 1;
+      // Completeness hold: source labels cannot establish that all session samples were
+      // captured, so every provider and source is unverified. Raw observations remain
+      // visible; aggregate/total claims stay suppressed.
+      const categoryComplete = false;
       const categoryPresent = row.hasAnyCategory === 1;
-      const providerTotal = verifiedComplete && row.hasReportedTotal === 1 && row.reportedTotalIncludesCachedInput === 1;
+      const providerTotal = false;
       const storedReason = COLLECTION_UNAVAILABLE_REASONS.includes(row.collectionReason as CollectionUnavailableReason) ? row.collectionReason as CollectionUnavailableReason : undefined;
       const unavailableReason = measured ? undefined : row.collectionState === "pending" ? "collection-pending" : storedReason ?? "no-correlated-counters";
       const profile = this.storedPricingProfile(row.pricingProfile);
@@ -457,20 +457,23 @@ export class TelemetryDatabase {
       reportedTotalIncludesCachedInput: number;
     }>).map((row) => {
       const pricingProfile = this.storedPricingProfile(row.pricingProfile);
-      // Temporary completeness hold: only codex-exec-json-usage-v1 with provider codex is
-      // verified complete. Other adapters remain unverified until durable completeness proof
-      // is established; their category totals and cache-inclusive totals stay suppressed.
-      const verifiedComplete = row.provider === "codex" && row.usageSource === "codex-exec-json-usage-v1" && row.usageSourceCount === 1;
-      const categoriesPresent = verifiedComplete && row.inputNewComplete === 1 && row.cacheReadComplete === 1 && row.cacheCreatedComplete === 1 && row.outputComplete === 1;
+      // Completeness hold: source labels cannot establish that all session samples were
+      // captured, so every provider and source is unverified for now. Raw observations
+      // remain visible; aggregate/total completeness claims stay suppressed.
+      const verifiedComplete = false;
+      // Completeness hold: no session has durable completeness evidence yet, so
+      // per-counter completeness flags default to false and the basis is withheld.
+      // Raw numeric observations stay available only within this private API.
+      const categoriesPresent = false;
       const reasoningPresent = row.provider === "codex" || row.provider === "grok"
         || pricingProfile?.rates.reasoningUsdPerMillion === undefined || row.hasReasoning === 1;
       return {
         ...row,
-        cacheReadComplete: Boolean(row.cacheReadComplete),
-        inputNewComplete: Boolean(row.inputNewComplete),
-        cacheCreatedComplete: Boolean(row.cacheCreatedComplete),
-        outputComplete: Boolean(row.outputComplete),
-        reportedInputComplete: Boolean(row.reportedInputComplete),
+        cacheReadComplete: false,
+        inputNewComplete: false,
+        cacheCreatedComplete: false,
+        outputComplete: false,
+        reportedInputComplete: false,
         inputNew: row.hasInputNew === 1 ? row.inputNew : undefined,
         inputCached: row.hasInputCached === 1 ? row.inputCached : undefined,
         cacheCreated: row.hasCacheCreated === 1 ? row.cacheCreated : undefined,
@@ -481,7 +484,7 @@ export class TelemetryDatabase {
         reportedTotal: row.hasReportedTotal === 1 ? row.reportedTotal : undefined,
         reportedTotalIncludesCachedInput: verifiedComplete && row.hasReportedTotal === 1 && row.reportedInputComplete === 1 && row.reportedTotalIncludesCachedInput === 1,
         categoryMetricsComplete: categoriesPresent,
-        measurementBasis: categoriesPresent ? "token-pressure" : "provider-total",
+        measurementBasis: undefined,
         optimizationApplied: Boolean(row.optimizationApplied)
       };
     });

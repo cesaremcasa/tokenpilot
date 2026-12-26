@@ -53,6 +53,50 @@ function usesLegacyWalDatabase(databaseFile: string): boolean {
   }
 }
 
+const REPORTED_USAGE_NUMERIC_KEYS = [
+  "inputNew",
+  "inputCached",
+  "cacheCreated",
+  "output",
+  "reasoning",
+  "reportedTotal"
+] as const;
+
+/**
+ * Public session usage view. While session-wide completeness is unproven, the
+ * observed numeric properties are withheld so a consumer cannot treat raw
+ * observations as a complete session total. Only opaque identity and metadata
+ * remain public.
+ */
+function publicSessionSummary(session: SessionSummary): SessionSummary {
+  const { id, provider, mode, optimizationApplied, optimizationProfile, comparisonProfile, taskKind, outcome, durationSeconds, compactions, retries, startedAt, usageSourceCount, usageSource } = session;
+  const usageSourceNumber = usageSourceCount;
+  void REPORTED_USAGE_NUMERIC_KEYS;
+  return {
+    id,
+    ...(usageSourceNumber === undefined ? {} : { usageSourceCount: usageSourceNumber }),
+    ...(usageSource === undefined ? {} : { usageSource }),
+    cacheReadComplete: false,
+    inputNewComplete: false,
+    cacheCreatedComplete: false,
+    reportedInputComplete: false,
+    ...(startedAt === undefined ? {} : { startedAt }),
+    provider,
+    mode,
+    optimizationApplied,
+    ...(optimizationProfile === undefined ? {} : { optimizationProfile }),
+    ...(comparisonProfile === undefined ? {} : { comparisonProfile }),
+    taskKind,
+    outcome,
+    durationSeconds,
+    categoryMetricsComplete: false,
+    measurementBasis: undefined,
+    pricingCompatible: false,
+    compactions,
+    retries
+  };
+}
+
 function buildReportSince(paths: TokenPilotPaths, since: string): Report {
   if (!fs.existsSync(paths.databaseFile)) return emptyReport(since);
   if (!hasSafePrivateDirectory(paths, paths.dataDir)) throw new Error("TokenPilot telemetry directory is unsafe");
@@ -73,7 +117,7 @@ function buildReportSince(paths: TokenPilotPaths, since: string): Report {
       coverage: database.measurementCoverageSince(since),
       comparisons,
       sessions,
-      sessionUsage: summaries
+      sessionUsage: summaries.map(publicSessionSummary)
     };
   } finally {
     database.close();
@@ -573,16 +617,33 @@ export function reportComparisonSummaryMarkdown(report: Report): string {
   return providers.map((provider) => scoreboardBlock(provider, report)).join("\n");
 }
 
-function cachePercent(session: SessionSummary): number | undefined {
-  // Only codex-exec-json-usage-v1 with provider codex may report a cache percentage.
-  if (session.provider !== "codex" || session.usageSource !== "codex-exec-json-usage-v1") return undefined;
+/**
+ * Pure cache-reuse calculation retained for independent testing and future
+ * reuse. It must NOT be exposed to users until durable completeness proof
+ * exists for both the cached and total input counters (including
+ * codex-exec-json-usage-v1).
+ *
+ * Provider-specific arithmetic is restored from HEAD:
+ * - Claude and Grok reuse is cacheRead / (inputNew + cacheRead + cacheCreated)
+ *   so cacheCreation is excluded from reuse but remains in the input
+ *   denominator.
+ * - Native Codex (codex-otlp-metrics-v2 / codex-exec-json-usage-v1) reports
+ *   cacheCreated outside input, so it ignores cacheCreated entirely.
+ * - Provider-reported totals (codex/grok only) are cross-checked against the
+ *   category-derived input and rejected when present and contradictory.
+ */
+export function computeCachePercentFromCounters(session: SessionSummary): number | undefined {
+  if (session.provider === "kimi") return undefined;
   const valid = (value: number | undefined): value is number => value !== undefined && Number.isSafeInteger(value) && value >= 0;
   if (session.usageSourceCount !== 1 || !session.cacheReadComplete || !valid(session.inputCached)) return undefined;
+  const nativeCodexInput = session.provider === "codex" && (
+    session.usageSource === "codex-otlp-metrics-v2" || session.usageSource === "codex-exec-json-usage-v1"
+  );
   let input: number | undefined;
-  if (session.inputNewComplete && valid(session.inputNew)) {
-    input = session.inputNew + session.inputCached;
+  if (session.inputNewComplete && valid(session.inputNew) && (nativeCodexInput || (session.cacheCreatedComplete && valid(session.cacheCreated)))) {
+    input = session.inputNew + session.inputCached + (nativeCodexInput ? 0 : session.cacheCreated!);
   }
-  if (session.reportedInputComplete && session.reportedTotalIncludesCachedInput
+  if ((session.provider === "codex" || session.provider === "grok") && session.reportedInputComplete && session.reportedTotalIncludesCachedInput
     && valid(session.reportedTotal) && valid(session.output)) {
     const verifiedInput = session.reportedTotal - session.output;
     if (input !== undefined && input !== verifiedInput) return undefined;
@@ -590,6 +651,15 @@ function cachePercent(session: SessionSummary): number | undefined {
   }
   if (input === undefined || !Number.isSafeInteger(input) || input <= 0 || session.inputCached > input) return undefined;
   return session.inputCached / input * 100;
+}
+
+function cachePercent(_session: SessionSummary): number | undefined { void _session;
+  // Fail-closed: no session may expose a cache percentage until durable
+  // completeness proof exists. Labels such as usageSource, counters, or
+  // codex-exec-json-usage-v1 do not prove that every provider-side input and
+  // cache-read counter was captured without loss. Raw data and API shape are
+  // retained; only the derived percentage is withheld.
+  return undefined;
 }
 
 /** Session-only view; experiment history never substitutes for missing telemetry. */

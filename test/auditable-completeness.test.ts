@@ -79,8 +79,13 @@ describe("auditableSessionsSince and sessionSummariesSince consistency", () => {
       const summary = database.sessionSummariesSince(since)[0];
       const auditable = database.auditableSessionsSince(since)[0];
 
-      expect(summary.categoryMetricsComplete).toBe(true);
-      expect(auditable.totalSource).toBe("category total");
+      // Source label alone cannot prove completeness until durable completeness
+      // proof exists; the session must remain observed, not trusted as a total.
+      expect(summary.categoryMetricsComplete).toBe(false);
+      expect(auditable.totalSource).toBe("none");
+      expect(auditable.measurement).toBe("measured");
+      expect(auditable.measurementBasis).toBe("category-counters");
+      expect(summary.usageSource).toBe("codex-exec-json-usage-v1");
     } finally {
       database.close();
       cleanup(paths);
