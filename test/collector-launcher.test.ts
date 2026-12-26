@@ -464,7 +464,8 @@ exit 0
     const run = database.getPendingRuns();
     expect(run).toHaveLength(0);
     const aggregate = database.aggregateSince(new Date(Date.now() - 60_000).toISOString());
-    expect(aggregate[0]).toMatchObject({ provider: "codex", reportedTotal: 7675, inputNew: null, output: null });
+    expect(aggregate[0]).toMatchObject({ provider: "codex", reportedTotal: null, inputNew: null, output: null });
+    expect(database.sessionSummariesSince(new Date(Date.now() - 60_000).toISOString())[0]).toMatchObject({ reportedTotal: 7675 });
     database.close();
     const rawDatabase = fs.readFileSync(paths.databaseFile).toString("latin1");
     const markdown = reportMarkdown(buildReport(paths, 7));
@@ -506,24 +507,28 @@ exit 0
     const summary = database.sessionSummariesSince(new Date(0).toISOString())[0];
     const inheritedRun = fs.readFileSync(observedRun, "utf8").trim();
     expect(inheritedRun).toBe(summary.id);
-    expect(reportSummaryMarkdown(buildReport(paths, 7), inheritedRun)).toContain("Cache reuse: 40%");
+    expect(reportSummaryMarkdown(buildReport(paths, 7), inheritedRun)).toContain("Percentage unavailable");
+    const usageEntry = buildReport(paths, 7).sessionUsage?.find((entry) => entry.id === inheritedRun);
+    expect(usageEntry).toBeDefined();
+    expect(usageEntry?.inputCached).toBeUndefined();
+    expect(usageEntry?.inputNew).toBeUndefined();
     expect(summary).toMatchObject({
       inputNew: 60,
       inputCached: 40,
       output: 15,
       reportedTotal: 115,
-      reportedTotalIncludesCachedInput: true,
+      reportedTotalIncludesCachedInput: false,
       categoryMetricsComplete: false,
       hasCacheCreated: 0,
       hasReasoning: 0
     });
     expect(database.aggregateSince(new Date(0).toISOString())[0]).toMatchObject({
-      inputNew: 60,
-      inputCached: 40,
+      inputNew: null,
+      inputCached: null,
       cacheCreated: null,
-      output: 15,
+      output: null,
       reasoning: null,
-      reportedTotal: 115
+      reportedTotal: null
     });
     database.close();
 
@@ -642,7 +647,8 @@ exit 0
     expect(await withProviderPath(originalBin, () => runProvider("grok", ["--output-format", "json", "--single", "test"], paths))).toBe(0);
     const database = new TelemetryDatabase(paths);
     expect(database.getPendingRuns()).toHaveLength(0);
-    expect(database.aggregateSince(new Date(Date.now() - 60_000).toISOString())[0]).toMatchObject({ provider: "grok", inputNew: 12, inputCached: 34, output: 5, reasoning: 6, reportedTotal: 57 });
+    expect(database.aggregateSince(new Date(Date.now() - 60_000).toISOString())[0]).toMatchObject({ provider: "grok", inputNew: null, inputCached: null, output: null, reasoning: null, reportedTotal: null });
+    expect(database.sessionSummariesSince(new Date(Date.now() - 60_000).toISOString())[0]).toMatchObject({ provider: "grok", inputNew: 12, inputCached: 34, output: 5, reasoning: 6, reportedTotal: 57 });
     database.close();
     cleanup(paths);
   });
@@ -666,6 +672,9 @@ process.exit(response.ok ? 0 : 3);
     const database = new TelemetryDatabase(paths);
     expect(database.recentRunsSince(new Date(0).toISOString())[0]).toMatchObject({ provider: "grok", collectionState: "collected" });
     expect(database.aggregateSince(new Date(Date.now() - 60_000).toISOString())[0]).toMatchObject({
+      provider: "grok", inputNew: null, inputCached: null, cacheCreated: null, output: null, reasoning: null
+    });
+    expect(database.sessionSummariesSince(new Date(Date.now() - 60_000).toISOString())[0]).toMatchObject({
       provider: "grok", inputNew: 21, inputCached: 55, cacheCreated: 0, output: 8, reasoning: 13
     });
     database.close();

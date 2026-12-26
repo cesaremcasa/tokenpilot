@@ -49,9 +49,16 @@ describe("Claude metrics-only receiver", () => {
       body: JSON.stringify(payload)
     });
     expect(response.status).toBe(200);
-    expect(database.aggregateSince(new Date(Date.now() - 60_000).toISOString())[0]).toMatchObject({
-      provider: "claude", inputNew: 11, inputCached: 13, cacheCreated: 17, output: 19
+    const since = new Date(Date.now() - 60_000).toISOString();
+    const aggregate = database.aggregateSince(since)[0];
+    expect(aggregate).toMatchObject({
+      provider: "claude", inputNew: null, inputCached: null, cacheCreated: null, output: null
     });
+    expect(aggregate.inputNew).toBeNull();
+    expect(aggregate.output).toBeNull();
+    const raw = database.sessionSummariesSince(since).find((session) => session.id === "claude-run");
+    expect(raw).toMatchObject({ inputNew: 11, inputCached: 13, cacheCreated: 17, output: 19 });
+    expect(raw?.categoryMetricsComplete).toBe(false);
     const rejected = await fetch(receiver.endpoint, {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -81,7 +88,15 @@ describe("Claude metrics-only receiver", () => {
       const response = await fetch(receiver.endpoint, { method: "POST", headers: { ...receiver.headers, "content-type": "application/json" }, body: JSON.stringify(sample) });
       expect(response.status).toBe(200);
     }
-    expect(database.aggregateSince(new Date(Date.now() - 60_000).toISOString())[0]).toMatchObject({ inputNew: 29, inputCached: 31, cacheCreated: 37, output: 41 });
+    const since = new Date(Date.now() - 60_000).toISOString();
+    const aggregate = database.aggregateSince(since)[0];
+    expect(aggregate).toMatchObject({
+      provider: "claude", inputNew: null, inputCached: null, cacheCreated: null, output: null
+    });
+    expect(aggregate.inputNew).toBeNull();
+    const raw = database.sessionSummariesSince(since).find((session) => session.id === "claude-cumulative");
+    expect(raw).toMatchObject({ inputNew: 29, inputCached: 31, cacheCreated: 37, output: 41 });
+    expect(raw?.categoryMetricsComplete).toBe(false);
     await receiver.close();
     database.close();
     cleanup(paths);

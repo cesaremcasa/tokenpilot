@@ -125,42 +125,50 @@ describe("aggregate reporting", () => {
     expect(summary).not.toContain("preliminar");
   });
 
-  it("groups only aggregate numeric data by provider, mode, and task kind", () => {
+  it("groups only counts by provider, mode, and task kind while holding aggregate numeric totals null", () => {
     const paths = temporaryPaths();
     const database = new TelemetryDatabase(paths);
     const now = new Date().toISOString();
     database.createRun({ id: "run-1", provider: "codex", mode: "observe", startedAt: now, endedAt: now, exitCode: 0, optimizationApplied: false, collectionState: "pending", taskKind: "bugfix", outcome: "completed" });
     database.addUsage({ runId: "run-1", observedAt: now, source: "codex", inputNew: 10, inputCached: 100, output: 4, reportedTotal: 114 });
     database.addEvent({ runId: "run-1", observedAt: now, source: "codex", type: "retry", count: 1 });
+    const raw = database.sessionSummariesSince(new Date(Date.now() - 60_000).toISOString());
     database.close();
 
     const report = buildReport(paths, 7);
     expect(report.rows).toHaveLength(1);
-    expect(report.rows[0]).toMatchObject({ provider: "codex", optimizationApplied: false, taskKind: "bugfix", sessions: 1, inputNew: 10, inputCached: 100, reportedTotal: 114, retries: 1 });
+    expect(report.rows[0]).toMatchObject({ provider: "codex", optimizationApplied: false, taskKind: "bugfix", sessions: 1, inputNew: null, inputCached: null, cacheCreated: null, output: null, reasoning: null, modelCalls: null, reportedTotal: null, retries: 1 });
     expect(report.coverage).toEqual([{ provider: "codex", sessions: 1, measuredSessions: 1, unavailableSessions: 0 }]);
     expect(reportMarkdown(report)).toContain("codex");
+    expect(raw).toMatchObject([{ id: "run-1", inputNew: 10, inputCached: 100, output: 4, reportedTotal: 114 }]);
     cleanup(paths);
   });
 
-  it("recognizes the versioned Grok JSON source as a cache-inclusive provider total after migration", () => {
+  it("retains the versioned Grok JSON source as a cache-inclusive provider total while holding completeness claims false", () => {
     const paths = temporaryPaths();
     const database = new TelemetryDatabase(paths);
     const now = new Date().toISOString();
     database.createRun({ id: "grok-legacy", provider: "grok", mode: "observe", startedAt: now, endedAt: now, collectionState: "collected", taskKind: "benchmark", outcome: "completed" });
     database.addUsage({ runId: "grok-legacy", observedAt: now, source: "grok-cli-json-usage-v1", inputNew: 10, inputCached: 90, cacheCreated: 0, output: 0, reportedTotal: 100 });
-    expect(database.sessionSummariesSince(new Date(Date.now() - 60_000).toISOString())).toMatchObject([{ reportedTotal: 100, reportedTotalIncludesCachedInput: true }]);
+    const raw = database.sessionSummariesSince(new Date(Date.now() - 60_000).toISOString());
+    expect(raw).toMatchObject([{ reportedTotal: 100, reportedTotalIncludesCachedInput: false, categoryMetricsComplete: false, measurementBasis: undefined, cacheReadComplete: false, inputNewComplete: false, cacheCreatedComplete: false, outputComplete: false, reportedInputComplete: false }]);
+    const aggregate = database.aggregateSince(new Date(Date.now() - 60_000).toISOString());
+    expect(aggregate[0]).toMatchObject({ inputNew: null, inputCached: null, cacheCreated: null, output: null, reasoning: null, modelCalls: null, reportedTotal: null });
+    const audited = database.auditableSessionsSince(new Date(Date.now() - 60_000).toISOString());
+    expect(audited).toMatchObject([{ id: "grok-legacy", totalSource: "none", measurementBasis: "category-counters" }]);
     database.close();
     cleanup(paths);
   });
 
-  it("normalizes legacy Grok OTLP full input without rewriting stored history", () => {
+  it("normalizes legacy Grok OTLP full input without rewriting stored history while holding aggregate totals null", () => {
     const paths = temporaryPaths();
     const database = new TelemetryDatabase(paths);
     const now = new Date().toISOString();
     database.createRun({ id: "grok-otel-v1", provider: "grok", mode: "observe", startedAt: now, endedAt: now, collectionState: "collected", taskKind: "research", outcome: "completed" });
     database.addUsage({ runId: "grok-otel-v1", observedAt: now, source: "grok-otlp-metrics-v1", inputNew: 46, inputCached: 34, cacheCreated: 0, output: 5, reasoning: 6 });
-    expect(database.aggregateSince(new Date(Date.now() - 60_000).toISOString())[0]).toMatchObject({ inputNew: 12, inputCached: 34, output: 5, reasoning: 6 });
-    expect(database.sessionSummariesSince(new Date(Date.now() - 60_000).toISOString())[0]).toMatchObject({ inputNew: 12, inputCached: 34, output: 5, reasoning: 6 });
+    expect(database.aggregateSince(new Date(Date.now() - 60_000).toISOString())[0]).toMatchObject({ inputNew: null, inputCached: null, cacheCreated: null, output: null, reasoning: null, modelCalls: null, reportedTotal: null });
+    const raw = database.sessionSummariesSince(new Date(Date.now() - 60_000).toISOString());
+    expect(raw[0]).toMatchObject({ inputNew: 12, inputCached: 34, cacheCreated: 0, output: 5, reasoning: 6, categoryMetricsComplete: false, cacheReadComplete: false, inputNewComplete: false, cacheCreatedComplete: false, outputComplete: false, reportedInputComplete: false, measurementBasis: undefined });
     database.close();
     cleanup(paths);
   });
