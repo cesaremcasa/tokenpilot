@@ -200,6 +200,9 @@ function writeResponse(response: http.ServerResponse, status: number): void {
 export async function startCodexMetricsReceiver(database: TelemetryDatabase, runId: string): Promise<CodexMetricsReceiver> {
   const secret = randomBytes(32).toString("hex");
   const cumulativeSnapshot: CodexRawUsage = {};
+  let sawAcceptedDelta = false;
+  let sawAcceptedCumulative = false;
+  let mixedTemporalityDetected = false;
   const server = http.createServer((request, response) => {
     if (request.method !== "POST" || request.url !== "/v1/metrics" || request.headers["x-tokenpilot-metrics"] !== secret) {
       request.resume();
@@ -252,6 +255,18 @@ export async function startCodexMetricsReceiver(database: TelemetryDatabase, run
           writeResponse(response, 200);
           return;
         }
+        const hasDelta = Object.keys(samples.delta).length > 0;
+        const hasCumulative = Object.keys(samples.cumulative).length > 0;
+        if ((hasDelta && sawAcceptedCumulative) || (hasCumulative && sawAcceptedDelta) || mixedTemporalityDetected) {
+          // Reject delta and cumulative temporalities seen across separate HTTP
+          // requests as well as within one payload: the streams may overlap, so
+          // summing them could double count. Skip the conflicting sample,
+          // leave cumulativeSnapshot untouched, and keep the session incomplete.
+          mixedTemporalityDetected = true;
+          persistIncomplete();
+          writeResponse(response, 200);
+          return;
+        }
         const raw: CodexRawUsage = {};
         addRaw(raw, samples.delta);
         const snapshotCopy: CodexRawUsage = { ...cumulativeSnapshot };
@@ -260,6 +275,8 @@ export async function startCodexMetricsReceiver(database: TelemetryDatabase, run
         const observedAt = new Date().toISOString();
         database.addUsage(usage ? { runId, observedAt, source: SOURCE, ...usage } : { runId, observedAt, source: SOURCE });
         wrote = true;
+        if (hasDelta) sawAcceptedDelta = true;
+        if (hasCumulative) sawAcceptedCumulative = true;
         for (const key of Object.keys(snapshotCopy) as CodexTokenType[]) cumulativeSnapshot[key] = snapshotCopy[key];
         writeResponse(response, 200);
       } catch {

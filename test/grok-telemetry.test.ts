@@ -45,7 +45,11 @@ describe("Grok JSON usage telemetry", () => {
 
       const summaries = database.sessionSummariesSince("1970-01-01T00:00:00.000Z");
       expect(summaries.find((session) => session.id === "grok-partial")?.categoryMetricsComplete).toBe(false);
+      const partialSummary = summaries.find((session) => session.id === "grok-partial");
+      expect(partialSummary?.output).toBe(7);
+      expect(partialSummary?.inputNew).toBeUndefined();
       expect(treatmentComparisons(summaries)).toMatchObject([{ tokenResult: "limited", reason: expect.stringContaining("category total unavailable") }]);
+      expect(database.aggregateSince("1970-01-01T00:00:00.000Z").every((row) => row.inputNew === null && row.inputCached === null && row.cacheCreated === null && row.output === null && row.reasoning === null)).toBe(true);
     } finally {
       database.close();
       cleanup(paths);
@@ -80,9 +84,16 @@ describe("Grok JSON usage telemetry", () => {
       body: grokOtlpFixture({ input: 46, cache_read: 34, output: 5, reasoning: 6 })
     });
     expect(response.status).toBe(200);
-    expect(database.aggregateSince(new Date(Date.now() - 60_000).toISOString())[0]).toMatchObject({
-      provider: "grok", inputNew: 12, inputCached: 34, cacheCreated: 0, output: 5, reasoning: 6
+    const since = new Date(Date.now() - 60_000).toISOString();
+    const aggregate = database.aggregateSince(since)[0];
+    expect(aggregate).toMatchObject({
+      provider: "grok", inputNew: null, inputCached: null, cacheCreated: null, output: null, reasoning: null
     });
+    expect(aggregate.inputNew).toBeNull();
+    expect(aggregate.output).toBeNull();
+    const raw = database.sessionSummariesSince(since).find((session) => session.id === "grok-tty");
+    expect(raw).toMatchObject({ inputNew: 12, inputCached: 34, cacheCreated: 0, output: 5, reasoning: 6 });
+    expect(raw?.categoryMetricsComplete).toBe(false);
     const rejected = await fetch(receiver.endpoint, {
       method: "POST",
       headers: { "content-type": "application/x-protobuf" },
@@ -114,13 +125,25 @@ describe("Grok JSON usage telemetry", () => {
       });
       expect(response.status).toBe(200);
     }
-    expect(database.aggregateSince(new Date(Date.now() - 60_000).toISOString())[0]).toMatchObject({
+    const since = new Date(Date.now() - 60_000).toISOString();
+    const aggregate = database.aggregateSince(since)[0];
+    expect(aggregate).toMatchObject({
       provider: "grok",
+      inputNew: null,
+      inputCached: null,
+      output: null,
+      reasoning: null
+    });
+    expect(aggregate.inputNew).toBeNull();
+    expect(aggregate.inputCached).toBeNull();
+    const raw = database.sessionSummariesSince(since).find((session) => session.id === "grok-growing-context");
+    expect(raw).toMatchObject({
       inputNew: 66_000,
       inputCached: 42_000,
       output: 670,
       reasoning: 180
     });
+    expect(raw?.categoryMetricsComplete).toBe(false);
     await receiver.close();
     database.close();
     cleanup(paths);
