@@ -247,6 +247,7 @@ export async function startCodexMetricsReceiver(database: TelemetryDatabase, run
           return;
         }
         if (samples.mixedTemporality) {
+          mixedTemporalityDetected = true;
           // Reject any mixture of delta and cumulative temporalities: the
           // streams may overlap, so summing them would double count. Persist
           // an empty marker, leave cumulativeSnapshot untouched, and keep the

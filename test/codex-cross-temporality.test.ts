@@ -44,6 +44,17 @@ function cumulativePayload(points: Array<[string, number]>) {
   return body;
 }
 
+function mixedFirstPayload(deltaPoints: Array<[string, number]>, cumulativePoints: Array<[string, number]>) {
+  const deltaPart = deltaPayload(deltaPoints);
+  const cumulativePart = cumulativePayload(cumulativePoints);
+  const body = structuredClone(payload);
+  body.resourceMetrics[0].scopeMetrics[0].metrics = [
+    deltaPart.resourceMetrics[0].scopeMetrics[0].metrics[0],
+    cumulativePart.resourceMetrics[0].scopeMetrics[0].metrics[0]
+  ];
+  return body;
+}
+
 async function runSequence(id: string, bodies: unknown[]) {
   const paths = temporaryPaths();
   const database = new TelemetryDatabase(paths);
@@ -77,23 +88,76 @@ async function runSequence(id: string, bodies: unknown[]) {
   }
 }
 
-function inspectUsageRecords(results: { id: string; databaseFile: string; closeDatabase: () => void; cleanup: () => void }) {
+function inspectUsageRecords(results: {
+  id: string;
+  databaseFile: string;
+  closeDatabase: () => void;
+  cleanup: () => void;
+}, expectedNumeric: number, expectedMarkers: number) {
   let sqlite: DatabaseSync | undefined;
   try {
     sqlite = new DatabaseSync(results.databaseFile, { readOnly: true });
     const rows = sqlite
-      .prepare("SELECT input_new, input_cached, output FROM usage_records WHERE run_id = ?")
-      .all(results.id) as Array<{ input_new: number | null; input_cached: number | null; output: number | null }>;
+      .prepare(
+        "SELECT input_new, input_cached, cache_created, output, reasoning, model_calls, reported_total, source FROM usage_records WHERE run_id = ?"
+      )
+      .all(results.id) as Array<{
+        input_new: number | null;
+        input_cached: number | null;
+        cache_created: number | null;
+        output: number | null;
+        reasoning: number | null;
+        model_calls: number | null;
+        reported_total: number | null;
+        source: string | null;
+      }>;
 
-    expect(rows).toHaveLength(2);
-    const markerRow = rows.find(
-      (row) => row.input_new === null && row.input_cached === null && row.output === null
-    );
-    const numericRow = rows.find(
-      (row) => row.input_new !== null || row.input_cached !== null || row.output !== null
-    );
-    expect(markerRow).toBeDefined();
-    expect(numericRow).toBeDefined();
+    const numericColumns = [
+      "input_new",
+      "input_cached",
+      "cache_created",
+      "output",
+      "reasoning",
+      "model_calls",
+      "reported_total"
+    ] as const;
+
+    const isMarkerRow = (row: (typeof rows)[number]) =>
+      numericColumns.every((col) => row[col] === null);
+
+    const isNumericRow = (row: (typeof rows)[number]) =>
+      numericColumns.some((col) => row[col] !== null);
+
+    // Marker rows must not carry numeric usage data in any numeric column.
+    for (const row of rows.filter(isMarkerRow)) {
+      for (const col of numericColumns) {
+        expect(row[col]).toBeNull();
+      }
+    }
+
+    const markerRows = rows.filter(isMarkerRow);
+    const numericRows = rows.filter(isNumericRow);
+    const categorized = new Set<number>();
+    rows.forEach((row, idx) => {
+      if (isMarkerRow(row)) categorized.add(idx);
+      else if (isNumericRow(row)) categorized.add(idx);
+    });
+    expect(categorized.size).toBe(rows.length);
+    expect(rows.some((row) => !isMarkerRow(row) && !isNumericRow(row))).toBe(false);
+
+    if (expectedNumeric === 0) {
+      expect(numericRows).toHaveLength(0);
+    } else {
+      expect(numericRows).toHaveLength(expectedNumeric);
+    }
+    expect(markerRows).toHaveLength(expectedMarkers);
+    expect(rows).toHaveLength(expectedNumeric + expectedMarkers);
+
+    // Source column consistency: marker rows must still carry a non-empty source.
+    for (const row of rows) {
+      expect(typeof row.source).toBe("string");
+      expect((row.source as string).length).toBeGreaterThan(0);
+    }
   } finally {
     sqlite?.close();
     expect(fs.readFileSync(results.databaseFile).toString("latin1")).not.toContain("person@example.test");
@@ -105,28 +169,6 @@ describe("Codex OTLP cross-request temporality conflicts", () => {
   it("keeps only the first sample, does not double count, and marks incomplete for delta then cumulative", async () => {
     const result = await runSequence("codex-delta-then-cumulative", [
       deltaPayload([["input", 100], ["cached_input", 40], ["output", 15]]),
-      cumulativePayload([["input", 100], ["cached_input", 40], ["output", 15]])
-    ]);
-
-    await result.closeDatabase();
-
-    expect(result.summary).toMatchObject({
-      inputNew: 60,
-      inputCached: 40,
-      output: 15,
-      reportedTotal: undefined,
-      reportedTotalIncludesCachedInput: false
-    });
-    expect(result.summary.categoryMetricsComplete).toBe(false);
-    expect(result.summary.pricingCompatible).toBe(false);
-    expect(result.coverage[0]).toMatchObject({ provider: "codex", measuredSessions: 1, unavailableSessions: 0 });
-    expect(result.hasUsage).toBe(true);
-
-    inspectUsageRecords(result);
-  });
-
-  it("keeps only the first sample, does not double count, and marks incomplete for cumulative then delta", async () => {
-    const result = await runSequence("codex-cumulative-then-delta", [
       cumulativePayload([["input", 100], ["cached_input", 40], ["output", 15]]),
       deltaPayload([["input", 100], ["cached_input", 40], ["output", 15]])
     ]);
@@ -145,6 +187,49 @@ describe("Codex OTLP cross-request temporality conflicts", () => {
     expect(result.coverage[0]).toMatchObject({ provider: "codex", measuredSessions: 1, unavailableSessions: 0 });
     expect(result.hasUsage).toBe(true);
 
-    inspectUsageRecords(result);
+    inspectUsageRecords(result, 1, 2);
+  });
+
+  it("keeps only the first sample, does not double count, and marks incomplete for cumulative then delta", async () => {
+    const result = await runSequence("codex-cumulative-then-delta", [
+      cumulativePayload([["input", 100], ["cached_input", 40], ["output", 15]]),
+      deltaPayload([["input", 100], ["cached_input", 40], ["output", 15]]),
+      cumulativePayload([["input", 100], ["cached_input", 40], ["output", 15]])
+    ]);
+
+    await result.closeDatabase();
+
+    expect(result.summary).toMatchObject({
+      inputNew: 60,
+      inputCached: 40,
+      output: 15,
+      reportedTotal: undefined,
+      reportedTotalIncludesCachedInput: false
+    });
+    expect(result.summary.categoryMetricsComplete).toBe(false);
+    expect(result.summary.pricingCompatible).toBe(false);
+    expect(result.coverage[0]).toMatchObject({ provider: "codex", measuredSessions: 1, unavailableSessions: 0 });
+    expect(result.hasUsage).toBe(true);
+
+    inspectUsageRecords(result, 1, 2);
+  });
+
+  it("emits two empty markers and no numeric sample when the first payload mixes delta and cumulative histograms, then a homogeneous request follows", async () => {
+    const result = await runSequence("codex-mixed-first-then-homogeneous", [
+      mixedFirstPayload(
+        [["input", 100], ["cached_input", 40], ["output", 15]],
+        [["input", 100], ["cached_input", 40], ["output", 15]]
+      ),
+      deltaPayload([["input", 100], ["cached_input", 40], ["output", 15]])
+    ]);
+
+    await result.closeDatabase();
+
+    expect(result.summary.categoryMetricsComplete).toBe(false);
+    expect(result.summary.pricingCompatible).toBe(false);
+    expect(result.coverage[0]).toMatchObject({ provider: "codex", measuredSessions: 0, unavailableSessions: 1 });
+    // A marker row may still cause hasUsage() to be true; do not assert beyond that.
+
+    inspectUsageRecords(result, 0, 2);
   });
 });
