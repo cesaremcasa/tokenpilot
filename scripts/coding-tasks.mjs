@@ -116,8 +116,8 @@ export const tasks = [
   {
     name: "isSupportedNodeVersion",
     signature: "function isSupportedNodeVersion(version)",
-    spec: "Given a version string, ignore one lowercase v at the very start if present. Read the first two dot-separated components as major and minor, converting each with JavaScript Number semantics. Both components must be present and convert to integers. Any further components are ignored. Return true for major 22 with minor at least 13, major 23 with minor at least 4, or major 24 and above with any integer minor. Return false in every other case.",
-    compact: "Ignore one leading lowercase v. Read the first two dot-separated components with Number semantics and require both to exist and be integers. Ignore later components. True for 22 with minor >=13, 23 with minor >=4, or major >=24. Otherwise false.",
+    spec: "Accept an optional single lowercase v at the very start. After it, require major and minor to be nonempty runs of ASCII decimal digits separated by one dot, where minor is followed by the end of the string or a dot. Leading zeros are allowed and values are read as decimal numbers. Ignore everything after the dot that follows minor. Return true for major 22 with minor at least 13, major 23 with minor at least 4, or major 24 and above with any integer minor. Return false in every other case.",
+    compact: "Accept optional leading lowercase v, then nonempty ASCII decimal digit major and minor separated by a dot, with minor ending at end or a dot. Leading zeros allowed. Ignore text after that dot. True for 22 with minor >=13, 23 with minor >=4, or major >=24. Otherwise false.",
     cases: referenceCases(isSupportedNodeVersion, versions.map((version) => [version])),
   },
   {

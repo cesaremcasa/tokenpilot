@@ -13,6 +13,13 @@ describe("Node.js runtime guard", () => {
     }
   });
 
+  it("rejects non-decimal and empty version components", () => {
+    for (const value of ["24.", "24.-1", "0x18.0", "24.1e3", " 24.0", "24. 0", "24.+1"]) {
+      expect(isSupportedNodeVersion(value)).toBe(false);
+    }
+    expect(isSupportedNodeVersion("v24.000.ignored")).toBe(true);
+  });
+
   it("matches package.json engines", () => {
     const metadata = JSON.parse(fs.readFileSync(path.join(process.cwd(), "package.json"), "utf8")) as { engines: { node: string } };
     expect(metadata.engines.node).toBe(SUPPORTED_NODE_RANGE);

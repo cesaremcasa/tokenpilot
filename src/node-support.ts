@@ -4,7 +4,10 @@ import process from "node:process";
 export const SUPPORTED_NODE_RANGE = "^22.13.0 || >=23.4.0";
 
 export function isSupportedNodeVersion(version: string): boolean {
-  const [major = Number.NaN, minor = Number.NaN] = version.replace(/^v/, "").split(".").map(Number);
+  const match = /^v?(\d+)\.(\d+)(?:\.|$)/.exec(version);
+  if (!match) return false;
+  const major = Number(match[1]);
+  const minor = Number(match[2]);
   if (!Number.isInteger(major) || !Number.isInteger(minor)) return false;
   if (major === 22) return minor >= 13;
   if (major === 23) return minor >= 4;

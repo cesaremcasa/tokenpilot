@@ -13,6 +13,8 @@ export interface BenchmarkRunResult {
   provider: "codex";
   mode: BenchmarkArm;
   cliVersion?: string;
+  /** Bound, effective identities plus durable end-to-end capture evidence. */
+  measurementIdentity?: { model: string; taskHash: string; reasoning: string; captureComplete: boolean };
   optimizationApplied: boolean;
   optimizationProfile?: string;
   comparisonProfile?: string;
@@ -97,6 +99,13 @@ export function evaluateBenchmarkPair(
     || balanced.optimizationProfile !== balanced.comparisonProfile
     || observe.optimizationApplied || observe.optimizationProfile !== undefined) reasons.push("treatment-assignment-mismatch");
 
+  const identities = [balanced.measurementIdentity, observe.measurementIdentity];
+  const complete = identities.every((identity) => identity?.captureComplete === true);
+  if (!complete) reasons.push("session-capture-unverified");
+  if (identities.some((identity) => !identity?.model || !identity.taskHash || !identity.reasoning)
+    || identities[0]?.model !== identities[1]?.model
+    || identities[0]?.taskHash !== identities[1]?.taskHash
+    || identities[0]?.reasoning !== identities[1]?.reasoning) reasons.push("effective-identity-mismatch");
   const balancedTotal = completeTotal(balanced);
   const observeTotal = completeTotal(observe);
   if (balanced.collectionState !== "collected" || observe.collectionState !== "collected"
@@ -106,7 +115,7 @@ export function evaluateBenchmarkPair(
   if (!hasPassedChecks(balanced) || !hasPassedChecks(observe)) reasons.push("quality-check-failed");
 
   const hasQualityFailure = reasons.includes("quality-check-failed") || reasons.includes("provider-run-failed");
-  const hasUnavailable = reasons.includes("usage-unavailable-or-incompatible");
+  const hasUnavailable = reasons.includes("usage-unavailable-or-incompatible") || reasons.includes("session-capture-unverified");
   const status: BenchmarkPairStatus = reasons.length === 0
     ? "matched"
     : hasQualityFailure

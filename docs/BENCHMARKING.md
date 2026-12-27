@@ -1,5 +1,7 @@
 # Paired Codex benchmark
 
+Native execution is temporarily blocked before any provider request: durable end-to-end capture and a verifiable per-call cost ceiling have not been established. A CLI subscription does not establish a dollar cost or spending ceiling. Synthetic launcher/collector tests remain available; their results are not provider benchmarks. Stored usage sources alone cannot authorize capture completeness. Effective model, reasoning, task identity and verified capture must agree before emitting a paired delta. Historical studies retain their original contracts and are not silently regraded. The current parser exercise now uses nonempty ASCII decimal major/minor components, matching the runtime guard.
+
 TokenPilot includes a local runner for repeated, counterbalanced comparisons of its `balanced` and `observe` modes. It does not claim savings or quality equivalence. Each accepted pair is only a preliminary, task-specific observation.
 
 [Click and Requests](evidence/2026-12-13/README.md) provide worked examples with public commits, prompts and independent Python checks. Run any agent-written code inside a disposable isolated environment. The runner invokes verification commands directly on the host.

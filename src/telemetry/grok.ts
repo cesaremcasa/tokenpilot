@@ -287,9 +287,13 @@ export async function startGrokMetricsReceiver(database: TelemetryDatabase, runI
         if (samples) {
           const raw: GrokRawUsage = {};
           addRaw(raw, samples.delta);
-          addRaw(raw, deltaFromCumulative(cumulativeSnapshot, samples.cumulative));
+          const nextSnapshot = { ...cumulativeSnapshot };
+          addRaw(raw, deltaFromCumulative(nextSnapshot, samples.cumulative));
           const usage = completeUsage(raw);
-          if (usage) database.addUsage({ runId, observedAt: new Date().toISOString(), source: OTLP_SOURCE, ...usage });
+          if (usage) {
+            database.addUsage({ runId, observedAt: new Date().toISOString(), source: OTLP_SOURCE, ...usage });
+            Object.assign(cumulativeSnapshot, nextSnapshot);
+          }
         }
         writeResponse(response, 200);
       } catch {

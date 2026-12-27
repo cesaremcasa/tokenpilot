@@ -3,7 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { describe, expect, it } from "vitest";
-import { queryLatestRun } from "../scripts/benchmark-codex.mjs";
+import { assertNativeBenchmarkReady, queryLatestRun } from "../scripts/benchmark-codex.mjs";
 import { benchmarkArmOrder, evaluateBenchmarkPair, type BenchmarkRunResult } from "../src/benchmark.js";
 
 function run(mode: "balanced" | "observe", overrides: Partial<BenchmarkRunResult> = {}): BenchmarkRunResult {
@@ -16,6 +16,7 @@ function run(mode: "balanced" | "observe", overrides: Partial<BenchmarkRunResult
     optimizationApplied: treated,
     optimizationProfile: treated ? "codex-balanced-v18" : undefined,
     comparisonProfile: "codex-balanced-v18",
+    measurementIdentity: { model: "synthetic-model", taskHash: "synthetic-task", reasoning: "medium", captureComplete: true },
     exitCode: 0,
     collectionState: "collected",
     source: "codex-exec-json-usage-v1",
@@ -30,6 +31,9 @@ function run(mode: "balanced" | "observe", overrides: Partial<BenchmarkRunResult
 }
 
 describe("paired benchmark result validation", () => {
+  it("blocks paid native execution until capture and cost guarantees exist", () => {
+    expect(() => assertNativeBenchmarkReady()).toThrow("No provider request was sent");
+  });
   it("counterbalances order and rejects invalid pair indexes", () => {
     expect(benchmarkArmOrder(0)).toEqual(["balanced", "observe"]);
     expect(benchmarkArmOrder(1)).toEqual(["observe", "balanced"]);
@@ -44,6 +48,13 @@ describe("paired benchmark result validation", () => {
       observeTotal: 150,
       observedDifferenceTokens: 20
     });
+  });
+
+  it("withholds deltas without capture evidence or matching effective identities", () => {
+    const order: ["balanced", "observe"] = ["balanced", "observe"];
+    expect(evaluateBenchmarkPair(1, order, [run("balanced", { measurementIdentity: undefined }), run("observe")]).status).toBe("unavailable");
+    const identity = { model: "different", taskHash: "synthetic-task", reasoning: "medium", captureComplete: true };
+    expect(evaluateBenchmarkPair(1, order, [run("balanced", { measurementIdentity: identity }), run("observe")]).status).toBe("incomparable");
   });
 
   it("does not report a delta when the balanced treatment was not applied", () => {
