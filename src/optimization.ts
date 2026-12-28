@@ -75,6 +75,11 @@ interface ParsedTreatmentArgument {
 }
 
 const TREATMENT_ARGUMENT_SCHEMAS: TreatmentArgumentSchema[] = [
+  { provider: "claude", key: "bare", flags: ["--bare"], takesValue: false },
+  { provider: "claude", key: "system-prompt", flags: ["--system-prompt"], takesValue: true },
+  { provider: "claude", key: "max-budget-usd", flags: ["--max-budget-usd"], takesValue: true },
+  { provider: "claude", key: "no-session-persistence", flags: ["--no-session-persistence"], takesValue: false },
+  { provider: "claude", key: "setting-sources", flags: ["--setting-sources"], takesValue: true },
   { provider: "claude", key: "effort", flags: ["--effort"], takesValue: true },
   { provider: "claude", key: "tools", flags: ["--tools"], takesValue: true },
   { provider: "claude", key: "append-system-prompt", flags: ["--append-system-prompt"], takesValue: true },
