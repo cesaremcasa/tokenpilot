@@ -11,6 +11,7 @@ function run(mode: "balanced" | "observe", overrides: Partial<BenchmarkRunResult
     optimizationApplied: treated,
     optimizationProfile: treated ? "codex-balanced-v18" : undefined,
     comparisonProfile: "codex-balanced-v18",
+    measurementIdentity: { model: "synthetic-model", taskHash: "synthetic-task", reasoning: "medium", captureComplete: true },
     exitCode: 0,
     collectionState: "collected",
     source: "codex-exec-json-usage-v1",
@@ -35,7 +36,7 @@ describe("benchmark usage provenance", () => {
     expect(result.observedDifferenceTokens).toBeUndefined();
   });
 
-  it("accepts the verified codex source when reported totals reconcile", () => {
+  it("accepts synthetic capture evidence when identities and counters reconcile", () => {
     const result = evaluateBenchmarkPair(1, ["balanced", "observe"], [run("balanced"), run("observe")]);
     expect(result.status).toBe("matched");
     expect(result.balancedTotal).toBe(130);

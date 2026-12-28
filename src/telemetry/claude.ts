@@ -182,9 +182,11 @@ export async function startClaudeMetricsReceiver(database: TelemetryDatabase, ru
         if (samples) {
           const usage: Partial<UsageMetrics> = {};
           addUsage(usage, samples.delta);
-          addUsage(usage, deltaFromCumulative(cumulativeSnapshot, samples.cumulative));
+          const nextSnapshot = { ...cumulativeSnapshot };
+          addUsage(usage, deltaFromCumulative(nextSnapshot, samples.cumulative));
           if (Object.keys(usage).length > 0) {
-          database.addUsage({ runId, observedAt: new Date().toISOString(), source: SOURCE, ...usage });
+            database.addUsage({ runId, observedAt: new Date().toISOString(), source: SOURCE, ...usage });
+            Object.assign(cumulativeSnapshot, nextSnapshot);
           }
         }
         writeResponse(response, 200);

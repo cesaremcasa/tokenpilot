@@ -181,9 +181,14 @@ function runArm(checkout, stateHome, model, prompt) {
   });
 }
 
+export function assertNativeBenchmarkReady() {
+  throw new Error("Native benchmark unavailable: durable end-to-end capture and a verifiable per-call cost ceiling are not established. No provider request was sent.");
+}
+
 async function main() {
   const argv = process.argv.slice(2);
   if (argv.length === 1 && (argv[0] === "--help" || argv[0] === "-h")) { process.stdout.write(HELP); return; }
+  assertNativeBenchmarkReady();
   const options = argsFrom(argv);
   for (const required of ["repo", "prompt-file", "model", "task-id", "task-kind"]) if (!options[required]) throw new Error(`--${required} is required`);
   if (!TASK_KINDS.has(options["task-kind"])) throw new Error("--task-kind must be feature, bugfix, research, operations, benchmark, or other");

@@ -221,9 +221,13 @@ export async function startCodexMetricsReceiver(database: TelemetryDatabase, run
         if (samples) {
           const raw: CodexRawUsage = {};
           addRaw(raw, samples.delta);
-          addRaw(raw, deltaFromCumulative(cumulativeSnapshot, samples.cumulative));
+          const nextSnapshot = { ...cumulativeSnapshot };
+          addRaw(raw, deltaFromCumulative(nextSnapshot, samples.cumulative));
           const usage = usageFromRaw(raw);
-          if (usage) database.addUsage({ runId, observedAt: new Date().toISOString(), source: SOURCE, ...usage });
+          if (usage) {
+            database.addUsage({ runId, observedAt: new Date().toISOString(), source: SOURCE, ...usage });
+            Object.assign(cumulativeSnapshot, nextSnapshot);
+          }
         }
         writeResponse(response, 200);
       } catch {
