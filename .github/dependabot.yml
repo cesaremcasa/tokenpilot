@@ -13,3 +13,11 @@ updates:
       # Newer majors describe APIs that Node.js 22 does not provide.
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
+  - package-ecosystem: pip
+    directory: /scripts/large-projects
+    schedule:
+      interval: weekly
+  - package-ecosystem: pip
+    directory: /docs/evidence/2026-12-15/local
+    schedule:
+      interval: weekly
