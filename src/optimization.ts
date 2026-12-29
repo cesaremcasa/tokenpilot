@@ -15,7 +15,7 @@ export const TOKEN_EFFICIENCY_INSTRUCTION = "Minimize token use without reducing
 
 /** Codex v4 keeps native context-compaction defaults and the full capability surface. */
 export const CODEX_TOKEN_EFFICIENCY_INSTRUCTION = `Preserve every available capability. ${TOKEN_EFFICIENCY_INSTRUCTION}`;
-const CODEX_V3_TOKEN_EFFICIENCY_INSTRUCTION = "Preserve every available capability. Minimize total tokens without reducing correctness. For read-only repository work, use at most three batched shell calls: locate evidence, inspect only required ranges, then verify every exact value and citation with nl -ba. Never cite a line not present in numbered output. Answer immediately after verification. For edits, batch inspection, perform the edit, run one sufficient verification, then stop. Do not narrate routine steps, reread unchanged data, repeat context, or add unrequested work.";
+const COMPACT_GUIDANCE = "Targeted inspection, batch independent reads, reuse unchanged evidence, preserve requirements, run all needed checks.";
 export const CODEX_V7_TOKEN_EFFICIENCY_INSTRUCTION = "Preserve every available capability and requested scope. Inspect relevant source sections in one batched search/read; make the smallest complete edit. Run every required check together in one shell invocation using `&&` so a failure is visible. If a check fails, fix only its observed cause and repeat the affected check. Stop when the requested work and all checks pass; do not reread unchanged sections or repeat context.";
 export const CODEX_V10_TOKEN_EFFICIENCY_INSTRUCTION = "Preserve all capabilities, correctness and requested scope. Minimize context replay: batch independent reads in one call, search before reading, and print only relevant bounded ranges. Do not dump whole files or narrate routine actions. After inspection, batch related edits and every required check in one call with failure-visible commands. Fix observed failures only, repeat affected checks, then stop with a concise result. If an output is truncated, fetch only the missing range needed for correctness.";
 export const CODEX_V13_TOKEN_EFFICIENCY_INSTRUCTION = `${CODEX_V10_TOKEN_EFFICIENCY_INSTRUCTION} For a small edit, aim for one inspection round and one edit-and-check round; use more only when required by missing evidence or a failed check. Choose a foreground wait appropriate to command duration; avoid repeatedly polling a running command.`;
@@ -333,14 +333,14 @@ export function planFromHelp(provider: Provider, mode: RunMode, help: string, co
   if (!appliesReductionPolicy(mode)) return NONE;
 
   if (provider === "claude") {
-    if (!supports(help, "--effort") || !supports(help, "--append-system-prompt")) {
+    if (!supports(help, "--append-system-prompt")) {
       return { ...NONE, unavailableReason: "this Claude CLI does not expose the complete token-reduction policy" };
     }
     return {
-      args: ["--effort", "low", "--append-system-prompt", CLAUDE_TOKEN_EFFICIENCY_INSTRUCTION],
+      args: ["--append-system-prompt", COMPACT_GUIDANCE],
       applied: true,
-      profile: "claude-balanced-v8",
-      summary: "low effort and concise guidance with native capabilities preserved"
+      profile: "claude-balanced-v9",
+      summary: "concise guidance; native reasoning, compaction and capabilities preserved"
     };
   }
 
@@ -353,23 +353,20 @@ export function planFromHelp(provider: Provider, mode: RunMode, help: string, co
     }
     const catalogueModels = new Set(["gpt-6.3-astra", "gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.1-terra", "gpt-6.1-sol", "gpt-6-astra", "gpt-6-sol", "gpt-6-luna", "gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna", "gpt-daybreak-blue-latest", "gpt-5.5"]);
     if (catalogueModels.has(codexModel)) {
-      const usesBatchedGuidance = codexModel === "gpt-6-astra" || codexModel === "gpt-6.1-sol";
       const usesDeferredWorldState = nativeCodexVersion === "0.160.1" && CODEX_DEFERRED_WORLD_STATE_MODELS.has(codexModel);
       const usesCodeMode = usesDeferredWorldState && codexModel === "gpt-5.5";
-      const args = ["--config", "skills.max_context_tokens=2000", "--config", 'model_reasoning_effort="low"'];
+      const args = ["--config", "skills.max_context_tokens=2000"];
       if (usesDeferredWorldState) args.push("--config", "features.deferred_tool_world_state=true");
       if (usesCodeMode) args.push("--config", "features.code_mode=true", "--config", "features.code_mode_only=true");
-      if (codexModel === "gpt-5.5") args.push("--config", 'model_reasoning_summary="none"', "--config", 'model_verbosity="low"');
-      else args.push("--config", "model_auto_compact_token_limit=16000", "--config", 'model_auto_compact_token_limit_scope="body_after_prefix"');
-      const baseInstruction = usesBatchedGuidance || usesCodeMode ? CODEX_V20_TOKEN_EFFICIENCY_INSTRUCTION : codexModel === "gpt-6-luna" ? CODEX_V10_TOKEN_EFFICIENCY_INSTRUCTION : CODEX_V13_TOKEN_EFFICIENCY_INSTRUCTION;
+      const baseInstruction = usesCodeMode ? CODEX_V20_TOKEN_EFFICIENCY_INSTRUCTION : COMPACT_GUIDANCE;
       args.push("--config", `developer_instructions=${JSON.stringify(baseInstruction)}`);
-      return { args, applied: true, profile: usesCodeMode ? "codex-balanced-v26" : usesDeferredWorldState ? "codex-balanced-v25" : usesBatchedGuidance ? "codex-balanced-v23" : "codex-balanced-v18", summary: "bounded native catalogues, low reasoning and complete required checks" };
+      return { args, applied: true, profile: usesCodeMode ? "codex-balanced-v29" : usesDeferredWorldState ? "codex-balanced-v28" : "codex-balanced-v27", summary: "bounded native catalogues, dynamic skill budget and required checks; native reasoning and compaction preserved" };
     }
     return {
-      args: ["--config", 'model_reasoning_effort="low"', "--config", 'model_reasoning_summary="none"', "--config", 'model_verbosity="low"', "--config", "model_auto_compact_token_limit=32000", "--config", 'model_auto_compact_token_limit_scope="body_after_prefix"', "--config", `developer_instructions=${JSON.stringify(CODEX_V3_TOKEN_EFFICIENCY_INSTRUCTION)}`],
+      args: ["--config", `developer_instructions=${JSON.stringify(COMPACT_GUIDANCE)}`],
       applied: true,
-      profile: "codex-balanced-v3",
-      summary: "other explicit model: low reasoning, low verbosity, 32k compaction, bounded batched execution"
+      profile: "codex-balanced-v30",
+      summary: "other explicit model: compact developer guidance only; native reasoning and compaction preserved"
     };
   }
 

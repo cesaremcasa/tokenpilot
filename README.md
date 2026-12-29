@@ -10,7 +10,7 @@
 [![npm](https://img.shields.io/npm/v/%40cesaremcasa%2Ftokenpilot.svg)](https://www.npmjs.com/package/@cesaremcasa/tokenpilot)
 [![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**Important:** the current default mode is `reduce`, which can set reasoning effort low on Claude, Codex or Grok when policy applies. Output quality and reasoning preservation are not proven. In the highlighted Codex v18 tests, the candidate requested low reasoning; the baseline’s effective setting was not recorded. `observe` keeps your provider settings and measures usage and cache, but does not by itself prove savings.
+**Important:** new installations default to `observe`. Existing saved `reduce` preferences remain active; current Grok treatment can request low reasoning, while the new Claude/Codex compact treatment preserves native reasoning and compaction settings. Output quality and reasoning preservation are not proven. In the highlighted Codex v18 tests, the candidate requested low reasoning; the baseline’s effective setting was not recorded. `observe` keeps your provider settings and measures usage and cache, but does not by itself prove savings.
 
 [![53,028 fewer tokens across three paired runs on Requests with GPT-6.3 Astra, 21.84% below observation mode](docs/assets/requests-benchmark.png)](docs/evidence/2026-12-13/README.md)
 
@@ -53,7 +53,7 @@ codex
 tokenpilot report --provider codex
 ```
 
-- **Choose how you run.** `tokenpilot mode observe` is the safer choice: it keeps provider settings and measures usage and cache. The current default is `reduce`, which can set reasoning effort low on Claude, Codex or Grok when policy applies. Output quality and reasoning preservation are not proven.
+- **Choose how you run.** `tokenpilot mode observe` is the safer choice: it keeps provider settings and measures usage and cache. New installations default to `observe`; existing saved modes remain unchanged. Explicit `reduce` uses compact guidance for Claude/Codex and may request low reasoning for Grok. Output quality and reasoning preservation are not proven.
 - **Stay in control.** TokenPilot checks CLI capabilities before applying supported settings to Claude Code, Codex or Grok Build. Kimi Code currently passes through unchanged.
 - **Keep your work private.** TokenPilot stores numeric usage locally. It does not store your prompts, code, responses or credentials. Your coding CLI still connects directly to its provider.
 
