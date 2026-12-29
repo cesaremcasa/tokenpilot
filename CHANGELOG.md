@@ -10,6 +10,13 @@ All notable changes to TokenPilot are recorded here. Version numbers follow sema
 - Fail closed on rejected or unwritable OTLP exports: persist a durable incomplete marker, keep partial counters unavailable instead of summing missing values as zero, match comparisons on model, CLI version and reasoning effort, and emit avoided-token estimates only for `validated-reduction`.
 - Reject unknown CLI flags such as `report --json`, and make `tokenpilot mode` with no argument print the current mode.
 - Accept `--flag=value` syntax, print help for subcommand `--help`, and allow `classify --quality-evidence formal-equivalence` so the flag from the measurement-integrity change is not rejected.
+
+## 0.5.8 — 2026-12-29
+
+- Position the CLI as local-first measurement and observability. Remove unproven headline reduction claims from the README and keep historical results only with n and caveats.
+- Document that Codex treatment requires `-m <model>` or `--model <model>`.
+- Add a controlled rerun protocol and harness: fixed model and reasoning effort, at least 20 tasks × 3 repetitions, cost per solved task, 95% bootstrap interval, `OPENROUTER_API_KEY`, and a hard `--budget` cap.
+
 - Preserve explicit Codex configuration and custom provider overrides, and reject inconsistent recorded actions and test outcomes in the offline adaptive selector.
 
 - Document the December 15 local focused-inspection benchmark on Click, Requests and Flask. Four pairs passed on both sides (324,341 → 305,720 tokens, 5.74% fewer; $0.0409837 → $0.0405940, 0.95% less). Those pooled reductions depend on Flask round 2. The three Click and Requests pairs that passed on both sides used 242,188 → 252,428 tokens (4.23% more) and $0.0307404 → $0.0331708 (7.91% more). [Local study](docs/evidence/2026-12-15/local/README.md)

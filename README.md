@@ -1,37 +1,18 @@
 # TokenPilot
 
-## Cut the token bill. Keep your coding workflow.
+## Local-first measurement and observability for coding CLIs.
 
-**See where your tokens go. Put efficiency settings to work. Check measured usage.** TokenPilot runs locally alongside the coding tools you already use. Keep your terminal, your provider account and your usual commands.
+**See the current session's verified cache reuse. Keep your terminal, provider account, and usual commands.** TokenPilot runs locally beside Claude Code, OpenAI Codex, Grok Build, and Kimi CLI. It records provider-published numeric usage. It does not proxy traffic or store prompts.
 
-[**Get started**](#get-started) · [**Engineering and benchmarks**](ENGINEERING.md) · [Supported tools](docs/PROVIDERS.md) · [Installation guide](docs/INSTALLATION.md)
+[**Get started**](#get-started) · [**Engineering and benchmarks**](ENGINEERING.md) · [Supported tools](docs/PROVIDERS.md) · [Installation guide](docs/INSTALLATION.md) · [Rerun protocol](docs/BENCHMARK_RERUN.md)
 
 [![CI](https://github.com/cesaremcasa/tokenpilot/actions/workflows/ci.yml/badge.svg)](https://github.com/cesaremcasa/tokenpilot/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/%40cesaremcasa%2Ftokenpilot.svg)](https://www.npmjs.com/package/@cesaremcasa/tokenpilot)
 [![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**Important:** new installations default to `observe`. Existing saved `reduce` preferences remain active; current Grok treatment can request low reasoning, while the new Claude/Codex compact treatment preserves native reasoning and compaction settings. Output quality and reasoning preservation are not proven. In the highlighted Codex v18 tests, the candidate requested low reasoning; the baseline’s effective setting was not recorded. `observe` keeps your provider settings and measures usage and cache, but does not by itself prove savings.
+**Important:** new installations default to `observe`. Existing saved `reduce` preferences remain active. Current Grok treatment can request low reasoning. Current Claude and Codex compact treatments preserve native reasoning and compaction settings. Output quality and reasoning preservation are not proven. `observe` keeps provider settings and measures usage and cache.
 
-[![53,028 fewer tokens across three paired runs on Requests with GPT-6.3 Astra, 21.84% below observation mode](docs/assets/requests-benchmark.png)](docs/evidence/2026-12-13/README.md)
-
-**Three paired runs.** On the Requests feature task, GPT-6.3 Astra used fewer total tokens than observe mode in all three comparisons with TokenPilot's v18 policy. Both sides had to implement the feature, write tests and update documentation. The test used the source build. The explicit Astra selector is pending release. The candidate requested low reasoning; effective baseline reasoning was not recorded.
-
-## What fewer tokens can be worth
-
-| Coding benchmark | Before | After | Reduction |
-|---|---:|---:|---:|
-| [Codex · Requests](docs/evidence/2026-12-13/README.md) · total tokens across 3 pairs | 242,788 | 189,760 | **21.84%** |
-| [Codex · Click](docs/evidence/2026-12-13/README.md) · total tokens across 3 pairs | 253,299 | 207,359 | **18.14%** |
-| [Haiku 5.5 · three prescribed edits](docs/evidence/2026-12-14/context/sequence.md) · reported API cost per solve | $0.002120 | $0.001563 | **26.25%** |
-| [Ledger repair · 32 qualifying pairs](docs/evidence/2026-12-13/cross/README.md) · total reported API cost | $0.65142 | $0.62150 | **4.59%** |
-
-The first two rows measure native Codex input and output, including cached tokens. The dollar figures come from separate OpenRouter experiments. Haiku solved all three repetitions on each side. The ledger comparison includes 32 of 38 pairs where both solutions passed all 36 checks. These experiments test ideas for future versions.
-
-**Your workload decides the payoff.** A separate Codex dashboard task used 3.11% more tokens. Model pricing, caching and retries can change the bill. [See every result, including regressions](ENGINEERING.md).
-
-[![Matched task verification for Haiku and Sonnet in the 20-task adaptive guidance study](docs/evidence/2026-12-14/dot-matrix-approvals.svg)](docs/evidence/2026-12-14/README.md)
-
-Each grid represents the 20 attempted tasks for one model and arm, including two excluded pairs. Each arm passed 32 of 36 valid comparisons, and 31 pairs passed in both arms. The guidance policies remain experimental. [See the paired outcomes and complete evidence](docs/evidence/2026-12-14/README.md).
+TokenPilot today is a local measurement and observability tool. Headline token-reduction percentages are not claimed for the current CLI. Historical experiments remain in the evidence section below, with sample size and caveats.
 
 ## Get started
 
@@ -43,27 +24,36 @@ tokenpilot install
 tokenpilot doctor
 ```
 
-The command installs the published 0.5.7 release. The main branch also documents source-build policies and experimental research that may be newer than that release. Source-build results are not the published CLI, and native Codex experiments are distinct from the OpenRouter research. Check the individual provider status in `doctor` if its overall measurement status is limited.
+The command installs the published 0.5.7 release. This source tree is version 0.5.8 and may be newer than npm. Source-build policies and experimental research are not the published CLI. Check the individual provider status in `doctor` if its overall measurement status is limited.
 
 Open a new terminal. Start your usual coding session, then check its usage.
 
 ```sh
 tokenpilot mode observe
-codex
+codex -m gpt-5.5
 tokenpilot report --provider codex
 ```
 
-- **Choose how you run.** `tokenpilot mode observe` is the safer choice: it keeps provider settings and measures usage and cache. New installations default to `observe`; existing saved modes remain unchanged. Explicit `reduce` uses compact guidance for Claude/Codex and may request low reasoning for Grok. Output quality and reasoning preservation are not proven.
+Codex treatment requires an unambiguous explicit model selector: `codex -m <model>` or `codex --model <model>`. Without that selector, TokenPilot measures the session and does not inject a Codex policy.
+
+- **Choose how you run.** `tokenpilot mode observe` keeps provider settings and measures usage and cache. New installations default to `observe`; existing saved modes remain unchanged. Explicit `reduce` uses compact guidance for Claude/Codex and may request low reasoning for Grok. Output quality and reasoning preservation are not proven.
 - **Stay in control.** TokenPilot checks CLI capabilities before applying supported settings to Claude Code, Codex or Grok Build. Kimi Code currently passes through unchanged.
 - **Keep your work private.** TokenPilot stores numeric usage locally. It does not store your prompts, code, responses or credentials. Your coding CLI still connects directly to its provider.
 
-## Explore the data
+## Historical evidence
 
-In local tests without Modal across Click, Requests and Flask, four pairs passed on both sides and used 324,341 → 305,720 tokens (5.74% fewer). That 5.74% depends on Flask round 2. Click and Requests alone, on the three pairs that passed on both sides, used 242,188 → 252,428 tokens (4.23% more). Two other pairs had a failed solution. The local 5.74% script requested low reasoning in both arms. [See the complete results](docs/evidence/2026-12-15/local/README.md).
+These records are retained for audit. They are not current-product guarantees. Current policies `claude-balanced-v9` and `codex-balanced-v27` through `codex-balanced-v30` are unbenchmarked.
 
-A focused inspection pilot on four repository tasks recorded one Haiku pair that passed the stated checks, with 56.37% fewer tokens. No broad quality inference is drawn from these checks. Five pairs were excluded and two failed on both sides. The focused 56.37% script requested low reasoning in both arms. [See the complete results](docs/evidence/2026-12-14/focused-inspection/README.md).
+| Record | n | Result | Caveat |
+| --- | ---: | --- | --- |
+| [Codex · Requests, v18](docs/evidence/2026-12-13/README.md) | 3 pairs | 242,788 → 189,760 total tokens (21.84% fewer) | Obsolete v18 policy. Candidate requested low reasoning; baseline effective reasoning was not recorded. |
+| [Codex · Click, v18](docs/evidence/2026-12-13/README.md) | 3 pairs | 253,299 → 207,359 total tokens (18.14% fewer) | Same n=3, obsolete policy, and reasoning confound as Requests. |
+| [Focused inspection · Haiku](docs/evidence/2026-12-14/focused-inspection/README.md) | 1 passing pair | 51,778 → 22,591 tokens (56.37% fewer) | n=1. Five pairs excluded; two failed on both sides. Low reasoning in both arms. |
+| [Local Click/Requests/Flask](docs/evidence/2026-12-15/local/README.md) | 4 both-pass pairs | 324,341 → 305,720 tokens (5.74% fewer) | Depends on Flask round 2. The three Click and Requests both-pass pairs used 4.23% more tokens. Low reasoning in both arms. |
+| [20-task adaptive study, 2026-12-14](docs/evidence/2026-12-14/README.md) | 23 activated both-pass pairs | Median token reduction −2.36% | Decision was HOLD. Typical activated pair used more tokens despite a lower total. |
+| [PR #122 OpenRouter product pilot](https://github.com/cesaremcasa/tokenpilot/pull/122) | 4 arms | Token use increased in 4/4 arms | Source-build replay, not the installed CLI. Sonnet/Opus v1 and v2 all used more tokens than baseline. |
 
-A new repository pilot tested reversible retention of older tool outputs. The intervention activated, but no active pair passed on both sides. [See results and quality checks](docs/evidence/2026-12-14/retention/README.md).
+A later controlled rerun needs a fixed model and reasoning effort, at least 20 tasks × 3 repetitions, cost per solved task as the primary metric, and a 95% bootstrap confidence interval. See [the rerun protocol](docs/BENCHMARK_RERUN.md). Paid runs are not executed by default.
 
 [**Read the engineering guide**](ENGINEERING.md) · [How measurement works](docs/MEASUREMENT.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Security](SECURITY.md)
 
