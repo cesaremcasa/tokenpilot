@@ -84,6 +84,14 @@ describe("measurement integrity", () => {
       model: "grok-4.7",
       reasoningEffort: "low"
     });
+    expect(comparisonIdentity("claude", ["--model", "deepseek/deepseek-v4.1-flash", "--effort", "high"])).toEqual({
+      model: "deepseek/deepseek-v4.1-flash",
+      reasoningEffort: "high"
+    });
+    expect(comparisonIdentity("codex", ["exec", "--model", "openai/gpt-5.5"])).toEqual({
+      model: "openai/gpt-5.5",
+      reasoningEffort: undefined
+    });
   });
 
   it("does not treat a partial counter as a complete zero-filled total", () => {
