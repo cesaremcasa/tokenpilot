@@ -37,28 +37,41 @@ Immediate bypass: TOKENPILOT_BYPASS=1 codex
 `;
 
 function flag(args: string[], name: string): string | undefined {
-  const index = args.indexOf(name);
-  return index >= 0 ? args[index + 1] : undefined;
+  for (let index = 0; index < args.length; index += 1) {
+    const token = args[index];
+    if (token === name) return args[index + 1];
+    if (token.startsWith(`${name}=`)) return token.slice(name.length + 1);
+  }
+  return undefined;
 }
 
 function has(args: string[], name: string): boolean {
-  return args.includes(name);
+  return args.includes(name) || args.some((token) => token === `${name}=true`);
+}
+
+function wantsHelp(args: string[]): boolean {
+  return args.some((token) => token === "--help" || token === "-h" || token === "--help=true");
 }
 
 function rejectUnknownArguments(
   args: string[],
   options: { booleans?: readonly string[]; values?: readonly string[]; positionals?: number; start?: number } = {}
 ): void {
-  const booleans = new Set(options.booleans ?? []);
+  const booleans = new Set([...(options.booleans ?? []), "--help", "-h"]);
   const values = new Set(options.values ?? []);
   let positionals = 0;
   for (let index = options.start ?? 1; index < args.length; index += 1) {
     const token = args[index];
-    if (booleans.has(token)) continue;
+    if (booleans.has(token) || token === "--help=true") continue;
     if (values.has(token)) {
       const value = args[index + 1];
       if (!value || value.startsWith("-")) throw new Error(`Missing ${token}`);
       index += 1;
+      continue;
+    }
+    const equals = token.indexOf("=");
+    if (equals > 0 && values.has(token.slice(0, equals))) {
+      if (!token.slice(equals + 1)) throw new Error(`Missing ${token.slice(0, equals)}`);
       continue;
     }
     if (token.startsWith("-")) throw new Error(`Unknown flag: ${token}`);
@@ -234,7 +247,7 @@ export async function main(args = process.argv.slice(2)): Promise<number> {
     if (!isProvider(provider)) throw new Error("Invalid TokenPilot shim provider");
     return runProvider(provider, args.slice(2), paths);
   }
-  if ((command === "install" || command === "uninstall") && (has(args, "--help") || has(args, "-h"))) {
+  if (wantsHelp(args) && ["install", "uninstall", "doctor", "mode", "pricing", "agent", "collect", "sessions", "classify", "report", "status"].includes(command)) {
     process.stdout.write(HELP);
     return 0;
   }
@@ -294,7 +307,7 @@ export async function main(args = process.argv.slice(2)): Promise<number> {
     return 0;
   }
   if (command === "classify") {
-    rejectUnknownArguments(args, { positionals: 1, values: ["--kind", "--outcome"] });
+    rejectUnknownArguments(args, { positionals: 1, values: ["--kind", "--outcome", "--quality-evidence"] });
     const id = args[1];
     const kind = flag(args, "--kind") as TaskKind | undefined;
     const outcome = flag(args, "--outcome") as TaskOutcome | undefined;
