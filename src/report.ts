@@ -129,7 +129,15 @@ function tokenPressure(session: SessionSummary): number | undefined {
 }
 
 function hasCompleteCategories(session: SessionSummary): boolean {
-  return session.categoryMetricsComplete !== false;
+  return session.collectionState !== "incomplete" && session.categoryMetricsComplete !== false;
+}
+
+function comparisonIdentityKey(session: SessionSummary): string {
+  return `${session.model ?? "unspecified"}\u0000${session.cliVersion ?? "unspecified"}\u0000${session.reasoningEffort ?? "unspecified"}`;
+}
+
+function isComparableSession(session: SessionSummary): boolean {
+  return session.collectionState !== "incomplete";
 }
 
 function categoryTotal(session: SessionSummary): number | undefined {
@@ -174,12 +182,13 @@ function outcomeRate(sessions: SessionSummary[], outcome: "completed" | "rework"
 }
 
 /**
- * Quality is deliberately derived from the closed outcome vocabulary only.
- * Unknown outcomes fail open to an unverified result; they never become a
- * successful or failed quality claim and never expose provider content.
+ * Quality observations come from the closed outcome vocabulary. Formal
+ * equivalence is a separate recorded signal and is never inferred from
+ * outcomes alone. Unknown outcomes fail closed to an unverified result.
  */
 function qualityAssessment(baseline: SessionSummary[], treatment: SessionSummary[]): QualityAssessment {
   const knownOutcomes = new Set(["completed", "rework", "abandoned"]);
+  const formalEquivalence = [...baseline, ...treatment].every((session) => session.qualityEvidence === "formal-equivalence");
   const baselineCompletionRate = outcomeRate(baseline, "completed");
   const treatmentCompletionRate = outcomeRate(treatment, "completed");
   const baselineReworkRate = outcomeRate(baseline, "rework");
@@ -216,7 +225,9 @@ function qualityAssessment(baseline: SessionSummary[], treatment: SessionSummary
     && treatmentAbandonmentRate! <= baselineAbandonmentRate!;
   return {
     qualityObservation: observedNotDegraded ? "observed-not-degraded" : "degraded",
-    qualityEvidence: "observed-outcomes",
+    // Formal equivalence is reachable only when every matched session carries
+    // an explicit recorded verification signal and observed outcomes did not degrade.
+    qualityEvidence: formalEquivalence && observedNotDegraded ? "formal-equivalence" : "observed-outcomes",
     baselineCompletionRate,
     treatmentCompletionRate,
     baselineReworkRate,
@@ -246,19 +257,22 @@ function cacheShift(baseline: SessionSummary[], treatment: SessionSummary[], bas
 export function treatmentComparisons(summaries: SessionSummary[]): TreatmentComparison[] {
   const treatments = new Map<string, SessionSummary[]>();
   for (const session of summaries) {
+    if (!isComparableSession(session)) continue;
     const profile = session.comparisonProfile ?? (session.mode === "balanced" || session.mode === "reduce" ? session.optimizationProfile : undefined);
     if (!profile) continue;
     if ((session.mode === "balanced" || session.mode === "reduce") && session.optimizationApplied && session.optimizationProfile) {
-      const scope = `${session.provider}\u0000${session.taskKind}\u0000${profile}\u0000${pricingSignature(session)}`;
+      const scope = `${session.provider}\u0000${session.taskKind}\u0000${profile}\u0000${pricingSignature(session)}\u0000${comparisonIdentityKey(session)}`;
       treatments.set(scope, [...(treatments.get(scope) ?? []), session]);
     }
   }
 
   return [...treatments.entries()].flatMap(([key, treatment]) => {
-    const [provider, taskKind, optimizationProfile, priceSignature] = key.split("\u0000") as [TreatmentComparison["provider"], TreatmentComparison["taskKind"], string, string];
-    const sameProviderTask = summaries.filter((session) => session.mode === "observe" && session.provider === provider && session.taskKind === taskKind);
+    const [provider, taskKind, optimizationProfile, priceSignature, model, cliVersion, reasoningEffort] = key.split("\u0000") as [TreatmentComparison["provider"], TreatmentComparison["taskKind"], string, string, string, string, string];
+    const identity = `${model}\u0000${cliVersion}\u0000${reasoningEffort}`;
+    const sameProviderTask = summaries.filter((session) => isComparableSession(session) && session.mode === "observe" && session.provider === provider && session.taskKind === taskKind);
     const samePolicy = sameProviderTask.filter((session) => session.comparisonProfile === optimizationProfile);
-    const baseline = samePolicy.filter((session) => pricingSignature(session) === priceSignature);
+    const sameIdentity = samePolicy.filter((session) => comparisonIdentityKey(session) === identity);
+    const baseline = sameIdentity.filter((session) => pricingSignature(session) === priceSignature);
     const treatmentTotalsWithSource = treatment.map(completeTotal);
     if (treatmentTotalsWithSource.some((total) => total === undefined)) {
       return [stateComparison(provider, taskKind, optimizationProfile, "limited", "provider total missing or unverified; category total unavailable", baseline, treatment)];
@@ -266,11 +280,13 @@ export function treatmentComparisons(summaries: SessionSummary[]): TreatmentComp
     if (baseline.length === 0) {
       const treatmentSources = new Set(treatmentTotalsWithSource.map((total) => total!.source));
       const treatmentSource = treatmentSources.size === 1 ? [...treatmentSources][0] : "none";
-      const reason = samePolicy.length > 0
+      const reason = sameIdentity.length > 0
         ? "price snapshot split: no baseline has the treatment price snapshot"
-        : sameProviderTask.length > 0
-          ? "policy split: no baseline has the treatment policy"
-          : "no comparable baseline for provider and task type";
+        : samePolicy.length > 0
+          ? "identity split: no baseline has the treatment model, CLI version, and reasoning effort"
+          : sameProviderTask.length > 0
+            ? "policy split: no baseline has the treatment policy"
+            : "no comparable baseline for provider and task type";
       return [stateComparison(provider, taskKind, optimizationProfile, "incomparable", reason, [], treatment, treatmentSource)];
     }
     const baselineTotalsWithSource = baseline.map(completeTotal);
@@ -352,7 +368,7 @@ export function treatmentComparisons(summaries: SessionSummary[]): TreatmentComp
       // percentage the provider skill exists to report.
       baselineExpectedTreatmentTokens,
       treatmentRecordedTokens,
-      estimatedTokensAvoided: isCacheShift ? undefined : estimatedTokensAvoided,
+      estimatedTokensAvoided: tokenResult === "validated-reduction" ? estimatedTokensAvoided : undefined,
       tokenReductionPercent: isCacheShift ? undefined : tokenReductionPercent,
       tokenPressureDeltaPercent: isCacheShift || baselineMedianTokenPressure === undefined || treatmentMedianTokenPressure === undefined
         ? undefined
@@ -561,6 +577,7 @@ export function reportComparisonSummaryMarkdown(report: Report): string {
 }
 
 function cachePercent(session: SessionSummary): number | undefined {
+  if (session.collectionState === "incomplete") return undefined;
   if (session.provider === "kimi") return undefined;
   const valid = (value: number | undefined): value is number => value !== undefined && Number.isSafeInteger(value) && value >= 0;
   if (session.usageSourceCount !== 1 || !session.cacheReadComplete || !valid(session.inputCached)) return undefined;

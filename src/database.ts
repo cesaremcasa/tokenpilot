@@ -1,5 +1,7 @@
+import fs from "node:fs";
+import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { COLLECTION_UNAVAILABLE_REASONS, type AggregateRow, type AuditableSession, type CollectionUnavailableReason, type MeasurementCoverage, type PricingProfile, type Provider, type RunMode, type RunRecord, type SessionEvent, type SessionSummary, type TaskKind, type TaskOutcome, type UsageRecord } from "./types.js";
+import { COLLECTION_UNAVAILABLE_REASONS, type AggregateRow, type AuditableSession, type CollectionState, type CollectionUnavailableReason, type MeasurementCoverage, type PricingProfile, type Provider, type QualityEvidence, type RunMode, type RunRecord, type SessionEvent, type SessionSummary, type TaskKind, type TaskOutcome, type UsageRecord } from "./types.js";
 import { safeEvent, safeRun, safeUsage } from "./privacy.js";
 import { assertSafeStateFile, ensurePrivateDirectory, hasSafePrivateDirectory, type TokenPilotPaths } from "./paths.js";
 import { isPricingProfile } from "./pricing.js";
@@ -7,7 +9,9 @@ import { isPricingProfile } from "./pricing.js";
 // Grok OTLP v1 stored the provider's full input counter in input_new even
 // though cache_read was its included component. New v2 rows are normalized at
 // collection time; reports normalize legacy rows without rewriting history.
-const NORMALIZED_INPUT_NEW_SQL = "CASE WHEN source = 'grok-otlp-metrics-v1' THEN MAX(0, COALESCE(input_new, 0) - COALESCE(input_cached, 0)) ELSE COALESCE(input_new, 0) END";
+// Missing counters stay NULL so a partial export cannot be summed as zero.
+const NORMALIZED_INPUT_NEW_SQL = "CASE WHEN source = 'grok-otlp-metrics-v1' THEN CASE WHEN input_new IS NOT NULL AND input_cached IS NOT NULL THEN MAX(0, input_new - input_cached) END ELSE input_new END";
+const INCOMPLETE_RUN_ID = /^[A-Za-z0-9._-]{1,80}$/;
 
 export interface TelemetryDatabaseOptions {
   /** A report must never create, migrate, or journal a database. */
@@ -16,13 +20,20 @@ export interface TelemetryDatabaseOptions {
 
 export class TelemetryDatabase {
   private readonly db: DatabaseSync;
+  private readonly paths: TokenPilotPaths;
+  private readonly readOnly: boolean;
   private readonly hasReportedTotalColumn: boolean;
   private readonly hasReportedTotalSemanticsColumn: boolean;
   private readonly hasComparisonProfileColumn: boolean;
   private readonly hasPricingProfileColumn: boolean;
   private readonly hasCollectionReasonColumn: boolean;
+  private readonly hasModelColumn: boolean;
+  private readonly hasReasoningEffortColumn: boolean;
+  private readonly hasQualityEvidenceColumn: boolean;
 
   constructor(paths: TokenPilotPaths, options: TelemetryDatabaseOptions = {}) {
+    this.paths = paths;
+    this.readOnly = options.readOnly === true;
     if (options.readOnly) {
       if (!hasSafePrivateDirectory(paths, paths.dataDir)) throw new Error("TokenPilot telemetry directory is unavailable");
       assertSafeStateFile(paths, paths.databaseFile);
@@ -32,6 +43,9 @@ export class TelemetryDatabase {
       this.hasComparisonProfileColumn = this.runColumnExists("comparison_profile");
       this.hasPricingProfileColumn = this.runColumnExists("pricing_profile");
       this.hasCollectionReasonColumn = this.runColumnExists("collection_reason");
+      this.hasModelColumn = this.runColumnExists("model");
+      this.hasReasoningEffortColumn = this.runColumnExists("reasoning_effort");
+      this.hasQualityEvidenceColumn = this.runColumnExists("quality_evidence");
       return;
     }
     ensurePrivateDirectory(paths, paths.dataDir);
@@ -47,6 +61,9 @@ export class TelemetryDatabase {
     this.hasComparisonProfileColumn = this.runColumnExists("comparison_profile");
     this.hasPricingProfileColumn = this.runColumnExists("pricing_profile");
     this.hasCollectionReasonColumn = this.runColumnExists("collection_reason");
+    this.hasModelColumn = this.runColumnExists("model");
+    this.hasReasoningEffortColumn = this.runColumnExists("reasoning_effort");
+    this.hasQualityEvidenceColumn = this.runColumnExists("quality_evidence");
   }
 
   private migrate(): void {
@@ -65,6 +82,9 @@ export class TelemetryDatabase {
         pricing_profile TEXT,
         collection_state TEXT NOT NULL,
         collection_reason TEXT,
+        model TEXT,
+        reasoning_effort TEXT,
+        quality_evidence TEXT,
         task_kind TEXT NOT NULL DEFAULT 'unknown',
         outcome TEXT NOT NULL DEFAULT 'unknown'
       ) STRICT;
@@ -103,6 +123,9 @@ export class TelemetryDatabase {
     this.ensureRunColumn("comparison_profile", "TEXT");
     this.ensureRunColumn("pricing_profile", "TEXT");
     this.ensureRunColumn("collection_reason", "TEXT");
+    this.ensureRunColumn("model", "TEXT");
+    this.ensureRunColumn("reasoning_effort", "TEXT");
+    this.ensureRunColumn("quality_evidence", "TEXT");
     this.ensureUsageColumn("reported_total", "INTEGER");
     this.ensureUsageColumn("reported_total_includes_cached_input", "INTEGER");
   }
@@ -121,8 +144,45 @@ export class TelemetryDatabase {
     return columns.some((column) => column.name === name);
   }
 
-  private ensureRunColumn(name: "optimization_applied" | "optimization_profile" | "comparison_profile" | "pricing_profile" | "collection_reason", definition: string): void {
+  private ensureRunColumn(name: "optimization_applied" | "optimization_profile" | "comparison_profile" | "pricing_profile" | "collection_reason" | "model" | "reasoning_effort" | "quality_evidence", definition: string): void {
     if (!this.runColumnExists(name)) this.db.exec(`ALTER TABLE runs ADD COLUMN ${name} ${definition}`);
+  }
+
+  private incompleteDirectory(): string {
+    return path.join(this.paths.dataDir, "incomplete");
+  }
+
+  private incompleteMarkerPath(runId: string): string | undefined {
+    if (!INCOMPLETE_RUN_ID.test(runId)) return undefined;
+    return path.join(this.incompleteDirectory(), runId);
+  }
+
+  private writeIncompleteMarker(runId: string, reason: CollectionUnavailableReason): void {
+    const marker = this.incompleteMarkerPath(runId);
+    if (!marker) throw new Error("Invalid TokenPilot run id");
+    if (this.readOnly) throw new Error("TokenPilot telemetry is read-only");
+    ensurePrivateDirectory(this.paths, this.incompleteDirectory());
+    fs.writeFileSync(marker, `${reason}\n`, { mode: 0o600 });
+  }
+
+  incompleteReason(runId: string): CollectionUnavailableReason | undefined {
+    const marker = this.incompleteMarkerPath(runId);
+    if (!marker) return undefined;
+    try {
+      const reason = fs.readFileSync(marker, "utf8").trim();
+      return COLLECTION_UNAVAILABLE_REASONS.includes(reason as CollectionUnavailableReason)
+        ? reason as CollectionUnavailableReason
+        : "otlp-incomplete";
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === "ENOENT") return undefined;
+      return "otlp-incomplete";
+    }
+  }
+
+  isIncomplete(runId: string): boolean {
+    if (this.incompleteReason(runId)) return true;
+    const row = this.db.prepare("SELECT collection_state AS collectionState FROM runs WHERE id = ?").get(runId) as { collectionState?: string } | undefined;
+    return row?.collectionState === "incomplete";
   }
 
   /**
@@ -160,22 +220,53 @@ export class TelemetryDatabase {
   createRun(record: RunRecord): void {
     safeRun(record);
     this.db.prepare(`INSERT INTO runs
-      (id, provider, mode, started_at, ended_at, exit_code, cli_version, optimization_applied, optimization_profile, comparison_profile, pricing_profile, collection_state, collection_reason, task_kind, outcome)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+      (id, provider, mode, started_at, ended_at, exit_code, cli_version, optimization_applied, optimization_profile, comparison_profile, pricing_profile, collection_state, collection_reason, model, reasoning_effort, quality_evidence, task_kind, outcome)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
       .run(record.id, record.provider, record.mode, record.startedAt, record.endedAt ?? null, record.exitCode ?? null,
         record.cliVersion ?? null, record.optimizationApplied ? 1 : 0, record.optimizationProfile ?? null,
         record.comparisonProfile ?? null, record.pricingProfile ? JSON.stringify(record.pricingProfile) : null,
-        record.collectionState, record.collectionReason ?? null, record.taskKind, record.outcome);
+        record.collectionState, record.collectionReason ?? null, record.model ?? null, record.reasoningEffort ?? null,
+        record.qualityEvidence ?? "observed-outcomes", record.taskKind, record.outcome);
   }
 
   finishRun(id: string, exitCode: number | null, endedAt: string): void {
-    this.db.prepare("UPDATE runs SET ended_at = ?, exit_code = ?, collection_state = 'pending', collection_reason = NULL WHERE id = ?")
+    this.db.prepare(`UPDATE runs SET ended_at = ?, exit_code = ?,
+      collection_state = CASE WHEN collection_state = 'incomplete' THEN 'incomplete' ELSE 'pending' END,
+      collection_reason = CASE WHEN collection_state = 'incomplete' THEN collection_reason ELSE NULL END
+      WHERE id = ?`)
       .run(endedAt, exitCode, id);
   }
 
-  markCollection(id: string, state: "collected" | "unavailable", reason?: CollectionUnavailableReason): void {
+  markCollection(id: string, state: "collected" | "unavailable" | "incomplete", reason?: CollectionUnavailableReason): void {
     if (state === "collected" && reason) throw new Error("A measured collection cannot have an unavailable reason");
+    if (state === "collected" && this.isIncomplete(id)) {
+      this.db.prepare("UPDATE runs SET collection_state = 'incomplete', collection_reason = ? WHERE id = ?")
+        .run(this.incompleteReason(id) ?? "otlp-incomplete", id);
+      return;
+    }
+    if (state === "incomplete") {
+      this.markIncomplete(id, reason ?? "otlp-incomplete");
+      return;
+    }
     this.db.prepare("UPDATE runs SET collection_state = ?, collection_reason = ? WHERE id = ?").run(state, reason ?? null, id);
+  }
+
+  markIncomplete(id: string, reason: CollectionUnavailableReason): void {
+    if (!COLLECTION_UNAVAILABLE_REASONS.includes(reason)) throw new Error("Refusing unknown collection reason");
+    this.writeIncompleteMarker(id, reason);
+    try {
+      this.db.prepare("UPDATE runs SET collection_state = 'incomplete', collection_reason = ? WHERE id = ?").run(reason, id);
+    } catch {
+      // The sidecar is the durable fail-closed record if SQLite cannot accept the update.
+    }
+  }
+
+  recordQualityEvidence(id: string, evidence: QualityEvidence): boolean {
+    if (evidence !== "formal-equivalence" && evidence !== "observed-outcomes") {
+      throw new Error("Quality evidence must be observed-outcomes or formal-equivalence");
+    }
+    const result = this.db.prepare("UPDATE runs SET quality_evidence = ? WHERE id = ?").run(evidence, id);
+    return result.changes === 1;
   }
 
   addUsage(record: UsageRecord): void {
@@ -204,10 +295,25 @@ export class TelemetryDatabase {
     }
   }
 
-  private normalizeRun(row: RunRecord & { optimizationApplied?: boolean | number; pricingProfile?: string | PricingProfile | null; collectionReason?: string | null }): RunRecord {
+  private storedQualityEvidence(value: unknown): QualityEvidence | undefined {
+    return value === "formal-equivalence" || value === "observed-outcomes" ? value : undefined;
+  }
+
+  private normalizeRun(row: RunRecord & { optimizationApplied?: boolean | number; pricingProfile?: string | PricingProfile | null; collectionReason?: string | null; qualityEvidence?: string | null }): RunRecord {
     const pricingProfile = typeof row.pricingProfile === "string" ? this.storedPricingProfile(row.pricingProfile) : row.pricingProfile;
-    const collectionReason = COLLECTION_UNAVAILABLE_REASONS.includes(row.collectionReason as CollectionUnavailableReason) ? row.collectionReason as CollectionUnavailableReason : undefined;
-    return { ...row, pricingProfile, collectionReason, optimizationApplied: Boolean(row.optimizationApplied) };
+    const sidecarReason = this.incompleteReason(row.id);
+    const storedReason = COLLECTION_UNAVAILABLE_REASONS.includes(row.collectionReason as CollectionUnavailableReason) ? row.collectionReason as CollectionUnavailableReason : undefined;
+    const incomplete = Boolean(sidecarReason) || row.collectionState === "incomplete";
+    const collectionReason = incomplete ? sidecarReason ?? storedReason ?? "otlp-incomplete" : storedReason;
+    const collectionState: CollectionState = incomplete ? "incomplete" : row.collectionState;
+    return {
+      ...row,
+      pricingProfile,
+      collectionReason,
+      collectionState,
+      qualityEvidence: this.storedQualityEvidence(row.qualityEvidence) ?? "observed-outcomes",
+      optimizationApplied: Boolean(row.optimizationApplied)
+    };
   }
 
   getPendingRuns(): RunRecord[] {
@@ -216,6 +322,9 @@ export class TelemetryDatabase {
         optimization_profile AS optimizationProfile, ${this.hasComparisonProfileColumn ? "comparison_profile" : "NULL"} AS comparisonProfile, collection_state AS collectionState,
         ${this.hasCollectionReasonColumn ? "collection_reason" : "NULL"} AS collectionReason,
         ${this.hasPricingProfileColumn ? "pricing_profile" : "NULL"} AS pricingProfile,
+        ${this.hasModelColumn ? "model" : "NULL"} AS model,
+        ${this.hasReasoningEffortColumn ? "reasoning_effort" : "NULL"} AS reasoningEffort,
+        ${this.hasQualityEvidenceColumn ? "quality_evidence" : "NULL"} AS qualityEvidence,
         task_kind AS taskKind, outcome FROM runs
         WHERE collection_state = 'pending' AND ended_at IS NOT NULL ORDER BY ended_at ASC`)
       .all() as unknown as Array<RunRecord & { optimizationApplied?: number }>).map((row) => this.normalizeRun(row));
@@ -233,7 +342,11 @@ export class TelemetryDatabase {
         exit_code AS exitCode, cli_version AS cliVersion, optimization_applied AS optimizationApplied,
         optimization_profile AS optimizationProfile, ${this.hasComparisonProfileColumn ? "comparison_profile" : "NULL"} AS comparisonProfile,
         ${this.hasPricingProfileColumn ? "pricing_profile" : "NULL"} AS pricingProfile,
-        collection_state AS collectionState, ${this.hasCollectionReasonColumn ? "collection_reason" : "NULL"} AS collectionReason, task_kind AS taskKind, outcome
+        collection_state AS collectionState, ${this.hasCollectionReasonColumn ? "collection_reason" : "NULL"} AS collectionReason,
+        ${this.hasModelColumn ? "model" : "NULL"} AS model,
+        ${this.hasReasoningEffortColumn ? "reasoning_effort" : "NULL"} AS reasoningEffort,
+        ${this.hasQualityEvidenceColumn ? "quality_evidence" : "NULL"} AS qualityEvidence,
+        task_kind AS taskKind, outcome
         FROM runs WHERE started_at >= ? ${filter} ORDER BY started_at DESC LIMIT ?`)
       .all(since, limit) as unknown as Array<RunRecord & { optimizationApplied?: number }>).map((row) => this.normalizeRun(row));
   }
@@ -259,6 +372,9 @@ export class TelemetryDatabase {
       optimization_profile AS optimizationProfile, ${this.hasComparisonProfileColumn ? "comparison_profile" : "NULL"} AS comparisonProfile,
       ${this.hasPricingProfileColumn ? "pricing_profile" : "NULL"} AS pricingProfile, collection_state AS collectionState,
       ${this.hasCollectionReasonColumn ? "collection_reason" : "NULL"} AS collectionReason,
+      ${this.hasModelColumn ? "model" : "NULL"} AS model,
+      ${this.hasReasoningEffortColumn ? "reasoning_effort" : "NULL"} AS reasoningEffort,
+      ${this.hasQualityEvidenceColumn ? "quality_evidence" : "NULL"} AS qualityEvidence,
       task_kind AS taskKind, outcome FROM runs WHERE id = ?`).get(id) as RunRecord & { optimizationApplied?: number } | undefined;
     return row ? this.normalizeRun(row) : undefined;
   }
@@ -269,15 +385,15 @@ export class TelemetryDatabase {
       : "NULL";
     return this.db.prepare(`
       WITH usage AS (
-        SELECT run_id, SUM(${NORMALIZED_INPUT_NEW_SQL}) AS input_new, SUM(COALESCE(input_cached, 0)) AS input_cached,
-          SUM(COALESCE(cache_created, 0)) AS cache_created, SUM(COALESCE(output, 0)) AS output,
-          SUM(COALESCE(reasoning, 0)) AS reasoning, SUM(COALESCE(model_calls, 0)) AS model_calls,
-          MAX(CASE WHEN input_new IS NOT NULL THEN 1 ELSE 0 END) AS has_input_new,
-          MAX(CASE WHEN input_cached IS NOT NULL THEN 1 ELSE 0 END) AS has_input_cached,
-          MAX(CASE WHEN cache_created IS NOT NULL THEN 1 ELSE 0 END) AS has_cache_created,
-          MAX(CASE WHEN output IS NOT NULL THEN 1 ELSE 0 END) AS has_output,
-          MAX(CASE WHEN reasoning IS NOT NULL THEN 1 ELSE 0 END) AS has_reasoning,
-          MAX(CASE WHEN model_calls IS NOT NULL THEN 1 ELSE 0 END) AS has_model_calls${this.hasReportedTotalColumn ? ", SUM(CASE WHEN reported_total IS NOT NULL THEN 1 ELSE 0 END) AS has_reported_total, SUM(reported_total) AS reported_total" : ""}
+        SELECT run_id, SUM(${NORMALIZED_INPUT_NEW_SQL}) AS input_new, SUM(input_cached) AS input_cached,
+          SUM(cache_created) AS cache_created, SUM(output) AS output,
+          SUM(reasoning) AS reasoning, SUM(model_calls) AS model_calls,
+          MIN(CASE WHEN input_new IS NOT NULL THEN 1 ELSE 0 END) AS has_input_new,
+          MIN(CASE WHEN input_cached IS NOT NULL THEN 1 ELSE 0 END) AS has_input_cached,
+          MIN(CASE WHEN cache_created IS NOT NULL THEN 1 ELSE 0 END) AS has_cache_created,
+          MIN(CASE WHEN output IS NOT NULL THEN 1 ELSE 0 END) AS has_output,
+          MIN(CASE WHEN reasoning IS NOT NULL THEN 1 ELSE 0 END) AS has_reasoning,
+          MIN(CASE WHEN model_calls IS NOT NULL THEN 1 ELSE 0 END) AS has_model_calls${this.hasReportedTotalColumn ? ", MIN(CASE WHEN reported_total IS NOT NULL THEN 1 ELSE 0 END) AS has_reported_total, SUM(reported_total) AS reported_total" : ""}
         FROM usage_records GROUP BY run_id
       ), events AS (
         SELECT run_id,
@@ -309,16 +425,24 @@ export class TelemetryDatabase {
   }
 
   measurementCoverageSince(since: string): MeasurementCoverage[] {
-    return this.db.prepare(`
+    const rows = this.db.prepare(`
       WITH measured AS (SELECT DISTINCT run_id FROM usage_records)
-      SELECT r.provider AS provider, COUNT(*) AS sessions,
-        SUM(CASE WHEN m.run_id IS NOT NULL THEN 1 ELSE 0 END) AS measuredSessions,
-        SUM(CASE WHEN m.run_id IS NULL THEN 1 ELSE 0 END) AS unavailableSessions
+      SELECT r.id AS id, r.provider AS provider, r.collection_state AS collectionState,
+        CASE WHEN m.run_id IS NOT NULL THEN 1 ELSE 0 END AS measured
       FROM runs r LEFT JOIN measured m ON m.run_id = r.id
       WHERE r.started_at >= ?
-      GROUP BY r.provider
       ORDER BY r.provider
-    `).all(since) as unknown as MeasurementCoverage[];
+    `).all(since) as unknown as Array<{ id: string; provider: Provider; collectionState: string; measured: number }>;
+    const coverage = new Map<Provider, MeasurementCoverage>();
+    for (const row of rows) {
+      const current = coverage.get(row.provider) ?? { provider: row.provider, sessions: 0, measuredSessions: 0, unavailableSessions: 0 };
+      current.sessions += 1;
+      const incomplete = row.collectionState === "incomplete" || Boolean(this.incompleteReason(row.id));
+      if (row.measured === 1 && !incomplete) current.measuredSessions += 1;
+      else current.unavailableSessions += 1;
+      coverage.set(row.provider, current);
+    }
+    return [...coverage.values()];
   }
 
   /** Safe, content-free evidence index. A pending run is explicitly unavailable. */
@@ -326,16 +450,16 @@ export class TelemetryDatabase {
     if (!Number.isInteger(limit) || limit < 1 || limit > 100) throw new Error("Invalid TokenPilot session limit");
     const filter = unclassified ? "AND r.task_kind = 'unknown'" : "";
     const reportedSemantics = this.hasReportedTotalSemanticsColumn
-      ? "MAX(CASE WHEN u.reported_total IS NOT NULL AND (u.reported_total_includes_cached_input = 1 OR u.source = 'grok-cli-json-usage-v1') THEN 1 ELSE 0 END)"
+      ? "MIN(CASE WHEN u.reported_total IS NOT NULL AND (u.reported_total_includes_cached_input = 1 OR u.source = 'grok-cli-json-usage-v1') THEN 1 ELSE 0 END)"
       : "0";
     const rows = this.db.prepare(`
       WITH usage AS (
         SELECT u.run_id, COUNT(*) AS samples,
-          MAX(CASE WHEN u.input_new IS NOT NULL THEN 1 ELSE 0 END) AS has_input_new,
-          MAX(CASE WHEN u.input_cached IS NOT NULL THEN 1 ELSE 0 END) AS has_input_cached,
-          MAX(CASE WHEN u.cache_created IS NOT NULL THEN 1 ELSE 0 END) AS has_cache_created,
-          MAX(CASE WHEN u.output IS NOT NULL THEN 1 ELSE 0 END) AS has_output,
-          ${this.hasReportedTotalColumn ? "MAX(CASE WHEN u.reported_total IS NOT NULL THEN 1 ELSE 0 END)" : "0"} AS has_reported_total,
+          MIN(CASE WHEN u.input_new IS NOT NULL THEN 1 ELSE 0 END) AS has_input_new,
+          MIN(CASE WHEN u.input_cached IS NOT NULL THEN 1 ELSE 0 END) AS has_input_cached,
+          MIN(CASE WHEN u.cache_created IS NOT NULL THEN 1 ELSE 0 END) AS has_cache_created,
+          MIN(CASE WHEN u.output IS NOT NULL THEN 1 ELSE 0 END) AS has_output,
+          ${this.hasReportedTotalColumn ? "MIN(CASE WHEN u.reported_total IS NOT NULL THEN 1 ELSE 0 END)" : "0"} AS has_reported_total,
           ${reportedSemantics} AS reported_total_includes_cached_input
         FROM usage_records u GROUP BY u.run_id
       )
@@ -356,12 +480,15 @@ export class TelemetryDatabase {
       reportedTotalIncludesCachedInput: number; hasInputNew: number; hasInputCached: number; hasCacheCreated: number; hasOutput: number;
     }>;
     return rows.map((row) => {
-      const measured = row.samples > 0;
+      const incomplete = row.collectionState === "incomplete" || Boolean(this.incompleteReason(row.id));
+      const measured = row.samples > 0 && !incomplete;
       const categoryComplete = row.hasInputNew === 1 && row.hasInputCached === 1 && row.hasCacheCreated === 1 && row.hasOutput === 1;
       const categoryPresent = row.hasInputNew === 1 || row.hasInputCached === 1 || row.hasCacheCreated === 1 || row.hasOutput === 1;
       const providerTotal = row.hasReportedTotal === 1 && row.reportedTotalIncludesCachedInput === 1;
       const storedReason = COLLECTION_UNAVAILABLE_REASONS.includes(row.collectionReason as CollectionUnavailableReason) ? row.collectionReason as CollectionUnavailableReason : undefined;
-      const unavailableReason = measured ? undefined : row.collectionState === "pending" ? "collection-pending" : storedReason ?? "no-correlated-counters";
+      const unavailableReason = incomplete
+        ? this.incompleteReason(row.id) ?? storedReason ?? "otlp-incomplete"
+        : measured ? undefined : row.collectionState === "pending" ? "collection-pending" : storedReason ?? "no-correlated-counters";
       const profile = this.storedPricingProfile(row.pricingProfile);
       return {
         id: row.id,
@@ -390,15 +517,15 @@ export class TelemetryDatabase {
           MIN(CASE WHEN input_new IS NOT NULL THEN 1 ELSE 0 END) AS inputNewComplete,
           MIN(CASE WHEN cache_created IS NOT NULL THEN 1 ELSE 0 END) AS cacheCreatedComplete,
           ${this.hasReportedTotalColumn && this.hasReportedTotalSemanticsColumn ? "MIN(CASE WHEN reported_total IS NOT NULL AND output IS NOT NULL AND (reported_total_includes_cached_input = 1 OR source = 'grok-cli-json-usage-v1') THEN 1 ELSE 0 END)" : "0"} AS reportedInputComplete,
-          SUM(${NORMALIZED_INPUT_NEW_SQL}) AS input_new, SUM(COALESCE(input_cached, 0)) AS input_cached,
-          SUM(COALESCE(cache_created, 0)) AS cache_created, SUM(COALESCE(output, 0)) AS output,
-          SUM(COALESCE(reasoning, 0)) AS reasoning,
+          SUM(${NORMALIZED_INPUT_NEW_SQL}) AS input_new, SUM(input_cached) AS input_cached,
+          SUM(cache_created) AS cache_created, SUM(output) AS output,
+          SUM(reasoning) AS reasoning,
           MAX(CASE WHEN input_new IS NOT NULL OR input_cached IS NOT NULL OR cache_created IS NOT NULL OR output IS NOT NULL OR reasoning IS NOT NULL THEN 1 ELSE 0 END) AS has_detailed_usage,
-          MAX(CASE WHEN input_new IS NOT NULL THEN 1 ELSE 0 END) AS has_input_new,
-          MAX(CASE WHEN input_cached IS NOT NULL THEN 1 ELSE 0 END) AS has_input_cached,
-          MAX(CASE WHEN cache_created IS NOT NULL THEN 1 ELSE 0 END) AS has_cache_created,
-          MAX(CASE WHEN output IS NOT NULL THEN 1 ELSE 0 END) AS has_output,
-          MAX(CASE WHEN reasoning IS NOT NULL THEN 1 ELSE 0 END) AS has_reasoning${this.hasReportedTotalColumn ? ", SUM(CASE WHEN reported_total IS NOT NULL THEN reported_total ELSE 0 END) AS reported_total, MAX(CASE WHEN reported_total IS NOT NULL THEN 1 ELSE 0 END) AS has_reported_total" : ""}${this.hasReportedTotalSemanticsColumn ? ", MAX(CASE WHEN reported_total IS NOT NULL AND (reported_total_includes_cached_input = 1 OR source = 'grok-cli-json-usage-v1') THEN 1 ELSE 0 END) AS reported_total_includes_cached_input" : ""}
+          MIN(CASE WHEN input_new IS NOT NULL THEN 1 ELSE 0 END) AS has_input_new,
+          MIN(CASE WHEN input_cached IS NOT NULL THEN 1 ELSE 0 END) AS has_input_cached,
+          MIN(CASE WHEN cache_created IS NOT NULL THEN 1 ELSE 0 END) AS has_cache_created,
+          MIN(CASE WHEN output IS NOT NULL THEN 1 ELSE 0 END) AS has_output,
+          MIN(CASE WHEN reasoning IS NOT NULL THEN 1 ELSE 0 END) AS has_reasoning${this.hasReportedTotalColumn ? ", SUM(reported_total) AS reported_total, MIN(CASE WHEN reported_total IS NOT NULL THEN 1 ELSE 0 END) AS has_reported_total" : ""}${this.hasReportedTotalSemanticsColumn ? ", MIN(CASE WHEN reported_total IS NOT NULL AND (reported_total_includes_cached_input = 1 OR source = 'grok-cli-json-usage-v1') THEN 1 ELSE 0 END) AS reported_total_includes_cached_input" : ""}
         FROM usage_records GROUP BY run_id
       ), events AS (
         SELECT run_id,
@@ -410,6 +537,9 @@ export class TelemetryDatabase {
         u.cacheReadComplete, u.inputNewComplete, u.cacheCreatedComplete, u.reportedInputComplete,
         r.provider, r.mode, r.optimization_applied AS optimizationApplied,
         r.optimization_profile AS optimizationProfile, ${this.hasComparisonProfileColumn ? "r.comparison_profile" : "NULL"} AS comparisonProfile,
+        r.cli_version AS cliVersion, ${this.hasModelColumn ? "r.model" : "NULL"} AS model,
+        ${this.hasReasoningEffortColumn ? "r.reasoning_effort" : "NULL"} AS reasoningEffort,
+        r.collection_state AS collectionState, ${this.hasQualityEvidenceColumn ? "r.quality_evidence" : "NULL"} AS qualityEvidence,
         ${this.hasPricingProfileColumn ? "r.pricing_profile" : "NULL"} AS pricingProfile, r.task_kind AS taskKind, r.outcome,
         MAX(0, strftime('%s', COALESCE(r.ended_at, datetime('now'))) - strftime('%s', r.started_at)) AS durationSeconds,
         u.input_new AS inputNew, u.input_cached AS inputCached, u.cache_created AS cacheCreated,
@@ -435,26 +565,29 @@ export class TelemetryDatabase {
       reportedTotalIncludesCachedInput: number;
     }>).map((row) => {
       const pricingProfile = this.storedPricingProfile(row.pricingProfile);
-      const categoriesPresent = row.hasInputNew === 1 && row.hasInputCached === 1 && row.hasCacheCreated === 1 && row.hasOutput === 1;
+      const incomplete = row.collectionState === "incomplete" || Boolean(this.incompleteReason(row.id));
+      const categoriesPresent = !incomplete && row.hasInputNew === 1 && row.hasInputCached === 1 && row.hasCacheCreated === 1 && row.hasOutput === 1;
       const reasoningPresent = row.provider === "codex" || row.provider === "grok"
         || pricingProfile?.rates.reasoningUsdPerMillion === undefined || row.hasReasoning === 1;
       return {
         ...row,
-        cacheReadComplete: Boolean(row.cacheReadComplete),
-        inputNewComplete: Boolean(row.inputNewComplete),
-        cacheCreatedComplete: Boolean(row.cacheCreatedComplete),
-        reportedInputComplete: Boolean(row.reportedInputComplete),
-        inputNew: row.hasInputNew === 1 ? row.inputNew : undefined,
-        inputCached: row.hasInputCached === 1 ? row.inputCached : undefined,
-        cacheCreated: row.hasCacheCreated === 1 ? row.cacheCreated : undefined,
-        output: row.hasOutput === 1 ? row.output : undefined,
-        reasoning: row.hasReasoning === 1 ? row.reasoning : undefined,
+        cacheReadComplete: !incomplete && Boolean(row.cacheReadComplete),
+        inputNewComplete: !incomplete && Boolean(row.inputNewComplete),
+        cacheCreatedComplete: !incomplete && Boolean(row.cacheCreatedComplete),
+        reportedInputComplete: !incomplete && Boolean(row.reportedInputComplete),
+        inputNew: !incomplete && row.hasInputNew === 1 ? row.inputNew : undefined,
+        inputCached: !incomplete && row.hasInputCached === 1 ? row.inputCached : undefined,
+        cacheCreated: !incomplete && row.hasCacheCreated === 1 ? row.cacheCreated : undefined,
+        output: !incomplete && row.hasOutput === 1 ? row.output : undefined,
+        reasoning: !incomplete && row.hasReasoning === 1 ? row.reasoning : undefined,
         pricingProfile,
-        pricingCompatible: Boolean(pricingProfile && categoriesPresent && reasoningPresent),
-        reportedTotal: row.hasReportedTotal === 1 ? row.reportedTotal : undefined,
-        reportedTotalIncludesCachedInput: row.hasReportedTotal === 1 && row.reportedTotalIncludesCachedInput === 1,
+        pricingCompatible: Boolean(!incomplete && pricingProfile && categoriesPresent && reasoningPresent),
+        reportedTotal: !incomplete && row.hasReportedTotal === 1 ? row.reportedTotal : undefined,
+        reportedTotalIncludesCachedInput: !incomplete && row.hasReportedTotal === 1 && row.reportedTotalIncludesCachedInput === 1,
         categoryMetricsComplete: categoriesPresent,
         measurementBasis: categoriesPresent ? "token-pressure" : "provider-total",
+        collectionState: incomplete ? "incomplete" : row.collectionState,
+        qualityEvidence: this.storedQualityEvidence(row.qualityEvidence) ?? "observed-outcomes",
         optimizationApplied: Boolean(row.optimizationApplied)
       };
     });

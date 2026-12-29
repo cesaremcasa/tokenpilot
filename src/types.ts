@@ -7,14 +7,17 @@ export type TaskKind = "feature" | "bugfix" | "research" | "operations" | "bench
 export type TaskOutcome = "completed" | "rework" | "abandoned" | "unknown";
 export type QualityObservation = "observed-not-degraded" | "degraded" | "unknown";
 export type QualityEvidence = "observed-outcomes" | "formal-equivalence";
-export type CollectionState = "pending" | "collected" | "unavailable";
+export type CollectionState = "pending" | "collected" | "unavailable" | "incomplete";
 export const COLLECTION_UNAVAILABLE_REASONS = [
   "collection-pending",
   "grok-tty",
   "kimi-envelope",
   "otlp-missing",
   "no-correlated-counters",
-  "collector-unavailable"
+  "collector-unavailable",
+  "otlp-export-rejected",
+  "otlp-write-failed",
+  "otlp-incomplete"
 ] as const;
 export type CollectionUnavailableReason = (typeof COLLECTION_UNAVAILABLE_REASONS)[number];
 export type MeasurementState = "measured" | "unavailable";
@@ -55,6 +58,10 @@ export interface RunRecord {
   endedAt?: string;
   exitCode?: number | null;
   cliVersion?: string;
+  /** Explicit native model selector recorded at launch, never inferred. */
+  model?: string;
+  /** Explicit or injected reasoning-effort setting recorded at launch. */
+  reasoningEffort?: string;
   optimizationApplied?: boolean;
   optimizationProfile?: string;
   /** The policy profile assigned to this observe/treatment experiment pair. */
@@ -64,6 +71,11 @@ export interface RunRecord {
   collectionState: CollectionState;
   /** Closed, content-free vocabulary; never a provider error or output string. */
   collectionReason?: CollectionUnavailableReason;
+  /**
+   * Formal quality-equivalence is recorded only through an explicit verification
+   * path. Observed outcomes never promote this field on their own.
+   */
+  qualityEvidence?: QualityEvidence;
   taskKind: TaskKind;
   outcome: TaskOutcome;
 }
@@ -160,6 +172,11 @@ export interface SessionSummary {
   optimizationApplied: boolean;
   optimizationProfile?: string;
   comparisonProfile?: string;
+  cliVersion?: string;
+  model?: string;
+  reasoningEffort?: string;
+  collectionState?: CollectionState;
+  qualityEvidence?: QualityEvidence;
   taskKind: TaskKind;
   outcome: TaskOutcome;
   durationSeconds: number;

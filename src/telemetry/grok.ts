@@ -3,6 +3,7 @@ import http from "node:http";
 import type { AddressInfo } from "node:net";
 import type { TelemetryDatabase } from "../database.js";
 import type { UsageMetrics } from "../types.js";
+import { markTelemetryIncomplete } from "./fail-closed.js";
 import { configureLoopbackReceiver } from "./server.js";
 
 const MAX_INCOMPLETE_LINE = 256;
@@ -235,6 +236,10 @@ export function parseGrokOtlpMetrics(payload: Buffer): UsageMetrics | undefined 
   return completeUsage(parseGrokOtlpMetricSamples(payload)?.delta ?? {});
 }
 
+export function grokOtlpPayloadIsParseable(payload: Buffer): boolean {
+  return payload.length > 0 && payload.length <= MAX_BODY_BYTES && protoFields(payload) !== undefined;
+}
+
 function writeResponse(response: http.ServerResponse, status: number): void {
   response.statusCode = status;
   response.setHeader("content-length", "0");
@@ -265,6 +270,7 @@ export async function startGrokMetricsReceiver(database: TelemetryDatabase, runI
     const contentType = request.headers["content-type"];
     if (typeof contentType !== "string" || (!contentType.startsWith("application/x-protobuf") && !contentType.startsWith("application/protobuf"))) {
       request.resume();
+      markTelemetryIncomplete(database, runId, "otlp-export-rejected");
       writeResponse(response, 415);
       return;
     }
@@ -274,8 +280,11 @@ export async function startGrokMetricsReceiver(database: TelemetryDatabase, runI
     request.on("data", (chunk: Buffer) => {
       size += chunk.length;
       if (size > MAX_BODY_BYTES) {
-        rejected = true;
-        request.destroy();
+        if (!rejected) {
+          rejected = true;
+          markTelemetryIncomplete(database, runId, "otlp-export-rejected");
+          request.destroy();
+        }
         return;
       }
       chunks.push(chunk);
@@ -283,7 +292,13 @@ export async function startGrokMetricsReceiver(database: TelemetryDatabase, runI
     request.on("end", () => {
       if (rejected) return;
       try {
-        const samples = parseGrokOtlpMetricSamples(Buffer.concat(chunks));
+        const payload = Buffer.concat(chunks);
+        const samples = parseGrokOtlpMetricSamples(payload);
+        if (!samples && payload.length > 0 && !grokOtlpPayloadIsParseable(payload)) {
+          markTelemetryIncomplete(database, runId, "otlp-export-rejected");
+          writeResponse(response, 400);
+          return;
+        }
         if (samples) {
           const raw: GrokRawUsage = {};
           addRaw(raw, samples.delta);
@@ -291,12 +306,19 @@ export async function startGrokMetricsReceiver(database: TelemetryDatabase, runI
           addRaw(raw, deltaFromCumulative(nextSnapshot, samples.cumulative));
           const usage = completeUsage(raw);
           if (usage) {
-            database.addUsage({ runId, observedAt: new Date().toISOString(), source: OTLP_SOURCE, ...usage });
+            try {
+              database.addUsage({ runId, observedAt: new Date().toISOString(), source: OTLP_SOURCE, ...usage });
+            } catch {
+              markTelemetryIncomplete(database, runId, "otlp-write-failed");
+              writeResponse(response, 400);
+              return;
+            }
             Object.assign(cumulativeSnapshot, nextSnapshot);
           }
         }
         writeResponse(response, 200);
       } catch {
+        markTelemetryIncomplete(database, runId, "otlp-export-rejected");
         writeResponse(response, 400);
       }
     });

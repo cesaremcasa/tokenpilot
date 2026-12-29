@@ -6,6 +6,7 @@ import { spawn, spawnSync } from "node:child_process";
 import { getAdapter } from "./adapters/index.js";
 import { ensureConfig } from "./config.js";
 import { TelemetryDatabase } from "./database.js";
+import { comparisonIdentity } from "./identity.js";
 import { appliesReductionPolicy, codexModelFromArgs, mergeTreatmentArguments, planForInstalledCli, planFromHelp } from "./optimization.js";
 import { pricingProfile } from "./pricing.js";
 import { hasUnsafeMacAcl } from "./acl.js";
@@ -348,17 +349,21 @@ export async function runProvider(provider: Provider, args: string[], paths: Tok
 
         runId = randomUUID();
         database = new TelemetryDatabase(paths);
+        const identity = comparisonIdentity(provider, treatmentMerge.args);
         database.createRun({
           id: runId,
           provider,
           mode,
           startedAt: new Date().toISOString(),
           cliVersion: version,
+          model: identity.model,
+          reasoningEffort: identity.reasoningEffort,
           optimizationApplied: optimization.applied && treatmentMerge.applied,
           optimizationProfile: optimization.applied && treatmentMerge.applied ? optimization.profile : undefined,
           comparisonProfile: reductionPlan?.profile,
           pricingProfile: pricingProfile(config, provider),
           collectionState: "pending",
+          qualityEvidence: "observed-outcomes",
           taskKind: "unknown",
           outcome: "unknown"
         });
@@ -442,9 +447,15 @@ export async function runProvider(provider: Provider, args: string[], paths: Tok
     if (database && runId) {
       try {
         database.finishRun(runId, code, new Date().toISOString());
+        const finalizeCollection = (measured: boolean, missingReason: "otlp-missing" | "no-correlated-counters" | "grok-tty"): void => {
+          if (database!.isIncomplete(runId!)) {
+            database!.markCollection(runId!, "incomplete", database!.incompleteReason(runId!) ?? "otlp-incomplete");
+            return;
+          }
+          database!.markCollection(runId!, measured ? "collected" : "unavailable", measured ? undefined : missingReason);
+        };
         if (provider === "claude") {
-          const measured = database.hasUsage(runId);
-          database.markCollection(runId, measured ? "collected" : "unavailable", measured ? undefined : "otlp-missing");
+          finalizeCollection(database.hasUsage(runId), "otlp-missing");
         }
         if (provider === "codex") {
           const jsonUsage = codexJsonMetrics?.finish();
@@ -462,9 +473,9 @@ export async function runProvider(provider: Provider, args: string[], paths: Tok
           // Once Codex has exited and its session-scoped OTLP receiver is
           // closed, a missing sample is definitively unavailable. Finalizing
           // here also keeps Linux installations accurate without a macOS
-          // LaunchAgent.
-          const measured = database.hasUsage(runId);
-          database.markCollection(runId, measured ? "collected" : "unavailable", measured ? undefined : codexOtelMetrics ? "otlp-missing" : "no-correlated-counters");
+          // LaunchAgent. A rejected export or write error stays incomplete
+          // even if an earlier record was saved.
+          finalizeCollection(database.hasUsage(runId), codexOtelMetrics ? "otlp-missing" : "no-correlated-counters");
         }
         if (provider === "grok") {
           const usage = grokMetrics?.finish();
@@ -473,14 +484,18 @@ export async function runProvider(provider: Provider, args: string[], paths: Tok
           if (!database.hasUsage(runId) && usage) {
             database.addUsage({ runId, observedAt: new Date().toISOString(), source: "grok-cli-json-usage-v1", ...usage });
           }
-          const measured = database.hasUsage(runId);
           const reason = grokOtelMetrics ? "otlp-missing" : grokMetrics ? "no-correlated-counters" : "grok-tty";
-          database.markCollection(runId, measured ? "collected" : "unavailable", measured ? undefined : reason);
+          finalizeCollection(database.hasUsage(runId), reason);
         }
         if (provider === "kimi") {
           database.markCollection(runId, "unavailable", "kimi-envelope");
         }
       } catch {
+        try {
+          database.markIncomplete(runId, "otlp-write-failed");
+        } catch {
+          // Sidecar persistence is attempted inside markIncomplete.
+        }
         process.stderr.write("TokenPilot: telemetry completion unavailable.\n");
       }
     }
