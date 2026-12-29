@@ -9,7 +9,10 @@ import { CLAUDE_TOKEN_EFFICIENCY_INSTRUCTION, CODEX_TOKEN_EFFICIENCY_INSTRUCTION
 import { buildReport, reportMarkdown, reportSummaryMarkdown } from "../src/report.js";
 import { cleanup, grokOtlpFixture, temporaryPaths } from "./helpers.js";
 
-describe("local launcher and collector", () => {
+describe("local launcher and collector", { timeout: 15_000 }, () => {
+  // These tests spawn temporary provider fixtures, probe --help/--version, and
+  // for Grok TTY sessions wait for the 1.5s External OTEL flush. On the Node 24
+  // Intel macOS runner they exceeded Vitest's 5s default under contention.
   async function withProviderPath<T>(providerPath: string, action: () => Promise<T>): Promise<T> {
     const originalPath = process.env.PATH;
     process.env.PATH = providerPath;
