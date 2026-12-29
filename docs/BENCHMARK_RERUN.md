@@ -6,8 +6,9 @@ This protocol is for a later paid rerun. It does not report a new result. Curren
 
 - Fix one model ID for the whole study. Do not mix models inside a comparison.
 - Fix one reasoning-effort setting for both arms.
-- Use at least 20 tasks and 3 repetitions of each task in each arm (`n >= 20` tasks × `3` repetitions).
-- Keep provider, CLI version, task identity, and treatment policy constant inside a comparison.
+- Use at least 20 self-contained coding tasks and 3 repetitions of each task in each arm.
+- The observe arm receives a plain task prompt. The treatment arm receives the same task plus TokenPilot's compact guidance.
+- Verify every answer with the automated case checks in `scripts/benchmark-rerun-verify.mjs`.
 - Record failed, increased-cost, and quality-failed attempts. Do not drop them from the archive.
 - Primary metric: **cost per solved task**. Compute total recorded cost of eligible attempts, including failed solves, divided by the number of solved tasks. If no task is solved, the metric is undefined.
 - Report a **95% confidence interval** from a nonparametric bootstrap of the per-task cost-per-solve values. Use at least 10,000 resamples. Publish the seed.

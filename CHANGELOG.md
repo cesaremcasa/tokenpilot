@@ -15,7 +15,7 @@ All notable changes to TokenPilot are recorded here. Version numbers follow sema
 
 - Position the CLI as local-first measurement and observability. Remove unproven headline reduction claims from the README and keep historical results only with n and caveats.
 - Document that Codex treatment requires `-m <model>` or `--model <model>`.
-- Add a controlled rerun protocol and harness: fixed model and reasoning effort, at least 20 tasks × 3 repetitions, cost per solved task, 95% bootstrap interval, `OPENROUTER_API_KEY`, and a hard `--budget` cap.
+- Add a controlled rerun protocol and harness: fixed model and reasoning effort, at least 20 self-contained coding tasks × 3 repetitions, automated verification, plain baseline prompts versus TokenPilot compact guidance, cost per solved task, 95% bootstrap interval, `OPENROUTER_API_KEY`, and a hard `--budget` cap.
 - Keep CLI identity tests on the existing 15s fixture budget so Node 24 Intel macOS CI is not failed by Vitest's 5s default under runner contention.
 
 - Preserve explicit Codex configuration and custom provider overrides, and reject inconsistent recorded actions and test outcomes in the offline adaptive selector.
