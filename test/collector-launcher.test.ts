@@ -173,7 +173,7 @@ exit 0
       provider: "codex",
       mode: "balanced",
       optimizationApplied: true,
-      optimizationProfile: "codex-balanced-v23",
+      optimizationProfile: "codex-balanced-v27",
       collectionState: "unavailable"
     });
     database.close();
@@ -206,7 +206,7 @@ exit 0
     expect(await withProviderPath(originalBin, () => runProvider("codex", explicit, paths))).toBe(0);
     const database = new TelemetryDatabase(paths);
     const run = database.recentRunsSince(new Date(0).toISOString())[0];
-    expect(run).toMatchObject({ mode: "observe", optimizationApplied: false, comparisonProfile: "codex-balanced-v18" });
+    expect(run).toMatchObject({ mode: "observe", optimizationApplied: false, comparisonProfile: "codex-balanced-v27" });
     expect(run?.optimizationProfile).toBeNull();
     database.close();
     const observed = fs.readFileSync(observedArguments, "utf8").trim().split("\n");
@@ -236,8 +236,8 @@ exit 0
     expect(database.recentRunsSince(new Date(0).toISOString())[0]).toMatchObject({
       mode: "reduce",
       optimizationApplied: true,
-      optimizationProfile: "codex-balanced-v18",
-      comparisonProfile: "codex-balanced-v18"
+      optimizationProfile: "codex-balanced-v27",
+      comparisonProfile: "codex-balanced-v27"
     });
     database.close();
     const launchedArguments = fs.readFileSync(observedArguments, "utf8").trim().split("\n");
@@ -345,7 +345,7 @@ exit 0
 
     expect(await withProviderPath(originalBin, () => runProvider("grok", ["--single", "private-task"], paths))).toBe(0);
     const argumentsText = fs.readFileSync(observedArguments, "utf8");
-    expect(argumentsText).toContain("low");
+    expect(argumentsText).not.toContain("--effort");
     expect(argumentsText).toContain("--verbatim");
     for (const flag of ["--no-subagents", "--no-memory", "--disable-web-search", "--no-plan", "--tools", "--system-prompt-override"]) {
       expect(argumentsText).not.toContain(flag);
@@ -431,24 +431,24 @@ exit 0
 
     expect(await withProviderPath(originalBin, () => runProvider("claude", ["-p", "private-task", "--tools", "Bash,Read,Edit,Write,Glob,Grep,WebFetch,WebSearch", "--chrome"], paths))).toBe(0);
     const argumentsText = fs.readFileSync(observedArguments, "utf8");
-    expect(argumentsText).toContain("low");
+    expect(argumentsText).not.toContain("--effort");
     expect(argumentsText).toContain("Bash,Read,Edit,Write,Glob,Grep,WebFetch,WebSearch");
     expect(argumentsText).toContain("--chrome");
     expect(argumentsText).not.toContain("--no-chrome");
     expect(argumentsText).not.toContain("--exclude-dynamic-system-prompt-sections");
-    expect(argumentsText).toContain(CLAUDE_TOKEN_EFFICIENCY_INSTRUCTION);
+    expect(argumentsText).toContain("Targeted inspection");
 
     const database = new TelemetryDatabase(paths);
     expect(database.recentRunsSince(new Date(0).toISOString())[0]).toMatchObject({
       provider: "claude",
       mode: "reduce",
       optimizationApplied: true,
-      optimizationProfile: "claude-balanced-v8"
+      optimizationProfile: "claude-balanced-v9"
     });
     database.close();
     const rawDatabase = fs.readFileSync(paths.databaseFile).toString("latin1");
     const markdown = reportMarkdown(buildReport(paths, 7));
-    for (const forbidden of ["private-task", CLAUDE_TOKEN_EFFICIENCY_INSTRUCTION]) {
+    for (const forbidden of ["private-task", "Targeted inspection", CLAUDE_TOKEN_EFFICIENCY_INSTRUCTION]) {
       expect(rawDatabase).not.toContain(forbidden);
       expect(markdown).not.toContain(forbidden);
     }
@@ -500,7 +500,7 @@ exit 0
     expect(database.recentRunsSince(new Date(0).toISOString())[0]).toMatchObject({
       provider: "codex",
       optimizationApplied: true,
-      optimizationProfile: "codex-balanced-v18",
+      optimizationProfile: "codex-balanced-v27",
       collectionState: "collected"
     });
     const summary = database.sessionSummariesSince(new Date(0).toISOString())[0];
@@ -533,11 +533,11 @@ exit 0
     expect(markdown).not.toContain("private task result");
     const launchedArguments = fs.readFileSync(observedArguments, "utf8").trim().split("\n");
     expect(launchedArguments.slice(-args.length)).toEqual(args);
-    expect(launchedArguments.join(" ")).toContain('model_reasoning_effort="low"');
-    expect(launchedArguments.join(" ")).toContain(CODEX_V10_TOKEN_EFFICIENCY_INSTRUCTION);
-    expect(launchedArguments.join(" ")).toContain("model_auto_compact_token_limit=16000");
+    expect(launchedArguments.join(" ")).not.toContain('model_reasoning_effort="low"');
+    expect(launchedArguments.join(" ")).toContain("Targeted inspection");
+    expect(launchedArguments.join(" ")).not.toContain("model_auto_compact_token_limit=16000");
     expect(launchedArguments.join(" ")).toContain("skills.max_context_tokens=2000");
-    expect(launchedArguments.join(" ")).toContain('model_auto_compact_token_limit_scope="body_after_prefix"');
+    expect(launchedArguments.join(" ")).not.toContain('model_auto_compact_token_limit_scope="body_after_prefix"');
     for (const setting of ["model=", "model_reasoning_summary", "model_verbosity"]) {
       expect(launchedArguments.join(" ")).not.toContain(setting);
     }

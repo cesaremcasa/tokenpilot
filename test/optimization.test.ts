@@ -9,8 +9,8 @@ describe("version-gated balanced optimization", () => {
     const plan = planFromHelp("claude", "balanced", "--effort <level> --append-system-prompt <prompt>");
     expect(plan).toMatchObject({
       applied: true,
-      profile: "claude-balanced-v8",
-      args: ["--effort", "low", "--append-system-prompt", expect.stringContaining("Preserve all native tools")]
+      profile: "claude-balanced-v9",
+      args: ["--append-system-prompt", expect.stringContaining("preserve requirements")]
     });
     expect(plan.args).not.toContain("--tools");
     expect(plan.args).not.toContain("--no-chrome");
@@ -77,18 +77,17 @@ describe("version-gated balanced optimization", () => {
     const help = "-c, --config <key=value> --profile <profile>";
     for (const model of ["gpt-6.3-astra", "gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.1-terra", "gpt-6.1-sol", "gpt-6-astra", "gpt-6-sol", "gpt-6-luna", "gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna", "gpt-daybreak-blue-latest", "gpt-5.5"]) {
       const plan = planFromHelp("codex", "balanced", help, model);
-      expect(plan).toMatchObject({ applied: true, profile: ["gpt-6-astra", "gpt-6.1-sol"].includes(model) ? "codex-balanced-v23" : "codex-balanced-v18" });
+      expect(plan).toMatchObject({ applied: true, profile: ["gpt-6-astra", "gpt-6.1-sol"].includes(model) ? "codex-balanced-v27" : "codex-balanced-v27" });
       expect(plan.args.join(" ")).toContain("skills.max_context_tokens=2000");
-      expect(plan.args.join(" ")).toContain('model_reasoning_effort="low"');
-      if (model === "gpt-5.5") expect(plan.args.join(" ")).not.toContain("model_auto_compact_token_limit");
-      else expect(plan.args.join(" ")).toContain("model_auto_compact_token_limit=16000");
+      expect(plan.args.join(" ")).not.toContain("model_reasoning_effort");
+      expect(plan.args.join(" ")).not.toContain("model_auto_compact_token_limit");
       for (const forbidden of ["agents.enabled=false", "memories.use_memories=false", "tools.web_search=false", "features.apps=false", "otel.log_user_prompt"]) expect(plan.args.join(" ")).not.toContain(forbidden);
     }
     for (const model of ["gpt-6.3-astra", "gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.1-terra"]) {
-      expect(planFromHelp("codex", "reduce", help, model, "0.160.1").profile).toBe("codex-balanced-v18");
+      expect(planFromHelp("codex", "reduce", help, model, "0.160.1").profile).toBe("codex-balanced-v27");
     }
     expect(planFromHelp("codex", "balanced", help)).toMatchObject({ applied: false, args: [] });
-    expect(planFromHelp("codex", "balanced", help, "unknown-model")).toMatchObject({ applied: true, profile: "codex-balanced-v3" });
+    expect(planFromHelp("codex", "balanced", help, "unknown-model")).toMatchObject({ applied: true, profile: "codex-balanced-v30" });
   });
 
   it("enables deferred tool world state only for the four models on native Codex 0.160.1", () => {
@@ -96,15 +95,15 @@ describe("version-gated balanced optimization", () => {
     const targets = ["gpt-6-astra", "gpt-6.1-sol", "gpt-5.6-terra", "gpt-5.5"];
     for (const model of targets) {
       const plan = planFromHelp("codex", "reduce", help, model, "0.160.1");
-      expect(plan).toMatchObject({ applied: true, profile: model === "gpt-5.5" ? "codex-balanced-v26" : "codex-balanced-v25" });
+      expect(plan).toMatchObject({ applied: true, profile: model === "gpt-5.5" ? "codex-balanced-v29" : "codex-balanced-v28" });
       expect(plan.args).toContain("features.deferred_tool_world_state=true");
       expect(plan.args).toContain("skills.max_context_tokens=2000");
       const previous = planFromHelp("codex", "reduce", help, model);
-      expect(previous.profile).toBe(model === "gpt-6-astra" || model === "gpt-6.1-sol" ? "codex-balanced-v23" : "codex-balanced-v18");
+      expect(previous.profile).toBe(model === "gpt-6-astra" || model === "gpt-6.1-sol" ? "codex-balanced-v27" : "codex-balanced-v27");
       expect(previous.args).not.toContain("features.deferred_tool_world_state=true");
       expect(planFromHelp("codex", "reduce", help, model, "0.160.2").profile).toBe(previous.profile);
     }
-    expect(planFromHelp("codex", "reduce", help, "gpt-6-sol", "0.160.1").profile).toBe("codex-balanced-v18");
+    expect(planFromHelp("codex", "reduce", help, "gpt-6-sol", "0.160.1").profile).toBe("codex-balanced-v27");
   });
 
   it("reads a fixed native Codex version before applying v25", () => {
@@ -112,7 +111,7 @@ describe("version-gated balanced optimization", () => {
     const binary = path.join(directory, "codex");
     fs.writeFileSync(binary, "#!/bin/sh\nif [ \"$1\" = \"--version\" ]; then echo 'codex-cli 0.160.1'; exit 0; fi\necho '--config <key=value>'\nexit 0\n", { mode: 0o700 });
     try {
-      expect(planForInstalledCli("codex", "reduce", binary, { PATH: "/usr/bin:/bin" }, undefined, "gpt-6-astra").profile).toBe("codex-balanced-v25");
+      expect(planForInstalledCli("codex", "reduce", binary, { PATH: "/usr/bin:/bin" }, undefined, "gpt-6-astra").profile).toBe("codex-balanced-v28");
     } finally {
       fs.rmSync(directory, { recursive: true, force: true });
     }
@@ -120,7 +119,7 @@ describe("version-gated balanced optimization", () => {
 
   it("uses the full Code Mode surface only for GPT-5.5 on the verified native version", () => {
     const plan = planFromHelp("codex", "reduce", "--config", "gpt-5.5", "0.160.1");
-    expect(plan.profile).toBe("codex-balanced-v26");
+    expect(plan.profile).toBe("codex-balanced-v29");
     expect(plan.args).toContain("features.code_mode=true");
     expect(plan.args).toContain("features.code_mode_only=true");
     expect(plan.args.join(" ")).not.toContain("excluded_tool_namespaces");
@@ -133,7 +132,11 @@ describe("version-gated balanced optimization", () => {
     const plan = planFromHelp("codex", "balanced", help, "gpt-6-luna");
     for (const [key, value] of [["model_reasoning_effort", '"high"'], ["skills.max_context_tokens", "8000"]]) {
       const explicit = ["exec", "--model", "gpt-6-luna", "--config", `${key}=${value}`, "task"];
-      expect(mergeTreatmentArguments("codex", explicit, plan.args)).toMatchObject({ args: explicit, applied: false, conflicts: [`config:${key}`] });
+      const merged = mergeTreatmentArguments("codex", explicit, plan.args);
+      if (key === "model_reasoning_effort") {
+        expect(merged.applied).toBe(true);
+        expect(merged.args.slice(-explicit.length)).toEqual(explicit);
+      } else expect(merged).toMatchObject({ args: explicit, applied: false, conflicts: [`config:${key}`] });
     }
   });
 
