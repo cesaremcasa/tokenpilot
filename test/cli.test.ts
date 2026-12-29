@@ -30,6 +30,51 @@ describe("TokenPilot CLI identity", () => {
     expect(result.stderr).toBe("");
   });
 
+  it("rejects unknown flags instead of ignoring them", () => {
+    const home = fs.mkdtempSync(path.join(os.tmpdir(), "tokenpilot-unknown-flag-"));
+    try {
+      const result = spawnSync(process.execPath, ["--import", "tsx", "src/cli.ts", "report", "--json"], {
+        cwd: process.cwd(),
+        encoding: "utf8",
+        env: { ...process.env, HOME: home, USERPROFILE: home, NODE_NO_WARNINGS: "1" }
+      });
+      expect(result.status).toBe(1);
+      expect(result.stderr).toContain("Unknown flag: --json");
+      expect(result.stdout).toBe("");
+    } finally {
+      fs.rmSync(home, { recursive: true, force: true });
+    }
+  });
+
+  it("prints the current mode when tokenpilot mode has no argument", () => {
+    const home = fs.mkdtempSync(path.join(os.tmpdir(), "tokenpilot-mode-"));
+    try {
+      const env = { ...process.env, HOME: home, USERPROFILE: home, NODE_NO_WARNINGS: "1" };
+      const unset = spawnSync(process.execPath, ["--import", "tsx", "src/cli.ts", "mode"], {
+        cwd: process.cwd(),
+        encoding: "utf8",
+        env
+      });
+      expect(unset.status).toBe(0);
+      expect(unset.stdout).toBe("TokenPilot mode: observe\n");
+      const set = spawnSync(process.execPath, ["--import", "tsx", "src/cli.ts", "mode", "reduce"], {
+        cwd: process.cwd(),
+        encoding: "utf8",
+        env
+      });
+      expect(set.status).toBe(0);
+      const current = spawnSync(process.execPath, ["--import", "tsx", "src/cli.ts", "mode"], {
+        cwd: process.cwd(),
+        encoding: "utf8",
+        env
+      });
+      expect(current.status).toBe(0);
+      expect(current.stdout).toBe("TokenPilot mode: reduce\n");
+    } finally {
+      fs.rmSync(home, { recursive: true, force: true });
+    }
+  });
+
   it.each([
     ["install", "--help"],
     ["install", "-h"],
