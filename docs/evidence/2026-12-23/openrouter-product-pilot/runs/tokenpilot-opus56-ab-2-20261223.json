@@ -1,0 +1,120 @@
+{
+  "schema": "agent-product-eval/v2",
+  "label": "product source build; controlled function task (not native CLI or large repo)",
+  "model": "anthropic/claude-opus-5.6",
+  "round": 2,
+  "study": "ab",
+  "task": "isSupportedNodeVersion",
+  "ineligible": false,
+  "hashes": {
+    "buildHash": "8448790cb000eb0e07214121a961da4985a2fd9447a71a40f3b11e68b19e16cf",
+    "nodeSupportHash": "a6366fc0d9081c50fff60ea19ef34010b0f74a793df9ec04746ebbd301d5deea",
+    "policyHash": "f0ba08db454c960d224c6d11eb80a6bdced20761dafbd989bfe6c03db499216d",
+    "verifierHash": "c9451c9ad1de46bf78eea9544cd49f10ac3945c800aeccf092957e5e62da4340",
+    "taskFileHash": "dd16bfb032e88fcb0635f1723a50878f553743714c33749ee615105aca8579a7",
+    "taskCasesHash": "e8dfe55bf4f248a82e0310275877e04500c80d9ca834e5a07297e8a9f68e4bd9",
+    "taskSpecHash": "0570364948712e1cdc9284fec2ad71721d40454facfd12025ab3009fd75a7441",
+    "promptHash": "507aa6f774e43fbbcb3c0c143ca6343fcbfb9aacacb0e341abb3ba2043f3a81b"
+  },
+  "startedAt": "2026-12-23T00:51:06.242Z",
+  "records": [
+    {
+      "arm": "candidate",
+      "turn": 1,
+      "mode": "balanced",
+      "status": "pass",
+      "costUnknown": false,
+      "usage": {
+        "prompt": 662,
+        "output": 359,
+        "total": 1021,
+        "cost": 0.009828,
+        "cached": 0
+      },
+      "receipt": {
+        "mode": "balanced",
+        "profile": "balanced-coding-v1",
+        "instructionSent": true,
+        "model": "anthropic/claude-opus-5.6",
+        "provider": "Anthropic",
+        "prompt": 662,
+        "output": 359,
+        "total": 1021,
+        "cost": 0.009828,
+        "cached": 0
+      },
+      "sourceHash": "c5b94de11e514da010e02e885f0a5c8526f196a03c496f7ad2d5bf3f6f59c222",
+      "tests": {
+        "total": 27,
+        "passed": 27
+      },
+      "failureCount": 0
+    },
+    {
+      "arm": "baseline",
+      "turn": 1,
+      "mode": "observe",
+      "status": "pass",
+      "costUnknown": false,
+      "usage": {
+        "prompt": 589,
+        "output": 401,
+        "total": 990,
+        "cost": 0.010376,
+        "cached": 0
+      },
+      "receipt": {
+        "mode": "observe",
+        "instructionSent": false,
+        "model": "anthropic/claude-opus-5.6",
+        "provider": "Anthropic",
+        "prompt": 589,
+        "output": 401,
+        "total": 990,
+        "cost": 0.010376,
+        "cached": 0
+      },
+      "sourceHash": "c353c23698565edbd47592785c308f49552fef83cc328b6b234c7c7da640e823",
+      "tests": {
+        "total": 27,
+        "passed": 27
+      },
+      "failureCount": 0
+    }
+  ],
+  "arms": [
+    {
+      "arm": "candidate",
+      "mode": "balanced",
+      "status": "pass"
+    },
+    {
+      "arm": "baseline",
+      "mode": "observe",
+      "status": "pass"
+    }
+  ],
+  "updatedAt": "2026-12-23T00:51:19.420Z",
+  "pairMatch": true,
+  "totals": {
+    "calls": 2,
+    "verifiedEligibleCalls": 2,
+    "verifiedIneligibleCalls": 0,
+    "costUnknownCalls": 0,
+    "eligible": {
+      "inputTokens": 1251,
+      "outputTokens": 760,
+      "totalTokens": 2011,
+      "costUsd": 0.020204
+    },
+    "ineligible": {
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "totalTokens": 0,
+      "costUsd": 0
+    },
+    "verifiedCostLowerBoundUsd": 0.020204,
+    "totalCostUsd": 0.020204
+  },
+  "finishedAt": "2026-12-23T00:51:19.420Z"
+}

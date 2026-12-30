@@ -1,0 +1,120 @@
+{
+  "schema": "agent-product-eval/v2",
+  "label": "product source build; controlled function task (not native CLI or large repo)",
+  "model": "anthropic/claude-sonnet-5.6",
+  "round": 2,
+  "study": "ab",
+  "task": "isSupportedNodeVersion",
+  "ineligible": false,
+  "hashes": {
+    "buildHash": "69c74ca36df72ca313209e8aa5a741b703824bb9529c327c436b5954d0bb28e0",
+    "nodeSupportHash": "a6366fc0d9081c50fff60ea19ef34010b0f74a793df9ec04746ebbd301d5deea",
+    "policyHash": "9efbc230194dd123edc217e0a9a86a1c4d69e1d3409765b5f01d256d44c617cb",
+    "verifierHash": "c9451c9ad1de46bf78eea9544cd49f10ac3945c800aeccf092957e5e62da4340",
+    "taskFileHash": "dd16bfb032e88fcb0635f1723a50878f553743714c33749ee615105aca8579a7",
+    "taskCasesHash": "e8dfe55bf4f248a82e0310275877e04500c80d9ca834e5a07297e8a9f68e4bd9",
+    "taskSpecHash": "0570364948712e1cdc9284fec2ad71721d40454facfd12025ab3009fd75a7441",
+    "promptHash": "507aa6f774e43fbbcb3c0c143ca6343fcbfb9aacacb0e341abb3ba2043f3a81b"
+  },
+  "startedAt": "2026-12-23T00:53:18.510Z",
+  "records": [
+    {
+      "arm": "candidate",
+      "turn": 1,
+      "mode": "balanced",
+      "status": "pass",
+      "costUnknown": false,
+      "usage": {
+        "prompt": 641,
+        "output": 202,
+        "total": 843,
+        "cost": 0.003302,
+        "cached": 0
+      },
+      "receipt": {
+        "mode": "balanced",
+        "profile": "balanced-coding-v2",
+        "instructionSent": true,
+        "model": "anthropic/claude-sonnet-5.6",
+        "provider": "Anthropic",
+        "prompt": 641,
+        "output": 202,
+        "total": 843,
+        "cost": 0.003302,
+        "cached": 0
+      },
+      "sourceHash": "ee9b380ff452c514b607727081e27d46126eb9c6c44192b83211ed6dc4a8224b",
+      "tests": {
+        "total": 27,
+        "passed": 27
+      },
+      "failureCount": 0
+    },
+    {
+      "arm": "baseline",
+      "turn": 1,
+      "mode": "observe",
+      "status": "pass",
+      "costUnknown": false,
+      "usage": {
+        "prompt": 589,
+        "output": 204,
+        "total": 793,
+        "cost": 0.003218,
+        "cached": 0
+      },
+      "receipt": {
+        "mode": "observe",
+        "instructionSent": false,
+        "model": "anthropic/claude-sonnet-5.6",
+        "provider": "Anthropic",
+        "prompt": 589,
+        "output": 204,
+        "total": 793,
+        "cost": 0.003218,
+        "cached": 0
+      },
+      "sourceHash": "fe600f61a1c7a2ad0ae225bc21402594f541b58f2cdd4a44ca525ccce09de2df",
+      "tests": {
+        "total": 27,
+        "passed": 27
+      },
+      "failureCount": 0
+    }
+  ],
+  "arms": [
+    {
+      "arm": "candidate",
+      "mode": "balanced",
+      "status": "pass"
+    },
+    {
+      "arm": "baseline",
+      "mode": "observe",
+      "status": "pass"
+    }
+  ],
+  "updatedAt": "2026-12-23T00:53:22.891Z",
+  "pairMatch": true,
+  "totals": {
+    "calls": 2,
+    "verifiedEligibleCalls": 2,
+    "verifiedIneligibleCalls": 0,
+    "costUnknownCalls": 0,
+    "eligible": {
+      "inputTokens": 1230,
+      "outputTokens": 406,
+      "totalTokens": 1636,
+      "costUsd": 0.00652
+    },
+    "ineligible": {
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "totalTokens": 0,
+      "costUsd": 0
+    },
+    "verifiedCostLowerBoundUsd": 0.00652,
+    "totalCostUsd": 0.00652
+  },
+  "finishedAt": "2026-12-23T00:53:22.891Z"
+}

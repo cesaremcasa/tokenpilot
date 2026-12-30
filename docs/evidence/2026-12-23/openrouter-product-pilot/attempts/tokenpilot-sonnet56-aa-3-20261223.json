@@ -1,0 +1,61 @@
+{
+  "schema": "agent-product-eval/v2",
+  "label": "product source build; controlled function task (not native CLI or large repo)",
+  "model": "anthropic/claude-sonnet-5.6",
+  "round": 1,
+  "study": "aa",
+  "task": "isSupportedNodeVersion",
+  "ineligible": true,
+  "hashes": {
+    "buildHash": "8448790cb000eb0e07214121a961da4985a2fd9447a71a40f3b11e68b19e16cf",
+    "nodeSupportHash": "a6366fc0d9081c50fff60ea19ef34010b0f74a793df9ec04746ebbd301d5deea",
+    "policyHash": "f0ba08db454c960d224c6d11eb80a6bdced20761dafbd989bfe6c03db499216d",
+    "verifierHash": "c9451c9ad1de46bf78eea9544cd49f10ac3945c800aeccf092957e5e62da4340",
+    "taskFileHash": "dd16bfb032e88fcb0635f1723a50878f553743714c33749ee615105aca8579a7",
+    "taskCasesHash": "e8dfe55bf4f248a82e0310275877e04500c80d9ca834e5a07297e8a9f68e4bd9",
+    "taskSpecHash": "0570364948712e1cdc9284fec2ad71721d40454facfd12025ab3009fd75a7441",
+    "promptHash": "507aa6f774e43fbbcb3c0c143ca6343fcbfb9aacacb0e341abb3ba2043f3a81b"
+  },
+  "startedAt": "2026-12-23T00:49:25.507Z",
+  "records": [
+    {
+      "arm": "baseline",
+      "turn": 1,
+      "mode": "observe",
+      "status": "error",
+      "costUnknown": true,
+      "error": "transport_error",
+      "httpStatus": 404
+    }
+  ],
+  "arms": [
+    {
+      "arm": "baseline",
+      "mode": "observe",
+      "status": "aborted"
+    }
+  ],
+  "updatedAt": "2026-12-23T00:49:25.915Z",
+  "pairMatch": false,
+  "totals": {
+    "calls": 1,
+    "verifiedEligibleCalls": 0,
+    "verifiedIneligibleCalls": 0,
+    "costUnknownCalls": 1,
+    "eligible": {
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "totalTokens": 0,
+      "costUsd": 0
+    },
+    "ineligible": {
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "totalTokens": 0,
+      "costUsd": 0
+    },
+    "verifiedCostLowerBoundUsd": 0,
+    "totalCostUsd": null
+  },
+  "finishedAt": "2026-12-23T00:49:25.915Z"
+}

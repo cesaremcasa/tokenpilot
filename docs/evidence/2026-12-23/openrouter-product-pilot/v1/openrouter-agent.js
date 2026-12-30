@@ -1,0 +1,290 @@
+export const CHAT_COMPLETIONS_URL = "https://openrouter.ai/api/v1/chat/completions";
+const MODEL_ID = /^[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._:-]*$/i;
+const PROVIDER_SLUG = /^[a-z0-9][a-z0-9._-]*(?:\/[a-z0-9][a-z0-9._-]*)*$/i;
+const MAX_TOKENS_LIMIT = 4096;
+const REQUEST_TIMEOUT_MS = 120_000;
+const MAX_REQUEST_BYTES = 200_000;
+export const BALANCED_CODING_PROFILE = "balanced-coding-v1";
+export const BALANCED_CODING_INSTRUCTION = "Work efficiently: prefer minimal, correct edits; avoid redundant output and unnecessary restatement. " +
+    "Satisfy every requirement and test in the conversation; never drop, weaken, or skip any user requirement or test.";
+function record(value) {
+    if (typeof value !== "object" || value === null || Array.isArray(value))
+        return undefined;
+    return value;
+}
+function nonnegativeNumber(value) {
+    return typeof value === "number" && Number.isFinite(value) && value >= 0;
+}
+function tokenCount(value) {
+    return nonnegativeNumber(value) && Number.isSafeInteger(value);
+}
+function isMode(value) {
+    return value === "observe" || value === "balanced";
+}
+function isJsonObjectString(value) {
+    if (typeof value !== "string")
+        return false;
+    try {
+        return record(JSON.parse(value)) !== undefined;
+    }
+    catch {
+        return false;
+    }
+}
+function invalidOptions() {
+    return new Error("Invalid OpenRouter agent step options.");
+}
+function badUsage() {
+    return new Error("OpenRouter returned invalid usage for the agent step.");
+}
+function badResponse() {
+    return new Error("OpenRouter did not return a successful agent step for the requested model.");
+}
+function sanitizedSerializeError() {
+    return new Error("OpenRouter agent step request could not be serialized.");
+}
+function isValidToolChoice(value, functionToolNames) {
+    if (value === "none" || value === "auto" || value === "required")
+        return true;
+    const c = record(value);
+    if (!c || c.type !== "function")
+        return false;
+    const fn = record(c.function);
+    return !!fn && typeof fn.name === "string" && functionToolNames.has(fn.name);
+}
+async function postChat(body, key) {
+    let serialized;
+    try {
+        serialized = JSON.stringify(body);
+    }
+    catch {
+        throw sanitizedSerializeError();
+    }
+    if (typeof serialized !== "string") {
+        throw sanitizedSerializeError();
+    }
+    if (new TextEncoder().encode(serialized).byteLength > MAX_REQUEST_BYTES) {
+        throw invalidOptions();
+    }
+    let response;
+    try {
+        response = await fetch(CHAT_COMPLETIONS_URL, {
+            method: "POST",
+            headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+            body: serialized,
+            redirect: "error",
+            signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+        });
+    }
+    catch {
+        throw new Error("OpenRouter agent step request failed or timed out.");
+    }
+    if (!response.ok) {
+        throw new Error(`OpenRouter returned HTTP ${response.status}.`);
+    }
+    try {
+        return await response.json();
+    }
+    catch {
+        throw new Error("OpenRouter agent step response could not be read as JSON.");
+    }
+}
+export async function openRouterAgentStep(options) {
+    const { key, model, provider, expectedProviderName, maxTokens, maxInputUsdPerMillion, maxOutputUsdPerMillion, messages, tools, toolChoice, parallelToolCalls, temperature, reasoning, mode, onVerifiedUsage, } = options;
+    // Collect supplied function tool names (only type === "function" tools are callable).
+    const functionToolNames = new Set();
+    if (Array.isArray(tools)) {
+        for (const tool of tools) {
+            const t = record(tool);
+            if (t?.type === "function") {
+                const fn = record(t.function);
+                if (fn && typeof fn.name === "string" && fn.name)
+                    functionToolNames.add(fn.name);
+            }
+        }
+    }
+    if (typeof key !== "string" || !key || /\s/.test(key) ||
+        typeof model !== "string" || !MODEL_ID.test(model) ||
+        typeof provider !== "string" || !PROVIDER_SLUG.test(provider) ||
+        typeof expectedProviderName !== "string" || !expectedProviderName.trim() ||
+        !tokenCount(maxTokens) || maxTokens <= 0 || maxTokens > MAX_TOKENS_LIMIT ||
+        !nonnegativeNumber(maxInputUsdPerMillion) || !nonnegativeNumber(maxOutputUsdPerMillion) ||
+        !isMode(mode) ||
+        !Array.isArray(messages) || messages.length === 0 ||
+        !messages.every((message) => record(message) !== undefined) ||
+        (tools !== undefined && (!Array.isArray(tools) || !tools.every((tool) => record(tool) !== undefined))) ||
+        (toolChoice !== undefined && !isValidToolChoice(toolChoice, functionToolNames)) ||
+        (parallelToolCalls !== undefined && typeof parallelToolCalls !== "boolean") ||
+        (temperature !== undefined && (!nonnegativeNumber(temperature) || temperature > 2)) ||
+        (reasoning !== undefined && record(reasoning) === undefined) ||
+        (onVerifiedUsage !== undefined && typeof onVerifiedUsage !== "function")) {
+        throw invalidOptions();
+    }
+    // Tool IDs already issued in earlier assistant history must not be reused.
+    const historyToolCallIds = new Set();
+    for (const message of messages) {
+        if (message.role === "assistant" && Array.isArray(message.tool_calls)) {
+            for (const call of message.tool_calls) {
+                const c = record(call);
+                if (c && typeof c.id === "string" && c.id)
+                    historyToolCallIds.add(c.id);
+            }
+        }
+    }
+    const balanced = mode === "balanced";
+    const outboundMessages = balanced
+        ? [{ role: "system", content: BALANCED_CODING_INSTRUCTION }, ...messages]
+        : [...messages];
+    const body = {
+        model,
+        messages: outboundMessages,
+        ...(tools === undefined ? {} : { tools: [...tools] }),
+        ...(toolChoice === undefined ? {} : { tool_choice: toolChoice }),
+        ...(parallelToolCalls === undefined ? {} : { parallel_tool_calls: parallelToolCalls }),
+        ...(temperature === undefined ? {} : { temperature }),
+        ...(reasoning === undefined ? {} : { reasoning: { ...reasoning } }),
+        max_tokens: maxTokens,
+        stream: false,
+        usage: { include: true },
+        provider: {
+            only: [provider],
+            allow_fallbacks: false,
+            require_parameters: true,
+            max_price: { prompt: maxInputUsdPerMillion, completion: maxOutputUsdPerMillion },
+        },
+    };
+    const response = record(await postChat(body, key));
+    if (!response) {
+        throw badResponse();
+    }
+    // Usage is validated and reported before rejecting a mismatched or errored
+    // response, so measurable charges are captured. Callback receives numeric counts only.
+    const usage = record(response.usage);
+    const prompt = usage?.prompt_tokens;
+    const output = usage?.completion_tokens;
+    const total = usage?.total_tokens;
+    const cost = usage?.cost;
+    const usageValid = tokenCount(prompt) && tokenCount(output) && tokenCount(total) &&
+        prompt + output === total && nonnegativeNumber(cost);
+    const cached = usageValid ? record(usage?.prompt_tokens_details)?.cached_tokens : undefined;
+    const cachedValid = cached == null || (tokenCount(cached) && cached <= prompt);
+    const completionDetails = usageValid ? record(usage?.completion_tokens_details) : undefined;
+    const reasoningTokens = completionDetails?.reasoning_tokens;
+    const reasoningValid = reasoningTokens === undefined ||
+        (tokenCount(reasoningTokens) && reasoningTokens <= output);
+    const usageConsistent = usageValid && cachedValid && reasoningValid;
+    if (usageConsistent) {
+        onVerifiedUsage?.({
+            prompt: prompt,
+            output: output,
+            total: total,
+            cost: cost,
+            ...(cached == null ? {} : { cached: cached }),
+        });
+    }
+    if (response.error != null || response.model !== model) {
+        throw badResponse();
+    }
+    if (typeof response.provider !== "string" ||
+        response.provider.trim().toLowerCase() !== expectedProviderName.trim().toLowerCase()) {
+        throw badResponse();
+    }
+    if (!usageConsistent) {
+        throw badUsage();
+    }
+    const choices = response.choices;
+    const choice = Array.isArray(choices) ? record(choices[0]) : undefined;
+    const rawMessage = record(choice?.message);
+    if (!rawMessage || choice?.error != null) {
+        throw badResponse();
+    }
+    const finishReason = choice?.finish_reason;
+    if (finishReason !== "stop" && finishReason !== "tool_calls") {
+        throw badResponse();
+    }
+    if (rawMessage.role !== "assistant") {
+        throw badResponse();
+    }
+    const content = rawMessage.content;
+    if (content !== null && typeof content !== "string") {
+        throw badResponse();
+    }
+    const toolCalls = rawMessage.tool_calls;
+    const hasToolCalls = Array.isArray(toolCalls) && toolCalls.length > 0;
+    const explicitFunctionName = toolChoice !== undefined && typeof toolChoice === "object"
+        ? toolChoice.function.name
+        : undefined;
+    const toolCallRequired = toolChoice === "required" || explicitFunctionName !== undefined;
+    if (finishReason === "stop") {
+        // An empty tool_calls array is treated exactly like no tool calls.
+        if (toolCalls !== undefined && toolCalls !== null && !(Array.isArray(toolCalls) && toolCalls.length === 0)) {
+            throw badResponse();
+        }
+        // Required or explicit tool_choice must not be satisfied by plain text.
+        if (toolCallRequired) {
+            throw badResponse();
+        }
+    }
+    else {
+        if (!hasToolCalls) {
+            throw badResponse();
+        }
+        // tool_choice: "none" forbids any output call.
+        if (toolChoice === "none") {
+            throw badResponse();
+        }
+        // parallelToolCalls: false forbids more than one call.
+        if (parallelToolCalls === false && toolCalls.length > 1) {
+            throw badResponse();
+        }
+        const seenIds = new Set();
+        for (const call of toolCalls) {
+            const c = record(call);
+            const fn = record(c?.function);
+            if (!c || typeof c.id !== "string" || !c.id ||
+                c.type !== "function" ||
+                !fn || typeof fn.name !== "string" || !fn.name ||
+                !isJsonObjectString(fn.arguments)) {
+                throw badResponse();
+            }
+            // Explicit function tool_choice: every call must be that function.
+            if (explicitFunctionName !== undefined && fn.name !== explicitFunctionName) {
+                throw badResponse();
+            }
+            // Duplicate within this response, not offered, or reused from history.
+            if (seenIds.has(c.id) ||
+                historyToolCallIds.has(c.id) ||
+                !functionToolNames.has(fn.name)) {
+                throw badResponse();
+            }
+            seenIds.add(c.id);
+        }
+    }
+    if ((typeof content !== "string" || !content.trim()) && !hasToolCalls) {
+        throw badResponse();
+    }
+    const { message: _ignoredMessageField, ...messageFields } = rawMessage;
+    void _ignoredMessageField;
+    const message = {
+        ...messageFields,
+        role: "assistant",
+        content: content === null ? null : content,
+        ...(hasToolCalls ? { tool_calls: [...toolCalls] } : {}),
+    };
+    return {
+        message,
+        receipt: {
+            mode,
+            ...(balanced ? { profile: BALANCED_CODING_PROFILE } : {}),
+            instructionSent: balanced,
+            model,
+            provider: response.provider,
+            prompt: prompt,
+            output: output,
+            total: total,
+            cost: cost,
+            ...(cached == null ? {} : { cached: cached }),
+        },
+    };
+}
+//# sourceMappingURL=openrouter-agent.js.map

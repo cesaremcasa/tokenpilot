@@ -1,0 +1,9 @@
+# Attested read deduplication prototype
+
+The isolated `src/trusted-read-dedupe.ts` prototype is research code. It is not connected to the OpenRouter step or installed CLI and has no measured token or cost result. Its caller must supply attestations from a private executor-owned ledger. **That ledger and a trusted snapshot reader do not yet exist; the helper itself cannot authenticate the origin of an attestation.** Do not enable it for model-supplied attestations.
+
+The helper only considers a complete successful `read_snapshot_file` result if the supplied ledger entry matches the call ID, declared snapshot, path, range, tool name and SHA-256 of the returned content. Repeated exact content may be replaced with a reference to the preserved earlier result. Unknown or unattested tool calls, errors, truncation and mismatches are barriers. If the transcript contains a multi-call batch, the helper leaves the entire transcript unchanged because calls may execute concurrently. Source code that merely contains `warning` is not treated as an error.
+
+An independent review reproduced a collision involving NUL characters, acceptance of malformed `tool_calls`, unsafe assumptions about mixed parallel tool batches, and contradictory content for the same snapshot and range in earlier versions. The model-authored revision rejected those reproduced cases in review. The targeted suite passed 22 tests, including added regression cases. These tests do not prove security or behavior in real workflows.
+
+Before use, build the private executor-owned ledger and immutable snapshot reader, enforce path containment and symbolic-link safety, test data and object size limits, run adversarial review, and measure realistic tasks with the same model, provider, reasoning settings and output limits in both arms. Every missed optimization, failure, retry, cost, cache status and quality check must be recorded. No broader savings percentage follows from this prototype.

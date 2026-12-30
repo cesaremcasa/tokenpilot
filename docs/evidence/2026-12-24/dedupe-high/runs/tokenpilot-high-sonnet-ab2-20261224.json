@@ -1,0 +1,147 @@
+{
+  "schema": "dedupe-replay-high-eval/v1",
+  "label": "Experimental high-reasoning synthetic replay A/A and A/B with synthetic tool history; NOT a real tool-using agent.",
+  "model": "anthropic/claude-sonnet-5.6",
+  "study": "ab",
+  "round": 2,
+  "task": "isPricingProfile",
+  "configuration": {
+    "reasoningEffort": "high",
+    "maxTokens": 4096,
+    "task": "isPricingProfile"
+  },
+  "ineligible": false,
+  "hashes": {
+    "buildHash": "532b30379834a9949ab901063acbb1dd724928599a8d9692438c324741d39d73",
+    "dedupeHash": "18bfb6bdf92fc3b929374a2a7b30f2607ba000aa266d497535cec566da8bcf56",
+    "verifierHash": "c9451c9ad1de46bf78eea9544cd49f10ac3945c800aeccf092957e5e62da4340",
+    "taskFileHash": "dd16bfb032e88fcb0635f1723a50878f553743714c33749ee615105aca8579a7",
+    "taskCasesHash": "671ae134f343ba70275807638c310e32f60f1e747b21ee6d41525c5d46ae1ce0",
+    "taskSpecHash": "41ab9bbf759238a63f6e21f4e1a0ac38288a919f9edbdd5eb7ebf10879bab54e",
+    "promptHash": "0d5b97d7d4b90dbde4268d2b3eb0ad24512d739bb70306447d0654282e1ba944",
+    "fixtureHash": "40d03fa41598097a5d9ae3bd734d31609362986498570817f39a2bac1e5353ad",
+    "historyHash": "367102cea333a1a84b1bda9be53138c71427a0f82ecd373d8578df498533ff76",
+    "runnerHash": "871572d2ab2cb3f05e88c1d59a09b7d786afff8124a38f22f0b89c5f3cd26562",
+    "independentGraderHash": "0b44b2c469456fefd9074a0bf364bd32c1d65307f035bf770901fbf07255e3d6"
+  },
+  "startedAt": "2026-12-24T14:49:50.538Z",
+  "records": [
+    {
+      "arm": "candidate",
+      "contextDedupe": true,
+      "status": "pass",
+      "costUnknown": false,
+      "syntheticHistory": true,
+      "syntheticHistoryNote": "Assistant tool calls are synthetic and created locally; this is a replay with synthetic tool history, not a real tool-using agent.",
+      "usage": {
+        "prompt": 1496,
+        "output": 793,
+        "total": 2289,
+        "cost": 0.010922,
+        "cached": 0,
+        "reasoningTokens": 275
+      },
+      "receipt": {
+        "mode": "observe",
+        "instructionSent": false,
+        "model": "anthropic/claude-sonnet-5.6",
+        "provider": "Anthropic",
+        "prompt": 1496,
+        "output": 793,
+        "total": 2289,
+        "cost": 0.010922,
+        "cached": 0,
+        "reasoningTokens": 275,
+        "contextDedupe": {
+          "applied": 1,
+          "bytesSaved": 1194,
+          "profile": "read_immutable_fixture_dedup_v1"
+        }
+      },
+      "returnedModel": "anthropic/claude-sonnet-5.6",
+      "returnedProvider": "Anthropic",
+      "sourceHash": "de63cf89955e2c55a143587a703bf9b0b2ea159a7445dbb4001490f9fe4f79e0",
+      "tests": {
+        "total": 42,
+        "passed": 42
+      },
+      "failureCount": 0,
+      "independentTests": {
+        "total": 20,
+        "passed": 20
+      },
+      "independentFailureCount": 0
+    },
+    {
+      "arm": "baseline",
+      "contextDedupe": false,
+      "status": "pass",
+      "costUnknown": false,
+      "syntheticHistory": true,
+      "syntheticHistoryNote": "Assistant tool calls are synthetic and created locally; this is a replay with synthetic tool history, not a real tool-using agent.",
+      "usage": {
+        "prompt": 1942,
+        "output": 771,
+        "total": 2713,
+        "cost": 0.011594,
+        "cached": 0,
+        "reasoningTokens": 279
+      },
+      "receipt": {
+        "mode": "observe",
+        "instructionSent": false,
+        "model": "anthropic/claude-sonnet-5.6",
+        "provider": "Anthropic",
+        "prompt": 1942,
+        "output": 771,
+        "total": 2713,
+        "cost": 0.011594,
+        "cached": 0,
+        "reasoningTokens": 279,
+        "contextDedupe": {
+          "applied": 0,
+          "bytesSaved": 0
+        }
+      },
+      "returnedModel": "anthropic/claude-sonnet-5.6",
+      "returnedProvider": "Anthropic",
+      "sourceHash": "f591b0d0b6c2fa5c6fd2a2488f9d2f20ad3e5c9ffcc1ebf6129cd93b71868487",
+      "tests": {
+        "total": 42,
+        "passed": 42
+      },
+      "failureCount": 0,
+      "independentTests": {
+        "total": 20,
+        "passed": 20
+      },
+      "independentFailureCount": 0
+    }
+  ],
+  "arms": [
+    {
+      "arm": "candidate",
+      "contextDedupe": true,
+      "status": "pass"
+    },
+    {
+      "arm": "baseline",
+      "contextDedupe": false,
+      "status": "pass"
+    }
+  ],
+  "updatedAt": "2026-12-24T14:50:01.948Z",
+  "totals": {
+    "calls": 2,
+    "verifiedCalls": 2,
+    "costUnknownCalls": 0,
+    "inputTokens": 3438,
+    "outputTokens": 1564,
+    "totalTokens": 5002,
+    "cachedTokens": 0,
+    "costUsd": 0.022516,
+    "verifiedCostLowerBoundUsd": 0.022516,
+    "totalCostUsd": 0.022516
+  },
+  "finishedAt": "2026-12-24T14:50:01.948Z"
+}

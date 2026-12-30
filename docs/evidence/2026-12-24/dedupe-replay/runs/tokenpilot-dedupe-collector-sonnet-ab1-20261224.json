@@ -1,0 +1,126 @@
+{
+  "schema": "dedupe-replay-eval/v1",
+  "label": "Experimental A/A and A/B replay with synthetic tool history; NOT a real tool-using agent.",
+  "model": "anthropic/claude-sonnet-5.6",
+  "study": "ab",
+  "round": 1,
+  "task": "isSupportedNodeVersion",
+  "ineligible": false,
+  "hashes": {
+    "buildHash": "e63f66d3d1832e2ffc1c16ec2463c3c262f91a3ff80334e887a3df7478d093ab",
+    "dedupeHash": "18bfb6bdf92fc3b929374a2a7b30f2607ba000aa266d497535cec566da8bcf56",
+    "verifierHash": "c9451c9ad1de46bf78eea9544cd49f10ac3945c800aeccf092957e5e62da4340",
+    "taskFileHash": "dd16bfb032e88fcb0635f1723a50878f553743714c33749ee615105aca8579a7",
+    "taskCasesHash": "e8dfe55bf4f248a82e0310275877e04500c80d9ca834e5a07297e8a9f68e4bd9",
+    "taskSpecHash": "0570364948712e1cdc9284fec2ad71721d40454facfd12025ab3009fd75a7441",
+    "promptHash": "507aa6f774e43fbbcb3c0c143ca6343fcbfb9aacacb0e341abb3ba2043f3a81b",
+    "fixtureHash": "40d03fa41598097a5d9ae3bd734d31609362986498570817f39a2bac1e5353ad",
+    "historyHash": "b7f042a45d133fe61b5e60e055f1581529142d28230fb14a02e2bd42dab41cb3"
+  },
+  "startedAt": "2026-12-24T06:25:58.855Z",
+  "records": [
+    {
+      "arm": "baseline",
+      "contextDedupe": false,
+      "status": "pass",
+      "costUnknown": false,
+      "syntheticHistory": true,
+      "syntheticHistoryNote": "Assistant tool calls are synthetic and created locally; this is a replay with synthetic tool history, not a real tool-using agent.",
+      "usage": {
+        "prompt": 1758,
+        "output": 364,
+        "total": 2122,
+        "cost": 0.007156,
+        "cached": 0
+      },
+      "receipt": {
+        "mode": "observe",
+        "instructionSent": false,
+        "model": "anthropic/claude-sonnet-5.6",
+        "provider": "Anthropic",
+        "prompt": 1758,
+        "output": 364,
+        "total": 2122,
+        "cost": 0.007156,
+        "cached": 0,
+        "contextDedupe": {
+          "applied": 0,
+          "bytesSaved": 0
+        }
+      },
+      "returnedModel": "anthropic/claude-sonnet-5.6",
+      "returnedProvider": "Anthropic",
+      "sourceHash": "b5342730589f434f52dad6999b5d726118f0a329563a65870396492211e4b31b",
+      "tests": {
+        "total": 27,
+        "passed": 27
+      },
+      "failureCount": 0
+    },
+    {
+      "arm": "candidate",
+      "contextDedupe": true,
+      "status": "pass",
+      "costUnknown": false,
+      "syntheticHistory": true,
+      "syntheticHistoryNote": "Assistant tool calls are synthetic and created locally; this is a replay with synthetic tool history, not a real tool-using agent.",
+      "usage": {
+        "prompt": 1312,
+        "output": 356,
+        "total": 1668,
+        "cost": 0.006184,
+        "cached": 0
+      },
+      "receipt": {
+        "mode": "observe",
+        "instructionSent": false,
+        "model": "anthropic/claude-sonnet-5.6",
+        "provider": "Anthropic",
+        "prompt": 1312,
+        "output": 356,
+        "total": 1668,
+        "cost": 0.006184,
+        "cached": 0,
+        "contextDedupe": {
+          "applied": 1,
+          "bytesSaved": 1194,
+          "profile": "read_immutable_fixture_dedup_v1"
+        }
+      },
+      "returnedModel": "anthropic/claude-sonnet-5.6",
+      "returnedProvider": "Anthropic",
+      "sourceHash": "18041a72b6bc6aaea1aeb2aeb03c7b999cb1362cd7da7ecc34987f571b1ee570",
+      "tests": {
+        "total": 27,
+        "passed": 27
+      },
+      "failureCount": 0
+    }
+  ],
+  "arms": [
+    {
+      "arm": "baseline",
+      "contextDedupe": false,
+      "status": "pass"
+    },
+    {
+      "arm": "candidate",
+      "contextDedupe": true,
+      "status": "pass"
+    }
+  ],
+  "updatedAt": "2026-12-24T06:26:07.542Z",
+  "totals": {
+    "calls": 2,
+    "verifiedCalls": 2,
+    "costUnknownCalls": 0,
+    "inputTokens": 3070,
+    "outputTokens": 720,
+    "totalTokens": 3790,
+    "cachedTokens": 0,
+    "costUsd": 0.013340000000000001,
+    "verifiedCostLowerBoundUsd": 0.013340000000000001,
+    "totalCostUsd": 0.013340000000000001
+  },
+  "finishedAt": "2026-12-24T06:26:07.542Z"
+}

@@ -2,7 +2,16 @@ import js from "@eslint/js";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["dist/", "coverage/", "release-artifacts/", "node_modules/"] },
+  {
+    ignores: [
+      "dist/",
+      "coverage/",
+      "release-artifacts/",
+      "node_modules/",
+      "docs/evidence/2026-12-23/openrouter-product-pilot/v1/**",
+      "docs/evidence/2026-12-23/openrouter-product-pilot/v2/**",
+    ],
+  },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
