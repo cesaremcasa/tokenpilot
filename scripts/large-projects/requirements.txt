@@ -1,3 +1,4 @@
+# Pins updated 2026-12-29 for current advisories. Historical study runs used pytest 8.4.2 and urllib3 2.5.0.
 certifi==2026.11.20
 charset-normalizer==3.5.3
 idna==3.22
@@ -6,5 +7,5 @@ packaging==26.4
 pluggy==1.7.0
 Pygments==2.21.0
 PySocks==1.7.1
-pytest==8.4.2
-urllib3==2.5.0
+pytest==9.2.0
+urllib3==2.8.1
