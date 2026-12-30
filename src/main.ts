@@ -20,7 +20,7 @@ Usage:
   tokenpilot install [--dry-run] [--no-shell-config] [--no-agent] [--no-skills]
   tokenpilot uninstall [--dry-run]
   tokenpilot doctor [--format <md|json>]
-  tokenpilot mode <reduce|observe|balanced|deep|off>
+  tokenpilot mode [reduce|observe|balanced|deep|off]
   tokenpilot pricing list
   tokenpilot pricing add <provider> <profile> --label <label> --version <version> --input-usd-per-million <rate> --cached-input-usd-per-million <rate> --cache-creation-usd-per-million <rate> --output-usd-per-million <rate> [--reasoning-usd-per-million <rate>]
   tokenpilot pricing set <provider> <profile>
@@ -37,12 +37,49 @@ Immediate bypass: TOKENPILOT_BYPASS=1 codex
 `;
 
 function flag(args: string[], name: string): string | undefined {
-  const index = args.indexOf(name);
-  return index >= 0 ? args[index + 1] : undefined;
+  for (let index = 0; index < args.length; index += 1) {
+    const token = args[index];
+    if (token === name) return args[index + 1];
+    if (token.startsWith(`${name}=`)) return token.slice(name.length + 1);
+  }
+  return undefined;
 }
 
 function has(args: string[], name: string): boolean {
-  return args.includes(name);
+  return args.includes(name) || args.some((token) => token === `${name}=true`);
+}
+
+function wantsHelp(args: string[]): boolean {
+  return args.some((token) => token === "--help" || token === "-h" || token === "--help=true");
+}
+
+function rejectUnknownArguments(
+  args: string[],
+  options: { booleans?: readonly string[]; values?: readonly string[]; positionals?: number; start?: number } = {}
+): void {
+  const booleans = new Set([...(options.booleans ?? []), "--help", "-h"]);
+  const values = new Set(options.values ?? []);
+  let positionals = 0;
+  for (let index = options.start ?? 1; index < args.length; index += 1) {
+    const token = args[index];
+    if (booleans.has(token) || token === "--help=true") continue;
+    if (values.has(token)) {
+      const value = args[index + 1];
+      if (!value || value.startsWith("-")) throw new Error(`Missing ${token}`);
+      index += 1;
+      continue;
+    }
+    const equals = token.indexOf("=");
+    if (equals > 0 && values.has(token.slice(0, equals))) {
+      if (!token.slice(equals + 1)) throw new Error(`Missing ${token.slice(0, equals)}`);
+      continue;
+    }
+    if (token.startsWith("-")) throw new Error(`Unknown flag: ${token}`);
+    positionals += 1;
+    if (options.positionals !== undefined && positionals > options.positionals) {
+      throw new Error(`Unknown argument: ${token}`);
+    }
+  }
 }
 
 function isProvider(value: string | undefined): value is Provider {
@@ -114,6 +151,7 @@ function numericFlag(args: string[], name: string, optional = false): number | u
 function pricing(args: string[], paths: ReturnType<typeof getPaths>): void {
   const operation = args[0];
   if (operation === "list") {
+    rejectUnknownArguments(["pricing", ...args], { positionals: 1, start: 1 });
     const profiles = listPricing(paths);
     const selected = ensureConfig(paths).activePricing;
     if (profiles.length === 0) {
@@ -130,6 +168,7 @@ function pricing(args: string[], paths: ReturnType<typeof getPaths>): void {
   const provider = args[1];
   if (!isProvider(provider)) throw new Error("Pricing provider must be claude, codex, grok, or kimi");
   if (operation === "set") {
+    rejectUnknownArguments(["pricing", ...args], { positionals: 3, start: 1 });
     const id = args[2];
     if (!id) throw new Error("Use tokenpilot pricing set <provider> <profile>");
     setPricing(paths, provider, id);
@@ -137,11 +176,17 @@ function pricing(args: string[], paths: ReturnType<typeof getPaths>): void {
     return;
   }
   if (operation === "off") {
+    rejectUnknownArguments(["pricing", ...args], { positionals: 2, start: 1 });
     disablePricing(paths, provider);
     process.stdout.write(`TokenPilot API-equivalent price conversion disabled for ${provider}.\n`);
     return;
   }
   if (operation === "add") {
+    rejectUnknownArguments(["pricing", ...args], {
+      positionals: 3,
+      start: 1,
+      values: ["--label", "--version", "--input-usd-per-million", "--cached-input-usd-per-million", "--cache-creation-usd-per-million", "--output-usd-per-million", "--reasoning-usd-per-million"]
+    });
     const id = args[2];
     if (!id) throw new Error("Use tokenpilot pricing add <provider> <profile> with the required rate flags");
     const profile: PricingProfile = {
@@ -202,11 +247,12 @@ export async function main(args = process.argv.slice(2)): Promise<number> {
     if (!isProvider(provider)) throw new Error("Invalid TokenPilot shim provider");
     return runProvider(provider, args.slice(2), paths);
   }
-  if ((command === "install" || command === "uninstall") && (has(args, "--help") || has(args, "-h"))) {
+  if (wantsHelp(args) && ["install", "uninstall", "doctor", "mode", "pricing", "agent", "collect", "sessions", "classify", "report", "status"].includes(command)) {
     process.stdout.write(HELP);
     return 0;
   }
   if (command === "install") {
+    rejectUnknownArguments(args, { booleans: ["--dry-run", "--no-shell-config", "--no-agent", "--no-skills", "--help", "-h"] });
     const plan = install(paths, {
       dryRun: has(args, "--dry-run"),
       noShellConfig: has(args, "--no-shell-config"),
@@ -218,10 +264,12 @@ export async function main(args = process.argv.slice(2)): Promise<number> {
     return 0;
   }
   if (command === "uninstall") {
+    rejectUnknownArguments(args, { booleans: ["--dry-run", "--help", "-h"] });
     printPlan(uninstall(paths, has(args, "--dry-run")));
     return 0;
   }
   if (command === "doctor") {
+    rejectUnknownArguments(args, { values: ["--format"] });
     const format = flag(args, "--format") ?? "md";
     const result = doctor(paths);
     if (format === "json") process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
@@ -230,8 +278,13 @@ export async function main(args = process.argv.slice(2)): Promise<number> {
     return result.ready ? 0 : 1;
   }
   if (command === "mode") {
+    rejectUnknownArguments(args, { positionals: 1 });
     const mode = args[1];
-    if (!["observe", "reduce", "balanced", "deep", "off"].includes(mode ?? "")) throw new Error("Mode must be reduce, observe, balanced, deep, or off");
+    if (!mode) {
+      process.stdout.write(`TokenPilot mode: ${ensureConfig(paths).defaultMode}\n`);
+      return 0;
+    }
+    if (!["observe", "reduce", "balanced", "deep", "off"].includes(mode)) throw new Error("Mode must be reduce, observe, balanced, deep, or off");
     setMode(paths, mode as "observe" | "reduce" | "balanced" | "deep" | "off");
     process.stdout.write(`TokenPilot mode: ${mode}\n`);
     return 0;
@@ -240,13 +293,21 @@ export async function main(args = process.argv.slice(2)): Promise<number> {
     pricing(args.slice(1), paths);
     return 0;
   }
-  if (command === "agent") return runAgent(args.slice(1));
-  if (command === "collect") return runAgent(["--once"]);
+  if (command === "agent") {
+    rejectUnknownArguments(args, { booleans: ["--once"], values: ["--interval"] });
+    return runAgent(args.slice(1));
+  }
+  if (command === "collect") {
+    rejectUnknownArguments(args);
+    return runAgent(["--once"]);
+  }
   if (command === "sessions") {
+    rejectUnknownArguments(args, { booleans: ["--unclassified"], values: ["--days"] });
     sessions(args.slice(1));
     return 0;
   }
   if (command === "classify") {
+    rejectUnknownArguments(args, { positionals: 1, values: ["--kind", "--outcome", "--quality-evidence"] });
     const id = args[1];
     const kind = flag(args, "--kind") as TaskKind | undefined;
     const outcome = flag(args, "--outcome") as TaskOutcome | undefined;
@@ -270,6 +331,7 @@ export async function main(args = process.argv.slice(2)): Promise<number> {
     return 0;
   }
   if (command === "report") {
+    rejectUnknownArguments(args, { values: ["--provider", "--view", "--days", "--format"] });
     const requestedProvider = flag(args, "--provider");
     if (requestedProvider !== undefined && !isProvider(requestedProvider)) {
       throw new Error("--provider must be claude, codex, grok, or kimi");
@@ -296,6 +358,7 @@ export async function main(args = process.argv.slice(2)): Promise<number> {
     return 0;
   }
   if (command === "status") {
+    rejectUnknownArguments(args);
     status();
     return 0;
   }
