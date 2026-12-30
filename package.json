@@ -1,6 +1,6 @@
 {
   "name": "@cesaremcasa/tokenpilot",
-  "version": "0.5.7",
+  "version": "0.5.8",
   "description": "Local-first token measurement and optimization for Claude Code, OpenAI Codex, Grok Build, and Kimi CLI. Measures provider-published usage, runs version-gated treatments, and produces cache-aware reports without proxying traffic or storing prompts.",
   "license": "MIT",
   "author": "Cesar Augusto (Mycellium Lab)",
@@ -43,6 +43,7 @@
     "build": "tsc -p tsconfig.json",
     "study:openrouter": "npm run build && node scripts/openrouter-study.mjs",
     "benchmark:codex": "npm run build && node scripts/benchmark-codex.mjs",
+    "benchmark:rerun": "npm run build && node scripts/benchmark-rerun.mjs",
     "check": "tsc --noEmit -p tsconfig.json",
     "lint": "eslint .",
     "test": "vitest run",

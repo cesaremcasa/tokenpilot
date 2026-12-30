@@ -17,7 +17,7 @@ export interface OpenRouterRequest {
   maxInputUsdPerMillion: number;
   maxOutputUsdPerMillion: number;
   provider?: string;
-  effort?: "none" | "low" | "medium";
+  effort?: "none" | "low" | "medium" | "high";
   onIncomplete?: (metrics: Omit<OpenRouterCompletion, "answer">) => void;
 }
 
