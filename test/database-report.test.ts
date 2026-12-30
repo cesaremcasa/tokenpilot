@@ -98,28 +98,43 @@ describe("aggregate reporting", () => {
     cleanup(paths);
   });
 
-  it("reserves reduction language for formal quality-equivalence evidence", () => {
+  it("reaches validated-reduction only through recorded formal-equivalence evidence", () => {
+    const sessions: SessionSummary[] = (["observe", "balanced"] as const).flatMap((mode) => Array.from({ length: 3 }, (_, index) => ({
+      id: `${mode}-${index}`,
+      provider: "codex" as const,
+      mode,
+      optimizationApplied: mode === "balanced",
+      optimizationProfile: mode === "balanced" ? "codex-balanced-v3" : undefined,
+      comparisonProfile: "codex-balanced-v3",
+      taskKind: "feature" as const,
+      outcome: "completed" as const,
+      durationSeconds: 4,
+      inputNew: mode === "observe" ? 100 : 50,
+      inputCached: 0,
+      cacheCreated: 0,
+      output: 0,
+      reasoning: 0,
+      categoryMetricsComplete: true,
+      qualityEvidence: "formal-equivalence" as const,
+      model: "gpt-5.5",
+      cliVersion: "0.160.1",
+      reasoningEffort: "medium",
+      compactions: 0,
+      retries: 0
+    })));
+    const [comparison] = treatmentComparisons(sessions);
+    expect(comparison).toMatchObject({
+      qualityEvidence: "formal-equivalence",
+      tokenResult: "validated-reduction",
+      estimatedTokensAvoided: 150,
+      tokenReductionPercent: 50
+    });
     const summary = reportSummaryMarkdown({
       generatedAt: "now",
       since: "then",
       rows: [],
-      coverage: [{ provider: "codex", sessions: 10, measuredSessions: 10, unavailableSessions: 0 }],
-      comparisons: [{
-        provider: "codex",
-        taskKind: "feature",
-        optimizationProfile: "codex-balanced-v3",
-        metricLabel: "category total",
-        totalSource: "category total",
-        baselineSessions: 5,
-        treatmentSessions: 5,
-        tokenReductionPercent: 50,
-        readiness: "ready",
-        tokenResult: "validated-reduction",
-        qualityObservation: "observed-not-degraded",
-        qualityEvidence: "formal-equivalence",
-        baselineSessionIds: ["baseline"],
-        treatmentSessionIds: ["treatment"]
-      }]
+      coverage: [{ provider: "codex", sessions: 6, measuredSessions: 6, unavailableSessions: 0 }],
+      comparisons: [comparison]
     });
     expect(summary).toContain("redução cache-aware validada — 50% a menos");
     expect(summary).not.toContain("preliminar");
@@ -181,7 +196,7 @@ describe("aggregate reporting", () => {
       treatmentSessions: 1,
       treatmentRecordedTokens: 540,
       baselineExpectedTreatmentTokens: 620,
-      estimatedTokensAvoided: 80,
+      estimatedTokensAvoided: undefined,
       tokenReductionPercent: 80 / 620 * 100,
       tokenPressureDeltaPercent: (90 - 170) / 170 * 100,
       latencyDeltaSeconds: -5,
@@ -216,7 +231,7 @@ describe("aggregate reporting", () => {
     expect(comparison).toMatchObject({
       baselineExpectedTreatmentTokens: 505,
       treatmentRecordedTokens: 500350,
-      estimatedTokensAvoided: -499845,
+      estimatedTokensAvoided: undefined,
       readiness: "ready",
       tokenResult: "preliminary-signal"
     });
@@ -367,13 +382,13 @@ describe("aggregate reporting", () => {
       reason: expect.stringContaining("quality observation unavailable")
     });
     expect(comparison.baselineExpectedTreatmentTokens).toBe(15_000_000);
-    expect(comparison.estimatedTokensAvoided).toBe(7_500_000);
+    expect(comparison.estimatedTokensAvoided).toBeUndefined();
     expect(comparison.tokenReductionPercent).toBe(50);
     expect(comparison.baselineExpectedUsd).toBeUndefined();
     expect(comparison.estimatedUsdAvoided).toBeUndefined();
     const serialized = JSON.stringify(comparison);
     expect(serialized).toContain("baselineExpectedTreatmentTokens");
-    expect(serialized).toContain("estimatedTokensAvoided");
+    expect(serialized).not.toContain("estimatedTokensAvoided");
     expect(serialized).not.toContain("estimatedUsdAvoided");
     expect(reportMarkdown({ generatedAt: "now", since: "then", rows: [], coverage: [], comparisons: [comparison] })).not.toContain("$");
     expect(reportSummaryMarkdown({
@@ -403,10 +418,10 @@ describe("aggregate reporting", () => {
       reason: expect.stringContaining("observed quality degraded")
     });
     expect(comparison.baselineExpectedTreatmentTokens).toBe(15_000_000);
-    expect(comparison.estimatedTokensAvoided).toBe(7_500_000);
+    expect(comparison.estimatedTokensAvoided).toBeUndefined();
     expect(comparison.estimatedUsdAvoided).toBeUndefined();
     const serialized = JSON.stringify(comparison);
-    expect(serialized).toContain("estimatedTokensAvoided");
+    expect(serialized).not.toContain("estimatedTokensAvoided");
     expect(serialized).not.toContain("estimatedUsdAvoided");
     const markdown = reportMarkdown({ generatedAt: "now", since: "then", rows: [], coverage: [], comparisons: [comparison] });
     expect(markdown).toContain("quality degraded");
@@ -695,7 +710,7 @@ describe("aggregate reporting", () => {
     })));
     const [comparison] = treatmentComparisons(sessions);
     expect(comparison).toMatchObject({
-      estimatedTokensAvoided: -100,
+      estimatedTokensAvoided: undefined,
       readiness: "ready",
       tokenResult: "preliminary-signal"
     });
@@ -735,7 +750,7 @@ describe("aggregate reporting", () => {
     }));
     expect(treatmentComparisons([...baseline, ...treatment])).toMatchObject([{
       readiness: "ready",
-      estimatedTokensAvoided: 197,
+      estimatedTokensAvoided: undefined,
       tokenReductionPercent: -1,
       tokenResult: "preliminary-signal"
     }]);

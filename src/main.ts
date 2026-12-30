@@ -28,7 +28,7 @@ Usage:
   tokenpilot agent [--once] [--interval <seconds>]
   tokenpilot collect
   tokenpilot sessions [--days <1-365>] [--unclassified]
-  tokenpilot classify <run-id> --kind <feature|bugfix|research|operations|benchmark|other> --outcome <completed|rework|abandoned>
+  tokenpilot classify <run-id> --kind <feature|bugfix|research|operations|benchmark|other> --outcome <completed|rework|abandoned> [--quality-evidence formal-equivalence]
   tokenpilot report [--provider <claude|codex|grok|kimi>] [--view <summary|detail|diagnostics>] [--days <1-365>] [--format <md|json>]
   tokenpilot status
 
@@ -253,9 +253,16 @@ export async function main(args = process.argv.slice(2)): Promise<number> {
     if (!id || !["feature", "bugfix", "research", "operations", "benchmark", "other"].includes(kind ?? "") || !["completed", "rework", "abandoned"].includes(outcome ?? "")) {
       throw new Error("Use tokenpilot classify <run-id> --kind <feature|bugfix|research|operations|benchmark|other> --outcome <completed|rework|abandoned>");
     }
+    const qualityEvidence = flag(args, "--quality-evidence");
+    if (qualityEvidence !== undefined && qualityEvidence !== "formal-equivalence") {
+      throw new Error("--quality-evidence must be formal-equivalence when provided");
+    }
     const database = new TelemetryDatabase(paths);
     try {
       if (!database.classify(id, kind as TaskKind, outcome as TaskOutcome)) throw new Error(`Run not found: ${id}`);
+      if (qualityEvidence === "formal-equivalence" && !database.recordQualityEvidence(id, "formal-equivalence")) {
+        throw new Error(`Run not found: ${id}`);
+      }
     } finally {
       database.close();
     }
